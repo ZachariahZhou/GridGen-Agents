@@ -4,9 +4,9 @@
 
 A LangChain/LangGraph agent connects research intent to physical generators, engineering rules, equipment catalogs and AC solvers. The system delivers verified models, callable OpenDSS or MATPOWER exports, and network visualizations. Optional response design constructs cases with specified static electrical behavior.
 
-[Method](docs/paper/METHOD.md) | [Results](docs/results/README.md) | [Architecture](docs/architecture.md) | [Usage](docs/usage.md) | [Verification](docs/verification.md)
+[Detailed method](docs/paper/METHOD.md) | [Case studies](docs/paper/CASE_STUDIES.md) | [Results](docs/results/README.md) | [Usage](docs/usage.md) | [Verification](docs/verification.md)
 
-**Current release: M102.** Package version: `0.1.0`. Original code: [Apache-2.0](LICENSE). Reference material retains its [third-party terms](THIRD_PARTY.md).
+**Current snapshot: 2026-10-21, `research_intent_v4`.** Package version: `0.2.0`. This updates the previous M102 publication. Original code: [Apache-2.0](LICENSE). Reference material retains its [third-party terms](THIRD_PARTY.md).
 
 ## Workflow
 
@@ -32,6 +32,7 @@ Exact requested bus counts are preserved; omitted counts use disclosed defaults.
 
 | Evidence | Final accepted result | Scope |
 |---|---:|---|
+| Twelve-purpose natural-language design | **39/39** tasks, **59** model variants | Twelve purposes with three configurations each, plus three combined requests; 23–223 buses |
 | Natural-language generation and revision | **30/30** deliveries | 15 positive requests, two execution identities each |
 | Targeted planning and large-network checks | **8/8** executions | Four requests, including 223-bus transmission and protected revisions |
 | Electrical-response generation | **118/118** certified tasks | 35 networks; 225 response components |
@@ -40,7 +41,9 @@ Exact requested bus counts are preserved; omitted counts use disclosed defaults.
 
 These are measured cases, not a guarantee for arbitrary inputs. [Results and CSV/JSON tables](docs/results/README.md) define the acceptance rules, denominators and provenance. Static electrical usability and external controller convergence are distinct measurements.
 
-M102 completes recognized planning clauses without redundant full replanning, places unspecified transmission generators by graph separation, and retains isolated OpenDSS worker execution. The verified 223-bus case has maximum generator reactive output **15.07 MVAr**, unchanged **28.8 MVAr** limits and automatic repairs disabled.
+The new purpose matrix records actual model conditions, controlled PV/load comparisons, equipment evidence and five figure groups. It is a development coverage set, separate from the older conversation and response cohorts. The shared-tool baseline comparison is retained in the [case studies](docs/paper/CASE_STUDIES.md); these results do not imply universal success or superiority over every simpler workflow.
+
+Source-bound planning, graph-separated default transmission generation sites and isolated OpenDSS workers remain in use. The earlier verified 223-bus example has maximum generator reactive output **15.07 MVAr**, unchanged **28.8 MVAr** limits and automatic repairs disabled.
 
 ## Installation
 
@@ -74,7 +77,25 @@ Open `http://localhost:8501`. Recent recorded language experiments used `qwen3.7
 
 ## Research intent and electrical response
 
-Three explicit research-task contracts are implemented:
+Research intent is optional. Users can specify a network directly or ask the agent to infer suitable model conditions for a supported study. The active catalog covers twelve model-generation purposes:
+
+| Electrical-study inputs | Construction-oriented inputs |
+|---|---|
+| Power flow; voltage control | Topology analysis |
+| PV integration; hosting-capacity screening | Spatial load distribution |
+| Phase balancing; losses and loading | MV-LV coordination |
+| Feeder reconfiguration; transmission transfer | Line installation and equipment parameters |
+
+Compatible purposes can be combined on one model. Inferred choices are distinguished from user requirements and checked against the resulting artifacts. Controlled comparisons can vary PV capacity or load level on a frozen physical network. A vague purpose does not automatically create a numerical sensitivity target. These are twelve supported uses with shared tools, not twelve independent generation algorithms.
+
+```bash
+feeder-agents design 'Generate a 37-bus 10 kV rural feeder with 420 kW demand for phase-balancing research. Use unbalanced loads and two single-phase laterals. I will supply the balancing algorithm.' --id phase_study
+feeder-agents design 'Generate a 41-bus 10 kV rural feeder with 360 kW demand for PV and voltage-control research. Compare three useful PV capacity levels on the same fixed network and demand. Explain the inferred choices.' --id pv_comparison
+```
+
+[Purpose scope](docs/paper/COMMON_RESEARCH_INTENTS.md), [all 39 task records and results](docs/results/intent_v4/README.md), and [twelve representative native models](docs/results/intent_v4/models/index.json) are included.
+
+When explicit electrical-response design is requested, three specialized task contracts are implemented:
 
 - **`voltage_control`:** Q-to-voltage response and finite external reactive support.
 - **`static_pv_impact`:** P-to-voltage response and existing-PV off/on comparison.
@@ -89,7 +110,7 @@ feeder-agents response-design --plan examples/response_selective_25.yaml --id se
 
 Multiple ports can be targeted, for example increasing A's sensitivity while retaining B's response interval. The numerical loop combines electrical path information, conditional compensation, candidate deduplication and actual AC verification. Bounds remain relative to the original model. Device, geometry and reconnection changes require declared permission; an unsuccessful search grants no additional authority.
 
-The agent supports generation, feedback revisions, explicit permission amendments, artifact retrieval and verified handoff. Arbitrary language-to-response-matrix compilation is not claimed. Researchers connect their own downstream controllers or optimizers. Annual time series, dynamic stability, protection coordination and general OPF/N-1 certification are outside the delivered scope.
+The agent supports generation, feedback revisions, explicit permission amendments, artifact retrieval and verified handoff. Arbitrary language-to-response-matrix compilation is not claimed. Researchers connect their own downstream controllers or optimizers. Daily-scenario utilities are a separate optional extension (`.[scenarios]`) and are not part of the twelve-purpose paper scope. Annual time series, dynamic stability, protection coordination and general OPF/N-1 certification are outside the core scope.
 
 ## Current-release figures
 
@@ -101,6 +122,8 @@ All buses and branches remain in the electrical exports. Display layouts are non
 
 ![Verified response targets](docs/results/response_targets.png)
 
+![Research-purpose comparisons on fixed networks](docs/results/intent_v4/figures/controlled_comparisons.png)
+
 [Representative callable models](docs/results/models/README.md) and [compact results](docs/results/README.md) are included. Large candidate directories and raw provider conversations stay outside the publication tree.
 
 ## Verification
@@ -109,6 +132,8 @@ All buses and branches remain in the electrical exports. Display layouts are non
 python scripts/release_smoke.py --transmission
 python scripts/check_examples.py
 python scripts/verify_release_results.py
+python scripts/verify_intent_results.py
+python scripts/plot_intent_results.py
 python -m pytest -q
 ```
 

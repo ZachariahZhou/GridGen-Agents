@@ -80,7 +80,18 @@ def single_voltage_observations(network, validation=None):
         reference['scenario.load_placement']='all_nodes'
     semantics=network.design_evidence.get('load_semantics')
     if semantics=='aggregated' and (not network.loads or any(load.category!='aggregated' for load in network.loads)):semantics=None
-    return dict(**reference,load_semantics=semantics,network_kind='distribution',model_family='single_voltage',phase_model=phase_model,
+    phase_counts={}
+    if nx.is_tree(graph) and len(network.lines)==len(graph)-1:
+        buses={b.id:b for b in network.buses}
+        for count,name in ((1,'single'),(2,'two')):
+            # The current phase generator reduces terminal laterals only.
+            # Count physical leaf supply edges and compatible receiving buses,
+            # rather than trusting the requested count in design_evidence.
+            phase_counts[f'phase_design.{name}_phase_laterals']=sum(
+                len(e.phases)==count and any(b!=network.source_bus and graph.degree(b)==1
+                    and set(buses[b].phases)==set(e.phases) for b in (e.bus1,e.bus2))
+                for e in network.lines)
+    return dict(**reference,**phase_counts,load_semantics=semantics,network_kind='distribution',model_family='single_voltage',phase_model=phase_model,
         n_buses=len(network.buses),n_loads=len(network.loads),n_loads_min=len(network.loads),n_loads_max=len(network.loads),
         zero_load_buses=len({b.id for b in network.buses}-{l.bus for l in network.loads}),
         voltage_kv=network.voltage_kv,frequency_hz=network.frequency_hz,total_kw=p,total_kw_min=p,total_kw_max=p,

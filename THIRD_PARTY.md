@@ -25,3 +25,7 @@ LangChain, LangGraph, OpenDSSDirect.py, NetworkX, Pydantic, Streamlit, PYPOWER, 
 ## Figures
 
 Figures in `docs/assets/` are rendered from newly generated cases produced by packaged specifications. The gallery manifest records source, model, validation and image hashes. These are synthetic model diagrams, not third-party maps or new natural-language success-rate measurements.
+
+## Optional daily-profile asset
+
+`src/feeder_agents/data/daily_simbench_profiles.json` contains a small, attributed extraction of SimBench reference profiles. Its recorded database license is [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and individual contents use [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The asset retains source URLs, revision, hashes, extraction description, attribution and the original license notice. These data are separate from the Apache-licensed code. Daily-scenario utilities are optional and are not counted among the twelve core research purposes.

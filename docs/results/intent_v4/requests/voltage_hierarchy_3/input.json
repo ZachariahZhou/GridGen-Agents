@@ -1,0 +1,12 @@
+{
+  "id": "voltage_hierarchy_3",
+  "family": "voltage_hierarchy",
+  "variant": 3,
+  "n_buses": 79,
+  "domain": "hierarchical",
+  "seed": 6527,
+  "request": "Generate one 79-bus rural MV-transformer-LV-customer feeder, including all voltage layers in that bus count, with total customer load 240 kW and 4 distribution transformers. Prepare it for MV-LV coordination research with 20 kV MV and 0.4 kV LV. Choose reasonable customer phase allocation. I will supply the controller. Use random seed 6527. Explain inferred model choices.",
+  "purposes": [
+    "voltage_hierarchy"
+  ]
+}

@@ -49,7 +49,7 @@ def load_verified_design_record(result_path,workspace):
     if not isinstance(brief_hash,str) or digest({k:v for k,v in brief.items() if k!='brief_hash'})!=brief_hash:
         return None,f'{result_path}: Unverified: specification checksum mismatch.'
     family=brief.get('plan_type')
-    folders={'feeder':'experiments','hierarchical':'hierarchical_experiments',
+    folders={'paired_study':'studies','feeder':'experiments','hierarchical':'hierarchical_experiments',
              'transmission':'transmission_experiments','hierarchical_inverse':'hierarchical_inverse_designs',
              'electrical_response':'response_designs','research_task':'research_tasks'}
     if family not in folders:
@@ -63,7 +63,10 @@ def load_verified_design_record(result_path,workspace):
             folder.name==design_id or folder.name.startswith(design_id[:45]+'_recovery_')):
         return None,f'{result_path}: Unverified: result directory does not match the design record.'
     try:
-        if family=='feeder':
+        if family=='paired_study':
+            from .studies import read_verified_study
+            verified=read_verified_study(folder)
+        elif family=='feeder':
             from .workflow import read_verified_experiment
             verified=read_verified_experiment(folder)
         elif family=='hierarchical':
@@ -117,6 +120,17 @@ def load_verified_design_record(result_path,workspace):
         except Exception as exc:
             warning=(warning+' ' if warning else '')+f'{result_path}: Requirement contract is unverified: {type(exc).__name__}: {exc}'
             report+='\n\nModel artifacts verified; requirement contract not yet verified.'
+            displayed['status']='completed_unverified'
+    elif brief.get('research_design'):
+        try:
+            from .research_intent import audit_research_delivery
+            audit=audit_research_delivery(brief,verified)
+            displayed['research_design']=brief['research_design']
+            displayed['research_design_acceptance']=audit
+            displayed['status']='completed' if audit['accepted'] else 'completed_unaccepted'
+            report+='\n\nResearch design acceptance: '+str(audit['accepted'])+'.'
+        except (ValueError,KeyError,OSError) as exc:
+            warning=f'{result_path}: Research design verification failed: {exc}'
             displayed['status']='completed_unverified'
     elif family not in ('electrical_response','research_task'):
         report+='\n\nModel artifacts verified; requirement contract not yet verified.'

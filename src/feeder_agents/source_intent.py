@@ -65,9 +65,14 @@ def source_atoms(request):
             if stripped:
                 a=segment.start()+previous+len(chunk)-len(chunk.lstrip())
                 b=segment.start()+end-len(chunk)+len(chunk.rstrip())
-                current=bool(_CURRENT.search(stripped))
+                # A requested reference case is an output, not a citation to a
+                # historical model. Restrict this exception to an imperative's
+                # direct object; quoted/previous examples retain their scope.
+                reference_output=re.match(r'^(?:please\s+)?(?:generate|create|build|prepare|provide)\s+(?:(?:a|an|the|one)\s+)?reference\b',stripped,re.I)
+                current=bool(_CURRENT.search(stripped)) or bool(reference_output)
                 if current:reference=False;negative=False
-                is_reference=bool(_REFERENCE.search(stripped)) or reference
+                reference_text=re.sub(r'\breference\b','benchmark',stripped,count=1,flags=re.I) if reference_output else stripped
+                is_reference=bool(_REFERENCE.search(reference_text)) or reference
                 bounded=bool(_BOUND.search(stripped))
                 # 'No more than' is an upper bound, whereas 'do not require
                 # at most' negates the requirement itself. Keep that distinction.

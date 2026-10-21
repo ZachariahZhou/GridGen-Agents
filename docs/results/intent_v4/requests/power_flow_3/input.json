@@ -1,0 +1,12 @@
+{
+  "id": "power_flow_3",
+  "family": "power_flow",
+  "variant": 3,
+  "n_buses": 137,
+  "domain": "transmission",
+  "seed": 6217,
+  "request": "Generate one 137-bus 220 kV transmission network with total demand 650 MW. Prepare a reference for power-flow algorithm research; I will run my own solver. Select sensible model conditions. Use random seed 6217. Explain inferred model choices.",
+  "purposes": [
+    "power_flow"
+  ]
+}

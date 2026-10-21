@@ -69,7 +69,7 @@ def tie_contract_matches(feeder: Feeder, spec: ExperimentSpec, result: dict | No
                 return False
             for terminal in ('terminal_1', 'terminal_2'):
                 states = phases.get(terminal)
-                if (not isinstance(states, list) or len(states) != 3
+                if (not isinstance(states, list) or len(states) != len(line.phases)
                         or any(state is not expected for state in states)):
                     return False
             if expected:

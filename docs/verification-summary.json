@@ -1,14 +1,14 @@
 {
-  "date": "2026-10-12",
-  "milestone": "M102",
-  "package_version": "0.1.0",
+  "date": "2026-10-21",
+  "snapshot": "research_intent_v4",
+  "package_version": "0.2.0",
   "platform": "Linux",
   "python": "3.12.7",
   "regression": {
-    "passed": 847,
+    "passed": 985,
     "failed": 0,
     "skipped": 3,
-    "seconds": 245.33,
+    "seconds": 327.83,
     "skips": "Optional exact replay of historical M97 raw artifacts not shipped in the public repository."
   },
   "gallery": {
@@ -45,12 +45,26 @@
       }
     ]
   },
+  "purpose_results": {
+    "requests": 39,
+    "passed": 39,
+    "exported_cases": 59,
+    "accepted_cases": 59,
+    "core_requests": 36,
+    "combined_requests": 3,
+    "representative_native_models": 12,
+    "integrity_files": 327,
+    "scope": "Recorded final evidence and model contents; no fresh AC or language calls"
+  },
   "wheel": {
-    "sha256": "d2dc0aefb083bc6472759f4a5278e8dd420d1e5eaad80632d098154fa3218c37",
-    "runtime_files_verified": 160,
+    "runtime_files_verified": 182,
+    "runtime_python_files": 163,
+    "sha256": "4baef2f6519b0756d50e5b8b056fb0ac5e66009aead8f20f7205a8f07f4be146",
+    "bytes": 972528,
+    "minimum_syntax": "Python 3.11",
     "offline_build": true,
     "isolated_install": true,
-    "installed_package": "/tmp/gridgen-m102-installed/feeder_agents",
+    "installed_package": "/tmp/gridgen-intent-v4-installed/feeder_agents/__init__.py",
     "checks": [
       {
         "family": "single_voltage",
@@ -78,5 +92,5 @@
     ]
   },
   "external_llm_calls_for_publication_checks": 0,
-  "remote_ci": "Not executed by this local publication preparation; inspect GitHub Actions after push."
+  "remote_ci": "Not executed by local publication preparation; inspect GitHub Actions after push."
 }

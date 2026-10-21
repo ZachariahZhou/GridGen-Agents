@@ -1,0 +1,455 @@
+{
+  "objective": "Prepare a static 53-bus hierarchical distribution feeder model with 10 kV MV and 0.4 kV LV layers, 3 transformers, and 144 kW total load for subsequent MV-LV coordination controller testing.",
+  "evidence": "Generate one 53-bus urban MV-transformer-LV-customer feeder, including all voltage layers in that bus count, with total customer load 144 kW and 3 distribution transformers. Prepare it for MV-LV coordination research with 10 kV MV and 0.4 kV LV. Choose reasonable customer phase allocation. I will supply the controller. Use random seed 6520.",
+  "rationale": "The request explicitly defines a multi-voltage distribution network structure (MV-LV) with specific constraints on bus count, voltage levels, transformer count, and total load. The 'hierarchical' task is required to model the distinct MV, transformer, and LV layers. The model is intended as a static input for an external controller, so the delivery is 'model_preparation'. Urban scene and reasonable phase weights are inferred to satisfy the 'urban' and 'reasonable customer phase allocation' requirements.",
+  "purposes": [
+    {
+      "family": "voltage_hierarchy",
+      "evidence": "MV-LV coordination research",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "loss_kw",
+    "max_loading_ratio",
+    "max_vuf_percent"
+  ],
+  "downstream_work": [
+    "External MV-LV coordination controller execution",
+    "Time-series simulation (if profiles are attached later)"
+  ],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "voltage_hierarchy",
+      "evidence": "MV-LV coordination research",
+      "requested_delivery": "model_preparation",
+      "title": "MV-LV coordination model preparation",
+      "domains": [
+        "distribution"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Use task=hierarchical with explicit MV, transformer, LV and customer layers.",
+        "Use hierarchy.n_buses for an exact total count; avoid inventing user counts that conflict with that total.",
+        "Retain transformer ratings, phase connections and voltage bases in exported objects."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw",
+        "max_loading_ratio"
+      ],
+      "additional_inputs": [
+        "An external coordinated controller or planning optimizer"
+      ],
+      "boundary": "A multi-voltage physical model does not execute coordinated control.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "voltage_hierarchy",
+        "evidence": "MV-LV coordination",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "hierarchical",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "hierarchy.n_buses",
+      "value": 53,
+      "origin": "user",
+      "evidence": "53-bus",
+      "reason": "Exact total bus count including source, MV nodes, transformer secondaries, LV branches, and customers."
+    },
+    {
+      "field": "hierarchy.scene",
+      "value": "urban",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Explicit scene requirement."
+    },
+    {
+      "field": "hierarchy.voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV MV",
+      "reason": "Explicit MV voltage level."
+    },
+    {
+      "field": "hierarchy.lv_voltage_kv",
+      "value": 0.4,
+      "origin": "user",
+      "evidence": "0.4 kV LV",
+      "reason": "Explicit LV voltage level."
+    },
+    {
+      "field": "hierarchy.transformer_count",
+      "value": 3,
+      "origin": "user",
+      "evidence": "3 distribution transformers",
+      "reason": "Explicit transformer count."
+    },
+    {
+      "field": "hierarchy.total_kw",
+      "value": 144,
+      "origin": "user",
+      "evidence": "total customer load 144 kW",
+      "reason": "Explicit total active power demand."
+    },
+    {
+      "field": "hierarchy.seed",
+      "value": 6520,
+      "origin": "user",
+      "evidence": "random seed 6520",
+      "reason": "Explicit random seed for reproducibility."
+    },
+    {
+      "field": "hierarchy.phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Reasonable phase allocation for single-phase customers as requested; default balanced-unbalanced mix."
+    },
+    {
+      "field": "hierarchy.mv_topology",
+      "value": {
+        "family": "branched_network"
+      },
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Default urban topology with potential for local ties if node count permits; auto-selected for urban scene."
+    },
+    {
+      "field": "hierarchy.lv_installation_decision",
+      "value": {
+        "selected": "aerial_bundle",
+        "reason": "Urban research assumption: aerial bundle selected for cost-effective initial model preparation unless explicit underground corridor evidence is provided.",
+        "factors": [
+          {
+            "criterion": "research_objective",
+            "observation": "Model preparation for MV-LV coordination research requires a valid electrical baseline.",
+            "origin": "assumption",
+            "evidence": ""
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Selected for standard urban research baseline with lower initial complexity."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Not selected due to lack of explicit urban underground corridor evidence in request."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected due to lack of explicit high-density or duct bank evidence in request."
+          }
+        ],
+        "unknowns": [
+          "Specific urban density metrics",
+          "Existing underground infrastructure availability"
+        ]
+      },
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Agent scenario analysis for LV installation; no explicit user preference provided, so a research-appropriate default is inferred."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [
+      {
+        "id": "multi_voltage",
+        "purposes": [
+          "voltage_hierarchy"
+        ],
+        "condition": "Connected MV and LV layers linked by explicit transformers with matching voltage ratings.",
+        "remedy": "Use a hierarchical model and preserve the transformer endpoints and voltage bases.",
+        "evidence": [
+          "MV-LV coordination research"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee"
+      }
+    ],
+    "purposes": [
+      {
+        "family": "voltage_hierarchy",
+        "check_ids": [
+          "multi_voltage"
+        ],
+        "scope": "Specific prerequisites"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "hierarchy.n_buses",
+      "value": 53,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "53-bus",
+      "reason": "Exact total bus count including source, MV nodes, transformer secondaries, LV branches, and customers.",
+      "requested_value": 53,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.scene",
+      "value": "urban",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Explicit scene requirement.",
+      "requested_value": "urban",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.voltage_kv",
+      "value": 10,
+      "purposes": [
+        "voltage_hierarchy"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10 kV MV",
+      "reason": "Explicit MV voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.lv_voltage_kv",
+      "value": 0.4,
+      "purposes": [
+        "voltage_hierarchy"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "0.4 kV LV",
+      "reason": "Explicit LV voltage level.",
+      "requested_value": 0.4,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.transformer_count",
+      "value": 3,
+      "purposes": [
+        "voltage_hierarchy"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "3 distribution transformers",
+      "reason": "Explicit transformer count.",
+      "requested_value": 3,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.total_kw",
+      "value": 144.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total customer load 144 kW",
+      "reason": "Explicit total active power demand.",
+      "requested_value": 144,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.seed",
+      "value": 6520,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6520",
+      "reason": "Explicit random seed for reproducibility.",
+      "requested_value": 6520,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [
+        "voltage_hierarchy"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Reasonable phase allocation for single-phase customers as requested; default balanced-unbalanced mix.",
+      "requested_value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.mv_topology",
+      "value": {
+        "family": "branched_network",
+        "branch_count": null,
+        "branching_factor": null,
+        "trunk_fraction": null,
+        "ring_count": null,
+        "terminal_count": null,
+        "local_tie_count": null
+      },
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Default urban topology with potential for local ties if node count permits; auto-selected for urban scene.",
+      "requested_value": {
+        "family": "branched_network"
+      },
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": true
+    },
+    {
+      "field": "hierarchy.lv_installation_decision",
+      "value": {
+        "selected": "aerial_bundle",
+        "reason": "Urban research assumption: aerial bundle selected for cost-effective initial model preparation unless explicit underground corridor evidence is provided.",
+        "factors": [
+          {
+            "criterion": "research_objective",
+            "observation": "Model preparation for MV-LV coordination research requires a valid electrical baseline.",
+            "origin": "assumption",
+            "evidence": ""
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Selected for standard urban research baseline with lower initial complexity."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Not selected due to lack of explicit urban underground corridor evidence in request."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected due to lack of explicit high-density or duct bank evidence in request."
+          }
+        ],
+        "unknowns": [
+          "Specific urban density metrics",
+          "Existing underground infrastructure availability"
+        ]
+      },
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Agent scenario analysis for LV installation; no explicit user preference provided, so a research-appropriate default is inferred.",
+      "requested_value": {
+        "selected": "aerial_bundle",
+        "reason": "Urban research assumption: aerial bundle selected for cost-effective initial model preparation unless explicit underground corridor evidence is provided.",
+        "factors": [
+          {
+            "criterion": "research_objective",
+            "observation": "Model preparation for MV-LV coordination research requires a valid electrical baseline.",
+            "origin": "assumption",
+            "evidence": ""
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Selected for standard urban research baseline with lower initial complexity."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Not selected due to lack of explicit urban underground corridor evidence in request."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected due to lack of explicit high-density or duct bank evidence in request."
+          }
+        ],
+        "unknowns": [
+          "Specific urban density metrics",
+          "Existing underground infrastructure availability"
+        ]
+      },
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.power_factor",
+      "value": 0.95,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.pv_ratio",
+      "value": 0.3,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.customer_connection",
+      "value": "distributed_taps",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "hosting_capacity_1",
+  "family": "hosting_capacity",
+  "variant": 1,
+  "n_buses": 23,
+  "domain": "distribution",
+  "seed": 6296,
+  "request": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare a PV hosting capacity screening comparison with three different PV levels. Choose the levels and report voltage and line loading. Freeze the physical network and demand; no maximum-capacity certificate is requested. Use random seed 6296. Explain inferred model choices.",
+  "purposes": [
+    "hosting_capacity"
+  ]
+}

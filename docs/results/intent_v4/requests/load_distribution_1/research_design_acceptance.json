@@ -1,0 +1,166 @@
+{
+  "accepted": true,
+  "electrical_accepted": true,
+  "suitability": {
+    "status": "evaluated",
+    "satisfied": true,
+    "checks": [],
+    "model_observations": [
+      {
+        "sample_id": "sample_00000",
+        "experiment_id": null,
+        "radial": true,
+        "usable_ties": 0,
+        "invalid_ties": [],
+        "multi_voltage": false,
+        "documented_lv_equipment": false,
+        "voltage_levels_kv": [
+          10.0
+        ],
+        "transformer_count": 0,
+        "phase_resolved": false,
+        "pv_kw": 0.0,
+        "total_kw": 180.0,
+        "single_phase_loads": 0
+      }
+    ],
+    "recommendations": [],
+    "purpose_coverage": [
+      {
+        "family": "load_distribution",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "observed_phenomena": {
+    "source_power_samples": 1,
+    "reverse_flow_detected": false,
+    "import_export_contrast": false,
+    "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+  },
+  "compiled_requirement_acceptance": {
+    "samples": [
+      {
+        "sample_id": "sample_00000",
+        "electrical_accepted": true,
+        "model_accepted": true,
+        "joint_accepted": true,
+        "stage": "model",
+        "checks": [
+          {
+            "id": "compiled_0",
+            "field": "n_buses",
+            "semantic_field": "n_buses",
+            "expected": 23,
+            "observed": 23,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "23-bus",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_1",
+            "field": "voltage_kv",
+            "semantic_field": "voltage_kv",
+            "expected": 10,
+            "observed": 10.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "10 kV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_2",
+            "field": "scenario.kind",
+            "semantic_field": "scene",
+            "expected": "rural",
+            "observed": "rural",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "rural",
+            "evidence_kind": "configuration"
+          },
+          {
+            "id": "compiled_3",
+            "field": "total_kw_min",
+            "semantic_field": "total_kw_min",
+            "expected": 180,
+            "observed": 180.0,
+            "operator": "ge",
+            "status": "passed",
+            "evidence": "total load 180 kW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_4",
+            "field": "total_kw_max",
+            "semantic_field": "total_kw_max",
+            "expected": 180,
+            "observed": 180.0,
+            "operator": "le",
+            "status": "passed",
+            "evidence": "total load 180 kW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_5",
+            "field": "scenario.load_shape",
+            "semantic_field": "scenario.load_shape",
+            "expected": "upstream_heavy",
+            "observed": "upstream_heavy",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "upstream-heavy demand allocation",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_6",
+            "field": "seed",
+            "semantic_field": "seed",
+            "expected": 6482,
+            "observed": 6482,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "random seed 6482",
+            "evidence_kind": "batch_execution"
+          }
+        ],
+        "all_satisfied": true,
+        "failed": 0,
+        "unverified": 0
+      }
+    ],
+    "attempted": 1,
+    "batch_integrity": true,
+    "jointly_accepted": 1,
+    "all_satisfied": true,
+    "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+  },
+  "purpose_evidence": [
+    {
+      "family": "load_distribution",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Separate designs for spatial-policy comparisons; the paired engine does not vary load locations"
+      ]
+    }
+  ],
+  "comparability_verified": null,
+  "requested_metrics_available": true,
+  "response_target": null,
+  "measurements": [
+    {
+      "sample_id": "sample_00000",
+      "max_voltage_pu": 0.9998988267702397,
+      "max_loading_ratio": 0.060810707646678876,
+      "min_voltage_pu": 0.9989243818876689,
+      "loss_kw": 0.07444759503963576
+    }
+  ],
+  "downstream_work": [],
+  "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+}

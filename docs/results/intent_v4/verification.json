@@ -1,0 +1,10 @@
+{
+  "tests": {
+    "tests": 319,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_manifest": "final_source_manifest.json",
+  "note": "Targeted regression; no full-repository claim"
+}

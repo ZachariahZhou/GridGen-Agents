@@ -1,0 +1,130 @@
+{
+  "accepted": true,
+  "electrical_accepted": true,
+  "suitability": {
+    "status": "evaluated",
+    "satisfied": true,
+    "checks": [],
+    "model_observations": [],
+    "recommendations": [],
+    "purpose_coverage": [
+      {
+        "family": "transmission_transfer",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "observed_phenomena": {
+    "source_power_samples": 0,
+    "reverse_flow_detected": null,
+    "import_export_contrast": null,
+    "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+  },
+  "compiled_requirement_acceptance": {
+    "samples": [
+      {
+        "sample_id": "sample_00000",
+        "electrical_accepted": true,
+        "model_accepted": true,
+        "joint_accepted": true,
+        "stage": "model",
+        "checks": [
+          {
+            "id": "compiled_0",
+            "field": "transmission.n_buses",
+            "semantic_field": "n_buses",
+            "expected": 223,
+            "observed": 223,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "223-bus",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_1",
+            "field": "transmission.voltage_kv",
+            "semantic_field": "primary_voltage_kv",
+            "expected": 220,
+            "observed": 220.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "220 kV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_2",
+            "field": "transmission.total_mw",
+            "semantic_field": "total_mw",
+            "expected": 1100,
+            "observed": 1099.9999999999995,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "total demand 1100 MW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_3",
+            "field": "transmission.topology",
+            "semantic_field": "topology",
+            "expected": "meshed",
+            "observed": "meshed",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "meshed network",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_4",
+            "field": "transmission.seed",
+            "semantic_field": "seed",
+            "expected": 6434,
+            "observed": 6434,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "random seed 6434",
+            "evidence_kind": "batch_execution"
+          }
+        ],
+        "all_satisfied": true,
+        "failed": 0,
+        "unverified": 0
+      }
+    ],
+    "attempted": 1,
+    "batch_integrity": true,
+    "jointly_accepted": 1,
+    "all_satisfied": true,
+    "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+  },
+  "purpose_evidence": [
+    {
+      "family": "transmission_transfer",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Transfer ports and finite MW protocol for a transfer experiment"
+      ]
+    }
+  ],
+  "comparability_verified": null,
+  "requested_metrics_available": true,
+  "response_target": null,
+  "measurements": [
+    {
+      "sample_id": "sample_00000",
+      "min_voltage_pu": 0.9920647355040086,
+      "max_voltage_pu": 1.0,
+      "loss_kw": 2850.487792266791,
+      "max_loading_ratio": 0.5954910522303016
+    }
+  ],
+  "downstream_work": [
+    "Execute specific power transfer experiments with defined source/sink ports and MW protocols.",
+    "Perform N-1 contingency analysis.",
+    "Conduct dynamic stability studies."
+  ],
+  "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+}

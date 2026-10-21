@@ -1,5 +1,8 @@
 # Verified models and research evidence
 
+> October 21 update: [twelve-purpose generation](intent_v4/README.md) adds **39/39 final accepted tasks and 59 model variants**, with twelve representative native exports. These are a separate development coverage cohort from the records below. The [updated method](../paper/METHOD.md) and [case studies](../paper/CASE_STUDIES.md) explain the combined evidence.
+
+
 The primary outcome is **final model correctness**: the saved case satisfies the request, passes its implemented electrical checks and can be loaded through the declared export. Recoverable intermediate errors do not invalidate a correct final delivery.
 
 ## 1. Requirement-controlled generation and revision

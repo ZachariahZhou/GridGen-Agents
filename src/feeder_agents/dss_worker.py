@@ -257,13 +257,23 @@ def _start_locked():
         raise OpenDSSError('OpenDSS worker initialization failed: ' + ready.get('message', 'unknown error'))
 
 
-def _request(payload):
+def _request(payload, *, timeout=None, before_step=None):
+    timeout = _TIMEOUT if timeout is None else timeout
     with _lock:
         try:
             _start_locked()
             _channel.settimeout(_TIMEOUT)
             _send(_channel, payload)
-            reply = _receive(_channel, _TIMEOUT)
+            deadline = time.monotonic() + timeout
+            while True:
+                reply = _receive(_channel, max(.001, deadline-time.monotonic()))
+                if reply.get('event') != 'before_daily_step':
+                    break
+                if before_step is None:
+                    raise ValueError('Unexpected solver progress event')
+                before_step(reply['index'])
+                _channel.settimeout(max(.001, deadline-time.monotonic()))
+                _send(_channel, dict(proceed=True))
         except BaseException as exc:
             code = _process.poll() if _process is not None else None
             _close_locked()
@@ -279,6 +289,16 @@ def _request(payload):
 
 def solve(master):
     return _request(dict(operation='solve', master=str(Path(master).resolve())))
+
+
+def solve_daily(master, profiles, directory):
+    """One context, bounded operation, with parent-side accounting before each solve."""
+    from .simulation import _validate_dss_versions
+    from .solver_accounting import record_ac_solve
+    _validate_dss_versions()
+    return _request(dict(operation='daily', master=str(Path(master).resolve()),
+        profiles=str(Path(profiles).resolve()), directory=str(Path(directory).resolve())),
+        timeout=300, before_step=lambda index: record_ac_solve('opendss'))
 
 
 def worker_diagnostics():
@@ -321,6 +341,15 @@ def _main(read_fd, write_fd, parent_pid):
                     with _fresh_dss_context() as engine:
                         result = _simulate_with_engine(Path(request['master']), engine)
                     completed += 1
+                elif request['operation'] == 'daily':
+                    from .timeseries_solver import run_daily_with_engine
+                    def before_step(index):
+                        _send(channel, dict(event='before_daily_step', index=index))
+                        if not _receive(channel, _TIMEOUT).get('proceed'):
+                            raise RuntimeError('Daily solve was not authorized by its caller')
+                    with _fresh_dss_context() as engine:
+                        result = run_daily_with_engine(request, engine, before_step)
+                    completed += result['attempted_steps']
                 elif request['operation'] == 'diagnostics':
                     _, wrapper, api, events = _dss_lifecycle()
                     result = dict(pid=os.getpid(), completed_solves=completed,

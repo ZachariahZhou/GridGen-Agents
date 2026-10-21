@@ -1,0 +1,12 @@
+{
+  "id": "voltage_control_2",
+  "family": "voltage_control",
+  "variant": 2,
+  "n_buses": 37,
+  "domain": "distribution",
+  "seed": 6241,
+  "request": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Prepare it for voltage control research. Choose appropriate load placement and line parameters. I will supply the controller; do not invent a sensitivity target. Use random seed 6241. Explain inferred model choices.",
+  "purposes": [
+    "voltage_control"
+  ]
+}

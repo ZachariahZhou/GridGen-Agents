@@ -1,0 +1,14 @@
+{
+  "id": "combined_transmission",
+  "family": "combined",
+  "variant": 3,
+  "n_buses": 197,
+  "domain": "transmission",
+  "seed": 7129,
+  "purposes": [
+    "topology_analysis",
+    "power_flow",
+    "transmission_transfer"
+  ],
+  "request": "Generate one 197-bus 220 kV meshed transmission network with total demand 900 MW for topology benchmarking, power-flow research and transmission power transfer studies. Choose reasonable generator placement and corridors. Only a valid base model is requested, without a specified electrical-response target. Use random seed 7129."
+}

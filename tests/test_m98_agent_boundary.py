@@ -149,15 +149,14 @@ def test_reader_preserves_response_hash_verification(tmp_path):
         tools['read_experiment_result'].invoke({'experiment_id': 'response_case'})
 
 
-def test_completed_study_keeps_output_without_unverified_terminal_delivery(tmp_path):
+def test_completed_study_requires_artifacts_before_terminal_delivery(tmp_path):
     from feeder_agents.agent_results import design_output
     directory = tmp_path/'studies/paired'
     directory.mkdir(parents=True)
     output = dict(status='completed', outcome={'directory': str(directory), 'base_cases': 1},
         verified_report='Paired study completed; inspect its condition reports.')
-    result = design_output(tmp_path, output)
-    assert result == output
-    assert 'delivery' not in result
+    with pytest.raises(FileNotFoundError):
+        design_output(tmp_path, output)
 
 
 def test_result_reader_rejects_symlink_escape(tmp_path):

@@ -27,7 +27,11 @@ class ResponseBrief(StrictModel):
 
 
 def is_response_request(request):
-    for clause in re.split(r'[。；;\n]', request):
+    from .source_intent import source_atoms
+    for atom in source_atoms(request):
+        if atom['scope'] in ('negative','reference'):
+            continue
+        clause=atom['text']
         if re.search('(?:\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u8981\u6c42|\u4e0d\u8981|without|do not need)\\s*(?:\u5206\u6790|\u8ba1\u7b97|\u8003\u8651|\u63a7\u5236)?\\s*(?:\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u654f\u611f\u5ea6|sensitivity|electrical response)', clause, re.I): continue
         if re.search('\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u7535\u538b\u654f\u611f|\u7535\u538b.{0,10}\u654f\u611f|\u529f\u7387\u8f6c\u79fb\u54cd\u5e94|sensitivity|electrical[ -]response|voltage[ -]sensitive', clause, re.I): return True
     return False

@@ -1,0 +1,341 @@
+{
+  "accepted": true,
+  "electrical_accepted": true,
+  "suitability": {
+    "status": "evaluated",
+    "satisfied": true,
+    "checks": [
+      {
+        "id": "phase_resolved",
+        "purposes": [
+          "phase_balancing"
+        ],
+        "condition": "Every model has consistent bus/phase P, Q and PV injections.",
+        "remedy": "Select a phase-resolved representation and preserve scalar/per-phase injection consistency.",
+        "evidence": [
+          "phase balancing"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+        "passed": true
+      },
+      {
+        "id": "switching_paths",
+        "purposes": [
+          "network_reconfiguration"
+        ],
+        "condition": "Radial energized base with at least one valid normally-open alternative path in every model.",
+        "remedy": "Provide a nonduplicate, phase/voltage-compatible tie between existing buses; verify the switched case separately.",
+        "evidence": [
+          "feeder reconfiguration"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+        "passed": true
+      },
+      {
+        "id": "pv_injections",
+        "purposes": [
+          "pv_integration"
+        ],
+        "condition": "At least one delivered comparison case has positive PV injection.",
+        "remedy": "Include a positive PV case within the user-authorized capacity range.",
+        "evidence": [
+          "PV integration"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+        "passed": true
+      }
+    ],
+    "model_observations": [
+      {
+        "sample_id": "sample_00000",
+        "experiment_id": "variant_000",
+        "radial": true,
+        "usable_ties": 2,
+        "invalid_ties": [],
+        "multi_voltage": false,
+        "documented_lv_equipment": false,
+        "voltage_levels_kv": [
+          10.0
+        ],
+        "transformer_count": 0,
+        "phase_resolved": true,
+        "pv_kw": 0.0,
+        "total_kw": 360.0,
+        "single_phase_loads": 2
+      },
+      {
+        "sample_id": "sample_00000",
+        "experiment_id": "variant_001",
+        "radial": true,
+        "usable_ties": 2,
+        "invalid_ties": [],
+        "multi_voltage": false,
+        "documented_lv_equipment": false,
+        "voltage_levels_kv": [
+          10.0
+        ],
+        "transformer_count": 0,
+        "phase_resolved": true,
+        "pv_kw": 180.0,
+        "total_kw": 360.0,
+        "single_phase_loads": 2
+      },
+      {
+        "sample_id": "sample_00000",
+        "experiment_id": "variant_002",
+        "radial": true,
+        "usable_ties": 2,
+        "invalid_ties": [],
+        "multi_voltage": false,
+        "documented_lv_equipment": false,
+        "voltage_levels_kv": [
+          10.0
+        ],
+        "transformer_count": 0,
+        "phase_resolved": true,
+        "pv_kw": 360.0,
+        "total_kw": 360.0,
+        "single_phase_loads": 2
+      }
+    ],
+    "recommendations": [],
+    "purpose_coverage": [
+      {
+        "family": "voltage_control",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      },
+      {
+        "family": "pv_integration",
+        "check_ids": [
+          "pv_injections"
+        ],
+        "scope": "Specific prerequisites"
+      },
+      {
+        "family": "phase_balancing",
+        "check_ids": [
+          "phase_resolved"
+        ],
+        "scope": "Specific prerequisites"
+      },
+      {
+        "family": "network_reconfiguration",
+        "check_ids": [
+          "switching_paths"
+        ],
+        "scope": "Specific prerequisites"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "observed_phenomena": {
+    "source_power_samples": 3,
+    "reverse_flow_detected": false,
+    "import_export_contrast": false,
+    "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+  },
+  "compiled_requirement_acceptance": {
+    "samples": [
+      {
+        "sample_id": "sample_00000",
+        "electrical_accepted": true,
+        "model_accepted": true,
+        "joint_accepted": true,
+        "stage": "model",
+        "checks": [
+          {
+            "id": "compiled_0",
+            "field": "n_buses",
+            "semantic_field": "n_buses",
+            "expected": 41,
+            "observed": 41,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "41-bus",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_1",
+            "field": "voltage_kv",
+            "semantic_field": "voltage_kv",
+            "expected": 10,
+            "observed": 10.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "10 kV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_2",
+            "field": "total_kw_min",
+            "semantic_field": "total_kw_min",
+            "expected": 360,
+            "observed": 360.0,
+            "operator": "ge",
+            "status": "passed",
+            "evidence": "total load 360 kW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_3",
+            "field": "total_kw_max",
+            "semantic_field": "total_kw_max",
+            "expected": 360,
+            "observed": 360.0,
+            "operator": "le",
+            "status": "passed",
+            "evidence": "total load 360 kW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_4",
+            "field": "scenario.kind",
+            "semantic_field": "scene",
+            "expected": "rural",
+            "observed": "rural",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "rural feeder",
+            "evidence_kind": "configuration"
+          },
+          {
+            "id": "compiled_5",
+            "field": "phase_design.mode",
+            "semantic_field": "phase_model",
+            "expected": "unbalanced",
+            "observed": "unbalanced",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "unbalanced phase-resolved loads",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_6",
+            "field": "phase_design.single_phase_laterals",
+            "semantic_field": "phase_design.single_phase_laterals",
+            "expected": 2,
+            "observed": 2,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "two single-phase laterals",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_7",
+            "field": "seed",
+            "semantic_field": "seed",
+            "expected": 7103,
+            "observed": 7103,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "random seed 7103",
+            "evidence_kind": "batch_execution"
+          }
+        ],
+        "all_satisfied": true,
+        "failed": 0,
+        "unverified": 0
+      }
+    ],
+    "attempted": 1,
+    "batch_integrity": true,
+    "jointly_accepted": 1,
+    "all_satisfied": true,
+    "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+  },
+  "purpose_evidence": [
+    {
+      "family": "voltage_control",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Controller, actuator locations and limits, control law and tuning"
+      ]
+    },
+    {
+      "family": "pv_integration",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "PV location/controller variants need an additional study executor"
+      ]
+    },
+    {
+      "family": "phase_balancing",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Phase reassignment algorithm and permitted switching actions"
+      ]
+    },
+    {
+      "family": "network_reconfiguration",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Switching optimizer, outage specification and restoration objective"
+      ]
+    }
+  ],
+  "comparability_verified": true,
+  "requested_metrics_available": true,
+  "response_target": null,
+  "measurements": [
+    {
+      "sample_id": "sample_00000",
+      "base_case_id": "base/sample_00000",
+      "pv_capacity_ratio": 0.0,
+      "load_scale": 1.0,
+      "effective_pv_ratio": 0.0,
+      "paired_verified": true,
+      "min_voltage_pu": 0.9953973211360141,
+      "max_voltage_pu": 1.0000580248418325,
+      "loss_kw": 0.5452525508418187,
+      "max_vuf_percent": 0.06356133581005884,
+      "max_loading_ratio": 0.17261060560328076,
+      "source_kw": 360.5452521789457
+    },
+    {
+      "sample_id": "sample_00000",
+      "base_case_id": "base/sample_00000",
+      "pv_capacity_ratio": 0.5,
+      "load_scale": 1.0,
+      "effective_pv_ratio": 0.5,
+      "paired_verified": true,
+      "min_voltage_pu": 0.9970125709986304,
+      "max_voltage_pu": 0.9999808832155438,
+      "loss_kw": 0.17582583633190985,
+      "max_vuf_percent": 0.03600396011699233,
+      "max_loading_ratio": 0.09801024614993649,
+      "source_kw": 180.17582579390222
+    },
+    {
+      "sample_id": "sample_00000",
+      "base_case_id": "base/sample_00000",
+      "pv_capacity_ratio": 1.0,
+      "load_scale": 1.0,
+      "effective_pv_ratio": 1.0,
+      "paired_verified": true,
+      "min_voltage_pu": 0.9986194528688881,
+      "max_voltage_pu": 0.9999797546511476,
+      "loss_kw": 0.0529466197662703,
+      "max_vuf_percent": 0.01970853118597245,
+      "max_loading_ratio": 0.0537787196292775,
+      "source_kw": 0.05294661951586948
+    }
+  ],
+  "downstream_work": [
+    "Controller design and simulation",
+    "Switching optimization algorithm execution",
+    "Dynamic stability analysis"
+  ],
+  "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+}

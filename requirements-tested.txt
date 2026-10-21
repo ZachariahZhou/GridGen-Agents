@@ -1,5 +1,7 @@
-# Direct dependencies used for the local M87 release checks.
+# Direct dependencies used for the local 0.2.0 publication checks (2026-10-21).
 # Not a complete transitive or cross-platform lock.
+dss-python==0.15.7
+dss-python-backend==0.14.5
 langchain==1.4.2
 langchain-openai==1.6.3
 langgraph==1.2.12

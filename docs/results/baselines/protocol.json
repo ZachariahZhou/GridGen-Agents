@@ -1,0 +1,48 @@
+{
+  "study": "Task-matched baseline comparison",
+  "date": "2026-10-20",
+  "source_cases": "m101_language_evidence_v1: all 15 positive authored requests, no outcome filtering",
+  "cohorts": {
+    "outer": {
+      "arms": [
+        "one_proposal",
+        "full_outer"
+      ],
+      "repetitions": [
+        0,
+        1
+      ],
+      "cases": 15
+    },
+    "construction": {
+      "arms": [
+        "single_plan",
+        "staged_tools"
+      ],
+      "repetitions": [
+        0,
+        1
+      ],
+      "case_ids": [
+        "construction_d01",
+        "construction_d02",
+        "construction_d03",
+        "construction_d04",
+        "construction_h01",
+        "construction_h02",
+        "construction_t01",
+        "construction_t02"
+      ]
+    }
+  },
+  "model": "read from .env; qwen3.7-plus at protocol creation",
+  "primary_endpoint": "Final saved model satisfies original request, electrical checks and reload; recoverable intermediate errors do not invalidate it.",
+  "comparison": "Shared professional constructors and solvers. Staged tools is our literature-inspired adapter, not the original Deng implementation.",
+  "scope": "Development tasks; repeated calls hold physical network seed fixed. No claim of unseen-network generalization.",
+  "budgets": {
+    "total_model_calls": 24,
+    "api_timeout_seconds": 40,
+    "conversation_timeout_seconds": 180
+  },
+  "retain_all_failures": true
+}

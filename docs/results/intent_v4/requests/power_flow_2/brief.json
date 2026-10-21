@@ -1,0 +1,1918 @@
+{
+  "status": "ready",
+  "intent": {
+    "summary": "Generate a 37-bus, 10 kV urban distribution feeder with 420 kW total load for power-flow algorithm research reference.",
+    "task": "feeder",
+    "inverse": null,
+    "inverse_evidence": "",
+    "assignments": [
+      {
+        "field": "n_buses",
+        "value": 37,
+        "origin": "user",
+        "evidence": "37-bus",
+        "reason": "Explicit total bus count including source."
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10,
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Explicit medium voltage level."
+      },
+      {
+        "field": "scenario.kind",
+        "value": "urban",
+        "origin": "user",
+        "evidence": "urban",
+        "reason": "Explicit scenario type."
+      },
+      {
+        "field": "total_kw_min",
+        "value": 420,
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "total_kw_max",
+        "value": 420,
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "seed",
+        "value": 6210,
+        "origin": "user",
+        "evidence": "random seed 6210",
+        "reason": "Explicit random seed for reproducibility."
+      },
+      {
+        "field": "scenario.engineering_profile",
+        "value": "urban",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Urban 10 kV feeder; 'urban' profile selects realistic equipment parameters suitable for urban cable/overhead mix."
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "balanced",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Default balanced model for standard power-flow reference unless unbalanced analysis is explicitly requested."
+      },
+      {
+        "field": "pv_ratio",
+        "value": 0,
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "No PV mentioned; set to zero to provide a clean base case for algorithm testing."
+      }
+    ],
+    "pv_ratios": null,
+    "load_scales": null,
+    "rule_ids": [],
+    "blocking_questions": [],
+    "unsupported": [],
+    "assumptions": [],
+    "research_design": {
+      "objective": "Provide a static 37-bus 10 kV urban distribution network model with 420 kW load as a reference case for external power-flow algorithm validation.",
+      "evidence": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Prepare a reference for power-flow algorithm research; I will run my own solver.",
+      "rationale": "The user requires a deterministic, electrically valid distribution grid model to test their own solver. The model must strictly adhere to the specified size (37 buses), voltage (10 kV), location type (urban), and load (420 kW). Using seed 6210 ensures reproducibility. Urban engineering profile provides realistic impedance and rating data derived from actual urban feeders, enhancing the validity of the reference without requiring manual parameter entry.",
+      "purposes": [
+        {
+          "family": "power_flow",
+          "evidence": "power-flow algorithm research",
+          "requested_delivery": "model_preparation"
+        }
+      ],
+      "factors": [],
+      "preserve": [],
+      "metrics": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw",
+        "max_loading_ratio"
+      ],
+      "downstream_work": [
+        "External power-flow solver execution",
+        "Algorithm convergence and accuracy comparison"
+      ],
+      "response_target": null
+    }
+  },
+  "plan_type": "feeder",
+  "plan": {
+    "export_formats": [
+      "opendss"
+    ],
+    "research_question": "Generate a 37-bus, 10 kV urban distribution feeder with 420 kW total load for power-flow algorithm research reference.",
+    "spec": {
+      "network_kind": "distribution",
+      "document_rules": [],
+      "repair_policy": {
+        "strategy": "fixed",
+        "allow_rewire": false,
+        "preview_limit": 2,
+        "max_candidates": 8
+      },
+      "scenario": {
+        "load_placement": "all_nodes",
+        "reference_case_id": null,
+        "kind": "urban",
+        "layout": "spatial_mst",
+        "engineering_profile": "urban",
+        "topology": null,
+        "tie_count": 0,
+        "load_shape": "heterogeneous",
+        "load_concentration": 2,
+        "calibration_profile": null,
+        "empirical_weight": 0.7,
+        "village_count": null,
+        "trunk_fraction": 0.3,
+        "aspect_ratio": null,
+        "positions_km": null
+      },
+      "phase_design": {
+        "mode": "balanced",
+        "load_phase_weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "pv_phase_weights": null,
+        "single_phase_laterals": null,
+        "two_phase_laterals": null,
+        "max_vuf_percent": 2
+      },
+      "equipment_design": {
+        "mode": "auto",
+        "reference_feeders": [
+          "J1",
+          "K1",
+          "Ckt5",
+          "Ckt24"
+        ],
+        "source_weighting": "equal_feeder",
+        "loading_margin": 0.8,
+        "capacity_band": 2,
+        "conditioning": "length_voltage",
+        "length_bandwidth": 0.65,
+        "voltage_drop_budget_pu": 0.05,
+        "selection_reason": "Scenario construction, phase count, downstream endpoint capacity and observed usage frequency."
+      },
+      "count": 1,
+      "n_buses": 37,
+      "n_loads_min": 36,
+      "n_loads_max": 36,
+      "total_kw_min": 420.0,
+      "total_kw_max": 420.0,
+      "voltage_kv": 10.0,
+      "frequency_hz": 50,
+      "power_factor": 0.95,
+      "pv_ratio": 0.0,
+      "segment_km_min": 0.05,
+      "segment_km_max": 0.25,
+      "seed": 6210,
+      "mode": "normal",
+      "load_semantics": "aggregated",
+      "special_pf_agreement": false,
+      "max_repairs": 2
+    },
+    "parameter_origins": {
+      "network_kind": "default",
+      "document_rules": "default",
+      "repair_policy": "default",
+      "scenario": "user",
+      "phase_design": "user",
+      "equipment_design": "default",
+      "count": "default",
+      "n_buses": "user",
+      "n_loads_min": "default",
+      "n_loads_max": "default",
+      "total_kw_min": "user",
+      "total_kw_max": "user",
+      "voltage_kv": "user",
+      "frequency_hz": "default",
+      "power_factor": "default",
+      "pv_ratio": "inferred",
+      "segment_km_min": "default",
+      "segment_km_max": "default",
+      "seed": "user",
+      "mode": "default",
+      "load_semantics": "default",
+      "special_pf_agreement": "default",
+      "max_repairs": "default",
+      "scenario.load_placement": "default",
+      "scenario.reference_case_id": "default",
+      "scenario.kind": "user",
+      "scenario.layout": "default",
+      "scenario.engineering_profile": "inferred",
+      "scenario.topology": "default",
+      "scenario.tie_count": "default",
+      "scenario.load_shape": "default",
+      "scenario.load_concentration": "default",
+      "scenario.calibration_profile": "default",
+      "scenario.empirical_weight": "default",
+      "scenario.village_count": "default",
+      "scenario.trunk_fraction": "default",
+      "scenario.aspect_ratio": "default",
+      "scenario.positions_km": "default",
+      "repair_policy.strategy": "default",
+      "repair_policy.allow_rewire": "default",
+      "repair_policy.preview_limit": "default",
+      "repair_policy.max_candidates": "default",
+      "phase_design.mode": "inferred",
+      "phase_design.load_phase_weights": "default",
+      "phase_design.pv_phase_weights": "default",
+      "phase_design.single_phase_laterals": "default",
+      "phase_design.two_phase_laterals": "default",
+      "phase_design.max_vuf_percent": "default",
+      "equipment_design.mode": "default",
+      "equipment_design.reference_feeders": "default",
+      "equipment_design.source_weighting": "default",
+      "equipment_design.loading_margin": "default",
+      "equipment_design.capacity_band": "default",
+      "equipment_design.conditioning": "default",
+      "equipment_design.length_bandwidth": "default",
+      "equipment_design.voltage_drop_budget_pu": "default",
+      "equipment_design.selection_reason": "default"
+    },
+    "assumptions": [
+      "Scenario labels do not imply calibrated electrical values; empirical_tree calibrates only named marginals and retains explicit transfer priors.",
+      "Layout=spatial_mst; kind=urban; effective aspect ratio=1.",
+      "Local km coordinates, balanced 10 kV single-voltage snapshot, equipment provenance recorded; selected voltage-profile defaults are research assumptions.",
+      "Load placement=all_nodes; reference=None; planned total buses=(37, 37). Node-count and positive-load-count defaults are separate; reference-derived defaults are transfer assumptions.",
+      "Document rules are experiment-scoped candidate interpretations, not certified regulatory clauses.",
+      "Independent seeded cases; controlled multi-factor or paired sweeps require separate explicit plans.",
+      "scenario.engineering_profile: Urban 10 kV feeder; 'urban' profile selects realistic equipment parameters suitable for urban cable/overhead mix.",
+      "phase_design.mode: Default balanced model for standard power-flow reference unless unbalanced analysis is explicitly requested.",
+      "pv_ratio: No PV mentioned; set to zero to provide a clean base case for algorithm testing."
+    ],
+    "metrics": [
+      "total_line_km",
+      "max_source_path_km",
+      "max_degree",
+      "max_depth",
+      "min_voltage_pu",
+      "max_voltage_pu",
+      "solver_converged"
+    ],
+    "sampling": "seeded_independent_cases"
+  },
+  "parameter_evidence": [
+    {
+      "field": "n_buses",
+      "value": 37,
+      "origin": "user",
+      "evidence": "37-bus",
+      "reason": "Explicit total bus count including source."
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Explicit medium voltage level."
+    },
+    {
+      "field": "scenario.kind",
+      "value": "urban",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Explicit scenario type."
+    },
+    {
+      "field": "total_kw_min",
+      "value": 420,
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "total_kw_max",
+      "value": 420,
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "seed",
+      "value": 6210,
+      "origin": "user",
+      "evidence": "random seed 6210",
+      "reason": "Explicit random seed for reproducibility."
+    },
+    {
+      "field": "scenario.engineering_profile",
+      "value": "urban",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Urban 10 kV feeder; 'urban' profile selects realistic equipment parameters suitable for urban cable/overhead mix."
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "balanced",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Default balanced model for standard power-flow reference unless unbalanced analysis is explicitly requested."
+    },
+    {
+      "field": "pv_ratio",
+      "value": 0,
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "No PV mentioned; set to zero to provide a clean base case for algorithm testing."
+    }
+  ],
+  "notice": "Origin quotes are checked, but semantic extraction is not a formal proof of complete intent understanding.",
+  "research_design": {
+    "objective": "Provide a static 37-bus 10 kV urban distribution network model with 420 kW load as a reference case for external power-flow algorithm validation.",
+    "evidence": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Prepare a reference for power-flow algorithm research; I will run my own solver.",
+    "rationale": "The user requires a deterministic, electrically valid distribution grid model to test their own solver. The model must strictly adhere to the specified size (37 buses), voltage (10 kV), location type (urban), and load (420 kW). Using seed 6210 ensures reproducibility. Urban engineering profile provides realistic impedance and rating data derived from actual urban feeders, enhancing the validity of the reference without requiring manual parameter entry.",
+    "purposes": [
+      {
+        "family": "power_flow",
+        "evidence": "power-flow algorithm research",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "factors": [],
+    "preserve": [],
+    "metrics": [
+      "min_voltage_pu",
+      "max_voltage_pu",
+      "loss_kw",
+      "max_loading_ratio"
+    ],
+    "downstream_work": [
+      "External power-flow solver execution",
+      "Algorithm convergence and accuracy comparison"
+    ],
+    "response_target": null,
+    "purpose_analysis": [
+      {
+        "family": "power_flow",
+        "evidence": "power-flow algorithm research",
+        "requested_delivery": "model_preparation",
+        "title": "Power-flow methods",
+        "domains": [
+          "distribution",
+          "transmission"
+        ],
+        "support": "model_and_snapshot",
+        "design_considerations": [
+          "Choose a representation matching the algorithm; phase-resolved distribution or positive-sequence transmission.",
+          "Preserve requested counts and injections; disclose inferred topology, loading and generator placement."
+        ],
+        "measurements": [
+          "min_voltage_pu",
+          "max_voltage_pu",
+          "loss_kw"
+        ],
+        "additional_inputs": [
+          "External algorithm and comparison tolerances"
+        ],
+        "boundary": "A converged reference does not establish difficulty or accuracy of an external solver.",
+        "analysis_executed": false,
+        "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+      }
+    ],
+    "purpose_coverage": {
+      "source_cues": [
+        {
+          "family": "power_flow",
+          "evidence": "power-flow",
+          "requested_delivery": "model_preparation"
+        }
+      ],
+      "added_from_source": [],
+      "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+    },
+    "compiler_version": "research_intent_v4",
+    "execution": "feeder",
+    "assumptions": [],
+    "parameter_decisions": [
+      {
+        "field": "n_buses",
+        "value": 37,
+        "origin": "user",
+        "evidence": "37-bus",
+        "reason": "Explicit total bus count including source."
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10,
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Explicit medium voltage level."
+      },
+      {
+        "field": "scenario.kind",
+        "value": "urban",
+        "origin": "user",
+        "evidence": "urban",
+        "reason": "Explicit scenario type."
+      },
+      {
+        "field": "total_kw_min",
+        "value": 420,
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "total_kw_max",
+        "value": 420,
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "seed",
+        "value": 6210,
+        "origin": "user",
+        "evidence": "random seed 6210",
+        "reason": "Explicit random seed for reproducibility."
+      },
+      {
+        "field": "scenario.engineering_profile",
+        "value": "urban",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Urban 10 kV feeder; 'urban' profile selects realistic equipment parameters suitable for urban cable/overhead mix."
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "balanced",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Default balanced model for standard power-flow reference unless unbalanced analysis is explicitly requested."
+      },
+      {
+        "field": "pv_ratio",
+        "value": 0,
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "No PV mentioned; set to zero to provide a clean base case for algorithm testing."
+      }
+    ],
+    "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+    "suitability_contract": {
+      "version": "research_suitability_v1",
+      "checks": [],
+      "purposes": [
+        {
+          "family": "power_flow",
+          "check_ids": [],
+          "scope": "Base model and declared measurements only"
+        }
+      ],
+      "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+    },
+    "decision_trace": [
+      {
+        "field": "n_buses",
+        "value": 37,
+        "purposes": [
+          "power_flow"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "37-bus",
+        "reason": "Explicit total bus count including source.",
+        "requested_value": 37,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10.0,
+        "purposes": [
+          "power_flow"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Explicit medium voltage level.",
+        "requested_value": 10,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.kind",
+        "value": "urban",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "urban",
+        "reason": "Explicit scenario type.",
+        "requested_value": "urban",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_min",
+        "value": 420.0,
+        "purposes": [
+          "power_flow"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand.",
+        "requested_value": 420,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_max",
+        "value": 420.0,
+        "purposes": [
+          "power_flow"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 420 kW",
+        "reason": "Fixed total active power demand.",
+        "requested_value": 420,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "seed",
+        "value": 6210,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "random seed 6210",
+        "reason": "Explicit random seed for reproducibility.",
+        "requested_value": 6210,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.engineering_profile",
+        "value": "urban",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Urban 10 kV feeder; 'urban' profile selects realistic equipment parameters suitable for urban cable/overhead mix.",
+        "requested_value": "urban",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "balanced",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Default balanced model for standard power-flow reference unless unbalanced analysis is explicitly requested.",
+        "requested_value": "balanced",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "pv_ratio",
+        "value": 0.0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "No PV mentioned; set to zero to provide a clean base case for algorithm testing.",
+        "requested_value": 0,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "count",
+        "value": 1,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "power_factor",
+        "value": 0.95,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.layout",
+        "value": "spatial_mst",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.tie_count",
+        "value": 0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.load_shape",
+        "value": "heterogeneous",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.load_phase_weights",
+        "value": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.pv_phase_weights",
+        "value": null,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "equipment_design.mode",
+        "value": "auto",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_min",
+        "value": 0.05,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_max",
+        "value": 0.25,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "repair_policy.strategy",
+        "value": "fixed",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      }
+    ]
+  },
+  "construction_preview": {
+    "seed": 995745690,
+    "constructed": true,
+    "ac_validated": false,
+    "research_observations": {
+      "radial": true,
+      "usable_ties": 0,
+      "invalid_ties": [],
+      "multi_voltage": false,
+      "documented_lv_equipment": false,
+      "voltage_levels_kv": [
+        10.0
+      ],
+      "transformer_count": 0,
+      "phase_resolved": false,
+      "pv_kw": 0.0,
+      "total_kw": 420.0,
+      "single_phase_loads": 0
+    },
+    "scope": "First seeded network only; every delivered sample still requires physical validation"
+  },
+  "interpreter_model": "qwen3.7-plus",
+  "request": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Prepare a reference for power-flow algorithm research; I will run my own solver. Select sensible model conditions. Use random seed 6210. Explain inferred model choices.",
+  "preference_snapshot": {},
+  "interpretation_corrections": [
+    "1 validation error for ExperimentSpec\nscenario.engineering_profile\n  Input should be 'generic', 'urban' or 'rural' [type=literal_error, input_value='auto', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error"
+  ],
+  "interpretation_traces": [
+    "experiments/core_intent_matrix_20261021/repair/power_flow_2/model_calls/ea6a39ae3481471cbec7cd336ebb173c/attempt_01.json",
+    "experiments/core_intent_matrix_20261021/repair/power_flow_2/model_calls/ea6a39ae3481471cbec7cd336ebb173c/attempt_02.json"
+  ],
+  "taxonomy_reference_snapshot": {
+    "model_count": 36,
+    "family_counts": {
+      "pnnl_taxonomy": 24,
+      "pge_prototypes": 12
+    },
+    "boundary": "36 representative models, not 575+2700 raw utility feeders. Each model is a separate reference stratum; PV variants are not additional feeders. Static GLM extraction only, no source power-flow verification or DSS conversion. No verified geographic coordinates or urban/rural labels; overhead share is not an urban/rural classifier. Line lengths and phase mixtures inform design hypotheses, not mandatory engineering rules. Equipment remains inventory-only until electrical conversion and rating checks pass. Transformer configuration statistics count definitions, not installed transformer usage.",
+    "cases": [
+      {
+        "case_id": "GC-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.0,
+        "line_phase_counts": {
+          "ABC": 18
+        },
+        "line_voltage_counts": {
+          "mv": 18
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 0,
+            "p10": null,
+            "median": null,
+            "p90": null
+          },
+          "underground_line": {
+            "count": 18,
+            "p10": 0.00390543288,
+            "median": 0.031101334799999998,
+            "p90": 0.13524987936
+          }
+        }
+      },
+      {
+        "case_id": "PGE_AL0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.7695939565627951,
+        "line_phase_counts": {
+          "ABC": 350,
+          "AB": 258,
+          "BC": 329,
+          "C": 90,
+          "AC": 16,
+          "A": 16
+        },
+        "line_voltage_counts": {
+          "mv": 1059
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 815,
+            "p10": 0.0313944010046208,
+            "median": 0.0725424023213568,
+            "p90": 0.1773326456746445
+          },
+          "underground_line": {
+            "count": 244,
+            "p10": 0.01481328047402496,
+            "median": 0.070104002243328,
+            "p90": 0.14478000463295998
+          }
+        }
+      },
+      {
+        "case_id": "PGE_AT0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.4462081128747795,
+        "line_phase_counts": {
+          "ABC": 296,
+          "AB": 271
+        },
+        "line_voltage_counts": {
+          "mv": 567
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 253,
+            "p10": 0.02414016077248512,
+            "median": 0.06156960197022719,
+            "p90": 0.1303934441725901
+          },
+          "underground_line": {
+            "count": 314,
+            "p10": 0.015331440490606078,
+            "median": 0.070104002243328,
+            "p90": 0.13432536429841152
+          }
+        }
+      },
+      {
+        "case_id": "PGE_BR0015",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.18478260869565216,
+        "line_phase_counts": {
+          "ABC": 183,
+          "AB": 1
+        },
+        "line_voltage_counts": {
+          "mv": 184
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 34,
+            "p10": 0.009845040315041279,
+            "median": 0.048006001536192,
+            "p90": 0.08738616279635711
+          },
+          "underground_line": {
+            "count": 150,
+            "p10": 0.009144000292608,
+            "median": 0.0371856011899392,
+            "p90": 0.14356080459394557
+          }
+        }
+      },
+      {
+        "case_id": "PGE_BU0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          4.37
+        ],
+        "overhead_fraction": 0.7421875,
+        "line_phase_counts": {
+          "AB": 12,
+          "ABC": 77,
+          "A": 20,
+          "C": 12,
+          "B": 7
+        },
+        "line_voltage_counts": {
+          "mv": 128
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 95,
+            "p10": 0.0146304004681728,
+            "median": 0.047853601531315196,
+            "p90": 0.08753856280123395
+          },
+          "underground_line": {
+            "count": 33,
+            "p10": 0.025968960831006718,
+            "median": 0.08382000268223999,
+            "p90": 0.18507456592238591
+          }
+        }
+      },
+      {
+        "case_id": "PGE_D0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.42830540037243947,
+        "line_phase_counts": {
+          "ABC": 456,
+          "AB": 67,
+          "BC": 14
+        },
+        "line_voltage_counts": {
+          "mv": 537
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 230,
+            "p10": 0.014813280474024961,
+            "median": 0.044805601433779194,
+            "p90": 0.10668000341376
+          },
+          "underground_line": {
+            "count": 307,
+            "p10": 0.006096000195071999,
+            "median": 0.024384000780287997,
+            "p90": 0.10308336329866755
+          }
+        }
+      },
+      {
+        "case_id": "PGE_HL0004",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          21.819
+        ],
+        "overhead_fraction": 0.82259767687434,
+        "line_phase_counts": {
+          "AB": 394,
+          "ABC": 1327,
+          "A": 153,
+          "C": 20
+        },
+        "line_voltage_counts": {
+          "mv": 1894
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 1558,
+            "p10": 0.0280416008973312,
+            "median": 0.08321040266273279,
+            "p90": 0.23076408738445042
+          },
+          "underground_line": {
+            "count": 336,
+            "p10": 0.0044196001414272,
+            "median": 0.0391668012533376,
+            "p90": 0.149352004779264
+          }
+        }
+      },
+      {
+        "case_id": "PGE_MC0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.9522935779816514,
+        "line_phase_counts": {
+          "ABC": 990,
+          "AB": 85,
+          "BC": 8,
+          "C": 3,
+          "AC": 4
+        },
+        "line_voltage_counts": {
+          "mv": 1090
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 1038,
+            "p10": 0.03343656106996992,
+            "median": 0.10668000341376,
+            "p90": 0.2866948891742362
+          },
+          "underground_line": {
+            "count": 52,
+            "p10": 0.047914561533265926,
+            "median": 0.10637520340400639,
+            "p90": 0.17138904548444928
+          }
+        }
+      },
+      {
+        "case_id": "PGE_MC0006",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.9361571516267649,
+        "line_phase_counts": {
+          "ABC": 1543,
+          "AB": 84,
+          "AC": 2
+        },
+        "line_voltage_counts": {
+          "mv": 1629
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 1525,
+            "p10": 0.032125921028029435,
+            "median": 0.09753600312115199,
+            "p90": 0.2526792080857344
+          },
+          "underground_line": {
+            "count": 104,
+            "p10": 0.018867120603747838,
+            "median": 0.073914002365248,
+            "p90": 0.15840456506894593
+          }
+        }
+      },
+      {
+        "case_id": "PGE_MO0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.4304812834224599,
+        "line_phase_counts": {
+          "ABC": 373,
+          "AB": 241,
+          "AC": 58,
+          "BC": 76
+        },
+        "line_voltage_counts": {
+          "mv": 748
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 322,
+            "p10": 0.02441448078126336,
+            "median": 0.05791200185318399,
+            "p90": 0.13216128422916099
+          },
+          "underground_line": {
+            "count": 426,
+            "p10": 0.015240000487679999,
+            "median": 0.079248002535936,
+            "p90": 0.19278600616915198
+          }
+        }
+      },
+      {
+        "case_id": "PGE_OC0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.7685185185185185,
+        "line_phase_counts": {
+          "ABC": 645,
+          "AB": 327
+        },
+        "line_voltage_counts": {
+          "mv": 972
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 747,
+            "p10": 0.024384000780287997,
+            "median": 0.060960001950719996,
+            "p90": 0.13283184425061886
+          },
+          "underground_line": {
+            "count": 225,
+            "p10": 0.015240000487679999,
+            "median": 0.0603504019312128,
+            "p90": 0.15111984483583485
+          }
+        }
+      },
+      {
+        "case_id": "PGE_PL0001",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          12.6
+        ],
+        "overhead_fraction": 0.3210332103321033,
+        "line_phase_counts": {
+          "ABC": 191,
+          "AB": 39,
+          "BC": 29,
+          "AC": 12
+        },
+        "line_voltage_counts": {
+          "mv": 271
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 87,
+            "p10": 0.02298192073542144,
+            "median": 0.092964002974848,
+            "p90": 0.31662625013155205
+          },
+          "underground_line": {
+            "count": 184,
+            "p10": 0.0067056002145792,
+            "median": 0.05120640163860479,
+            "p90": 0.1286560841169946
+          }
+        }
+      },
+      {
+        "case_id": "PGE_TMP0009",
+        "family": "pge_prototypes",
+        "source_voltage_ll_kv": [
+          21.819
+        ],
+        "overhead_fraction": 0.8940004742708086,
+        "line_phase_counts": {
+          "ABC": 1845,
+          "AB": 2071,
+          "A": 97,
+          "AC": 204
+        },
+        "line_voltage_counts": {
+          "mv": 4217
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 3770,
+            "p10": 0.0460248014727936,
+            "median": 0.11308080361858559,
+            "p90": 0.27432000877824
+          },
+          "underground_line": {
+            "count": 447,
+            "p10": 0.030480000975359998,
+            "median": 0.12954000414528,
+            "p90": 0.2848051291137638
+          }
+        }
+      },
+      {
+        "case_id": "R1-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.5
+        ],
+        "overhead_fraction": 0.6756198347107438,
+        "line_phase_counts": {
+          "A": 173,
+          "ABC": 158,
+          "C": 93,
+          "B": 59,
+          "AC": 1
+        },
+        "line_voltage_counts": {
+          "mv": 484
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 327,
+            "p10": 0.03685684272,
+            "median": 0.0611889048,
+            "p90": 0.10658228112000001
+          },
+          "underground_line": {
+            "count": 157,
+            "p10": 0.02129320608,
+            "median": 0.0902241528,
+            "p90": 0.20588819375999998
+          }
+        }
+      },
+      {
+        "case_id": "R1-12.47-2",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.5282258064516129,
+        "line_phase_counts": {
+          "ABC": 17,
+          "A": 54,
+          "C": 61,
+          "B": 88,
+          "BC": 24,
+          "AB": 4
+        },
+        "line_voltage_counts": {
+          "mv": 248
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 131,
+            "p10": 0.024384,
+            "median": 0.085737192,
+            "p90": 0.3165070632
+          },
+          "underground_line": {
+            "count": 117,
+            "p10": 0.02612398128,
+            "median": 0.1085426328,
+            "p90": 0.25645872000000003
+          }
+        }
+      },
+      {
+        "case_id": "R1-12.47-3",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.7894736842105263,
+        "line_phase_counts": {
+          "ABC": 24,
+          "AC": 3,
+          "C": 3,
+          "BC": 2,
+          "A": 3,
+          "B": 3
+        },
+        "line_voltage_counts": {
+          "mv": 38
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 30,
+            "p10": 0.033774369840000006,
+            "median": 0.07939506599999999,
+            "p90": 0.22431627984
+          },
+          "underground_line": {
+            "count": 8,
+            "p10": 0.02484275448,
+            "median": 0.049674932399999996,
+            "p90": 0.06679058015999999
+          }
+        }
+      },
+      {
+        "case_id": "R1-12.47-4",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.0,
+        "line_phase_counts": {
+          "ABC": 182,
+          "A": 25,
+          "C": 31
+        },
+        "line_voltage_counts": {
+          "mv": 238
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 0,
+            "p10": null,
+            "median": null,
+            "p90": null
+          },
+          "underground_line": {
+            "count": 238,
+            "p10": 0.0003048,
+            "median": 0.021183599999999997,
+            "p90": 0.10677144
+          }
+        }
+      },
+      {
+        "case_id": "R1-25.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          24.9
+        ],
+        "overhead_fraction": 0.5629139072847682,
+        "line_phase_counts": {
+          "ABC": 81,
+          "B": 22,
+          "C": 116,
+          "A": 66,
+          "AB": 1,
+          "BC": 1,
+          "AC": 15
+        },
+        "line_voltage_counts": {
+          "mv": 302
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 170,
+            "p10": 0.029984120880000003,
+            "median": 0.1625827584,
+            "p90": 1.06301685288
+          },
+          "underground_line": {
+            "count": 132,
+            "p10": 0.06254779464,
+            "median": 0.34137889559999995,
+            "p90": 1.4507931360000008
+          }
+        }
+      },
+      {
+        "case_id": "R2-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.4609756097560976,
+        "line_phase_counts": {
+          "ABC": 268,
+          "B": 61,
+          "A": 42,
+          "C": 35,
+          "AB": 3,
+          "BC": 1
+        },
+        "line_voltage_counts": {
+          "mv": 410
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 189,
+            "p10": 0.01515837456,
+            "median": 0.04268388719999999,
+            "p90": 0.07951031088000003
+          },
+          "underground_line": {
+            "count": 221,
+            "p10": 0.00466344,
+            "median": 0.052120799999999995,
+            "p90": 0.1261872
+          }
+        }
+      },
+      {
+        "case_id": "R2-12.47-2",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.9361702127659575,
+        "line_phase_counts": {
+          "A": 35,
+          "C": 51,
+          "ABC": 57,
+          "B": 42,
+          "AC": 1,
+          "BC": 1,
+          "AB": 1
+        },
+        "line_voltage_counts": {
+          "mv": 188
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 176,
+            "p10": 0.028885895999999998,
+            "median": 0.08228685599999999,
+            "p90": 0.188058552
+          },
+          "underground_line": {
+            "count": 12,
+            "p10": 0.012501372000000002,
+            "median": 0.12897611999999997,
+            "p90": 0.3936162816
+          }
+        }
+      },
+      {
+        "case_id": "R2-12.47-3",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.15373563218390804,
+        "line_phase_counts": {
+          "ABC": 257,
+          "AC": 11,
+          "C": 180,
+          "BC": 6,
+          "A": 131,
+          "B": 110,
+          "AB": 1
+        },
+        "line_voltage_counts": {
+          "mv": 696
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 107,
+            "p10": 0.0204295248,
+            "median": 0.059639606399999996,
+            "p90": 0.10195560000000001
+          },
+          "underground_line": {
+            "count": 589,
+            "p10": 0.00803074848,
+            "median": 0.05507735999999999,
+            "p90": 0.11040361968000002
+          }
+        }
+      },
+      {
+        "case_id": "R2-25.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          24.9
+        ],
+        "overhead_fraction": 0.6431718061674009,
+        "line_phase_counts": {
+          "ABC": 114,
+          "C": 52,
+          "B": 16,
+          "A": 45
+        },
+        "line_voltage_counts": {
+          "mv": 227
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 146,
+            "p10": 0.0196596,
+            "median": 0.0751332,
+            "p90": 0.29672279999999995
+          },
+          "underground_line": {
+            "count": 81,
+            "p10": 0.010667999999999999,
+            "median": 0.2121408,
+            "p90": 0.6958584
+          }
+        }
+      },
+      {
+        "case_id": "R2-35.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          34.5
+        ],
+        "overhead_fraction": 0.7723669309173273,
+        "line_phase_counts": {
+          "C": 144,
+          "ABC": 378,
+          "B": 162,
+          "A": 157,
+          "BC": 8,
+          "AC": 15,
+          "AB": 19
+        },
+        "line_voltage_counts": {
+          "mv": 883
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 682,
+            "p10": 0.02483089776,
+            "median": 0.13505840399999997,
+            "p90": 0.5240031074399999
+          },
+          "underground_line": {
+            "count": 201,
+            "p10": 0.011172748799999998,
+            "median": 0.1103470488,
+            "p90": 0.3447809208
+          }
+        }
+      },
+      {
+        "case_id": "R3-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.46296296296296297,
+        "line_phase_counts": {
+          "ABC": 364,
+          "AB": 47,
+          "BC": 27,
+          "AC": 55,
+          "A": 29,
+          "B": 9,
+          "C": 9
+        },
+        "line_voltage_counts": {
+          "mv": 540
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 250,
+            "p10": 0.0189738,
+            "median": 0.03899916,
+            "p90": 0.068144136
+          },
+          "underground_line": {
+            "count": 290,
+            "p10": 0.0158496,
+            "median": 0.05334,
+            "p90": 0.13972032
+          }
+        }
+      },
+      {
+        "case_id": "R3-12.47-2",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.4292682926829268,
+        "line_phase_counts": {
+          "B": 18,
+          "ABC": 170,
+          "A": 10,
+          "AB": 2,
+          "C": 5
+        },
+        "line_voltage_counts": {
+          "mv": 205
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 88,
+            "p10": 0.0038099999999999996,
+            "median": 0.0127586232,
+            "p90": 0.13451601239999997
+          },
+          "underground_line": {
+            "count": 117,
+            "p10": 0.010012009439999999,
+            "median": 0.0646849608,
+            "p90": 0.22111386816
+          }
+        }
+      },
+      {
+        "case_id": "R3-12.47-3",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.8220892274211099,
+        "line_phase_counts": {
+          "ABC": 667,
+          "AC": 316,
+          "BC": 413,
+          "AB": 336,
+          "B": 29,
+          "C": 38,
+          "A": 39
+        },
+        "line_voltage_counts": {
+          "mv": 1838
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 1511,
+            "p10": 0.0298704,
+            "median": 0.06623303999999999,
+            "p90": 0.11250168
+          },
+          "underground_line": {
+            "count": 327,
+            "p10": 0.02334768,
+            "median": 0.0826008,
+            "p90": 0.164592
+          }
+        }
+      },
+      {
+        "case_id": "R4-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          13.8
+        ],
+        "overhead_fraction": 0.9026915113871635,
+        "line_phase_counts": {
+          "B": 119,
+          "ABC": 121,
+          "C": 98,
+          "A": 93,
+          "AC": 26,
+          "AB": 14,
+          "BC": 12
+        },
+        "line_voltage_counts": {
+          "mv": 483
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 436,
+            "p10": 0.0036575999999999996,
+            "median": 0.0623316,
+            "p90": 0.1872996
+          },
+          "underground_line": {
+            "count": 47,
+            "p10": 0.04523232,
+            "median": 0.12100559999999999,
+            "p90": 0.28065984
+          }
+        }
+      },
+      {
+        "case_id": "R4-12.47-2",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.5
+        ],
+        "overhead_fraction": 0.40350877192982454,
+        "line_phase_counts": {
+          "C": 49,
+          "A": 62,
+          "AB": 3,
+          "B": 60,
+          "ABC": 50,
+          "BC": 1,
+          "AC": 3
+        },
+        "line_voltage_counts": {
+          "mv": 228
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 92,
+            "p10": 0.01874181672,
+            "median": 0.06340998240000001,
+            "p90": 0.11263637112000001
+          },
+          "underground_line": {
+            "count": 136,
+            "p10": 0.015380055599999998,
+            "median": 0.0586296516,
+            "p90": 0.11608521359999999
+          }
+        }
+      },
+      {
+        "case_id": "R4-25.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          24.9
+        ],
+        "overhead_fraction": 0.8883248730964467,
+        "line_phase_counts": {
+          "B": 31,
+          "C": 133,
+          "ABC": 25,
+          "A": 7,
+          "AC": 1
+        },
+        "line_voltage_counts": {
+          "mv": 197
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 175,
+            "p10": 0.03032522256,
+            "median": 0.067959732,
+            "p90": 0.16798869119999998
+          },
+          "underground_line": {
+            "count": 22,
+            "p10": 0.033296351999999994,
+            "median": 0.09215628,
+            "p90": 0.21158911200000008
+          }
+        }
+      },
+      {
+        "case_id": "R5-12.47-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          13.8
+        ],
+        "overhead_fraction": 0.9408866995073891,
+        "line_phase_counts": {
+          "ABC": 87,
+          "C": 45,
+          "B": 37,
+          "BC": 6,
+          "A": 21,
+          "AC": 5,
+          "AB": 2
+        },
+        "line_voltage_counts": {
+          "mv": 203
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 191,
+            "p10": 0.001524,
+            "median": 0.0505968,
+            "p90": 0.138684
+          },
+          "underground_line": {
+            "count": 12,
+            "p10": 0.009936480000000001,
+            "median": 0.06096,
+            "p90": 0.11987783999999999
+          }
+        }
+      },
+      {
+        "case_id": "R5-12.47-2",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.7003891050583657,
+        "line_phase_counts": {
+          "ABC": 193,
+          "C": 16,
+          "A": 18,
+          "AB": 8,
+          "AC": 8,
+          "B": 14
+        },
+        "line_voltage_counts": {
+          "mv": 257
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 180,
+            "p10": 0.001524,
+            "median": 0.0304391568,
+            "p90": 0.06037133975999998
+          },
+          "underground_line": {
+            "count": 77,
+            "p10": 0.010009449120000001,
+            "median": 0.0892250184,
+            "p90": 0.17157289536
+          }
+        }
+      },
+      {
+        "case_id": "R5-12.47-3",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          13.8
+        ],
+        "overhead_fraction": 0.9354581673306773,
+        "line_phase_counts": {
+          "B": 391,
+          "ABC": 199,
+          "C": 377,
+          "A": 245,
+          "AC": 24,
+          "AB": 17,
+          "BC": 2
+        },
+        "line_voltage_counts": {
+          "mv": 1255
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 1174,
+            "p10": 0.0051816,
+            "median": 0.08183879999999999,
+            "p90": 0.22652736000000007
+          },
+          "underground_line": {
+            "count": 81,
+            "p10": 0.0277368,
+            "median": 0.1414272,
+            "p90": 0.3343656
+          }
+        }
+      },
+      {
+        "case_id": "R5-12.47-4",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.42134831460674155,
+        "line_phase_counts": {
+          "ABC": 225,
+          "A": 110,
+          "C": 114,
+          "BC": 1,
+          "B": 84
+        },
+        "line_voltage_counts": {
+          "mv": 534
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 225,
+            "p10": 0.00106661712,
+            "median": 0.0043302936,
+            "p90": 0.06980517407999999
+          },
+          "underground_line": {
+            "count": 309,
+            "p10": 0.00578790816,
+            "median": 0.055266031199999996,
+            "p90": 0.12881110127999998
+          }
+        }
+      },
+      {
+        "case_id": "R5-12.47-5",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          12.4708
+        ],
+        "overhead_fraction": 0.614207650273224,
+        "line_phase_counts": {
+          "ABC": 239,
+          "B": 218,
+          "C": 242,
+          "A": 186,
+          "AC": 26,
+          "BC": 4
+        },
+        "line_voltage_counts": {
+          "mv": 915
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 562,
+            "p10": 0.0029849368799999996,
+            "median": 0.014724583199999999,
+            "p90": 0.06944846664000001
+          },
+          "underground_line": {
+            "count": 353,
+            "p10": 0.011699930880000002,
+            "median": 0.0853586304,
+            "p90": 0.17027499599999998
+          }
+        }
+      },
+      {
+        "case_id": "R5-25.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          22.9
+        ],
+        "overhead_fraction": 0.5734597156398105,
+        "line_phase_counts": {
+          "ABC": 269,
+          "A": 203,
+          "AC": 1,
+          "C": 212,
+          "B": 144,
+          "BC": 5,
+          "AB": 10
+        },
+        "line_voltage_counts": {
+          "mv": 844
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 484,
+            "p10": 0.003048,
+            "median": 0.003048,
+            "p90": 0.05269519559999999
+          },
+          "underground_line": {
+            "count": 360,
+            "p10": 0.0182800752,
+            "median": 0.060720427199999996,
+            "p90": 0.15370490976
+          }
+        }
+      },
+      {
+        "case_id": "R5-35.00-1",
+        "family": "pnnl_taxonomy",
+        "source_voltage_ll_kv": [
+          34.5
+        ],
+        "overhead_fraction": 0.011278195488721804,
+        "line_phase_counts": {
+          "ABC": 73,
+          "A": 68,
+          "B": 51,
+          "C": 74
+        },
+        "line_voltage_counts": {
+          "mv": 266
+        },
+        "mv_length_km": {
+          "overhead_line": {
+            "count": 3,
+            "p10": 0.00713232,
+            "median": 0.007619999999999999,
+            "p90": 0.00835152
+          },
+          "underground_line": {
+            "count": 263,
+            "p10": 0.0003048,
+            "median": 0.1207008,
+            "p90": 0.27224736000000005
+          }
+        }
+      }
+    ]
+  },
+  "planning_mode": "legacy",
+  "normalization_enabled": false,
+  "research_intent_version": "research_intent_v4",
+  "brief_hash": "64a3eb0e8f0ef5a90f2a76779f079e32d2195eef753dfcb5c4757102e561b8f1"
+}

@@ -1,0 +1,394 @@
+{
+  "objective": "Prepare a static 10 kV rural distribution feeder model with controlled upstream-heavy load spatial distribution for research into spatial load effects.",
+  "evidence": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare it for load spatial distribution research. Use upstream-heavy demand allocation on a structured radial network.",
+  "rationale": "The request specifies a single static network with fixed topology constraints (23 buses) and a specific spatial load pattern (upstream-heavy). This requires a structured radial layout to enforce the load shape, as empirical or random layouts do not support deterministic spatial weighting. The rural context suggests a long-trunk topology is appropriate for the structural backbone.",
+  "purposes": [
+    {
+      "family": "load_distribution",
+      "evidence": "load spatial distribution research",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "loss_kw",
+    "max_loading_ratio"
+  ],
+  "downstream_work": [],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "load_distribution",
+      "evidence": "load spatial distribution research",
+      "requested_delivery": "model_preparation",
+      "title": "Spatial load-distribution effects",
+      "domains": [
+        "distribution",
+        "transmission"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "For a single-voltage feeder use scenario.load_shape uniform, downstream_heavy or upstream_heavy when requested.",
+        "Directional load_shape needs a compatible structured layout, not empirical_tree, rural_villages or reference_conditioned placement.",
+        "For transmission use load_pattern dispersed or concentrated; keep explicit total demand fixed."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw",
+        "max_loading_ratio"
+      ],
+      "additional_inputs": [
+        "Separate designs for spatial-policy comparisons; the paired engine does not vary load locations"
+      ],
+      "boundary": "Spatial policies do not establish an exact load-distance correlation or causal effect across independently generated networks.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "load_distribution",
+        "evidence": "load spatial distribution research",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "feeder",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "n_buses",
+      "value": 23,
+      "origin": "user",
+      "evidence": "23-bus",
+      "reason": "Exact total bus count including source."
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Specified medium voltage level."
+    },
+    {
+      "field": "scenario.kind",
+      "value": "rural",
+      "origin": "user",
+      "evidence": "rural",
+      "reason": "Specified rural context."
+    },
+    {
+      "field": "total_kw_min",
+      "value": 180,
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "total_kw_max",
+      "value": 180,
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "scenario.layout",
+      "value": "structured_radial",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Required for explicit load_shape control (upstream_heavy)."
+    },
+    {
+      "field": "scenario.topology",
+      "value": {
+        "family": "long_trunk"
+      },
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Compatible structured radial family for rural long-chain layout."
+    },
+    {
+      "field": "scenario.load_shape",
+      "value": "upstream_heavy",
+      "origin": "user",
+      "evidence": "upstream-heavy demand allocation",
+      "reason": "Explicit spatial load distribution requirement."
+    },
+    {
+      "field": "seed",
+      "value": 6482,
+      "origin": "user",
+      "evidence": "random seed 6482",
+      "reason": "Reproducibility requirement."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [],
+    "purposes": [
+      {
+        "family": "load_distribution",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "n_buses",
+      "value": 23,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "23-bus",
+      "reason": "Exact total bus count including source.",
+      "requested_value": 23,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Specified medium voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.kind",
+      "value": "rural",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "rural",
+      "reason": "Specified rural context.",
+      "requested_value": "rural",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_min",
+      "value": 180.0,
+      "purposes": [
+        "load_distribution"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power demand.",
+      "requested_value": 180,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_max",
+      "value": 180.0,
+      "purposes": [
+        "load_distribution"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power demand.",
+      "requested_value": 180,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.layout",
+      "value": "structured_radial",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Required for explicit load_shape control (upstream_heavy).",
+      "requested_value": "structured_radial",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.topology",
+      "value": {
+        "family": "long_trunk",
+        "branch_count": null,
+        "branching_factor": null,
+        "trunk_fraction": null
+      },
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Compatible structured radial family for rural long-chain layout.",
+      "requested_value": {
+        "family": "long_trunk"
+      },
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": true
+    },
+    {
+      "field": "scenario.load_shape",
+      "value": "upstream_heavy",
+      "purposes": [
+        "load_distribution"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "upstream-heavy demand allocation",
+      "reason": "Explicit spatial load distribution requirement.",
+      "requested_value": "upstream_heavy",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "seed",
+      "value": 6482,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6482",
+      "reason": "Reproducibility requirement.",
+      "requested_value": 6482,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "power_factor",
+      "value": 0.95,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "pv_ratio",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.tie_count",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "balanced",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.load_phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.pv_phase_weights",
+      "value": null,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "equipment_design.mode",
+      "value": "auto",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_min",
+      "value": 0.05,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_max",
+      "value": 0.25,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "repair_policy.strategy",
+      "value": "fixed",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

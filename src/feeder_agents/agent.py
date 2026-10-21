@@ -46,18 +46,59 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
     documents = DocumentStore(project_root)
 
     @tool
+    def describe_scenario_design() -> dict:
+        """Inspect research-targeted daily curve edits, electrical goals and preservation contracts."""
+        from .scenario_language import scenario_capabilities
+        return scenario_capabilities()
+
+    @tool
+    def design_research_scenario(request: str, parent_id: str, scenario_id: str,
+            family: str | None = None, sample_index: int = 0, execute: bool = True) -> dict:
+        """Design 96-point load/PV profiles to meet research goals on a verified saved distribution model.
+        Pass the complete original request, including editing permissions, energy preservation and numerical targets.
+        The tool searches with AC feedback and independently replays the selected final curves.
+        """
+        from .agent_results import identifier
+        from .timeseries_language import saved_daily_parent
+        from .scenario_language import design_scenario_from_request
+        identifier(scenario_id)
+        model,saved=saved_daily_parent(project_root,parent_id,family,sample_index)
+        return design_scenario_from_request(request,model,project_root/'scenario_designs'/scenario_id,
+            execute=execute,parent=dict(result_id=parent_id,artifact_kind=saved['artifact_kind'],sample_index=sample_index))
+
+    @tool
+    def describe_daily_scenarios() -> dict:
+        """Inspect 96-point, 15-minute load/PV scenario generation on a saved distribution feeder."""
+        from .timeseries_language import daily_capabilities
+        return daily_capabilities()
+
+    @tool
+    def design_daily_scenario(request: str, parent_id: str, scenario_id: str,
+            family: str | None = None, sample_index: int = 0, execute: bool = True) -> dict:
+        """Attach a one-day time series to an existing verified distribution model. Pass the full user request;
+        preserve topology/equipment and load/PV connections. Date, timezone and load/PV reference meanings are required.
+        Optional family disambiguates saved models; sample_index is zero-based. Generates profiles and 96 AC solves.
+        """
+        from .agent_results import identifier
+        from .timeseries_language import saved_daily_parent, design_daily_from_request
+        identifier(scenario_id)
+        model,saved=saved_daily_parent(project_root,parent_id,family,sample_index)
+        return design_daily_from_request(request,model,project_root/'daily_scenarios'/scenario_id,
+            execute=execute,parent=dict(result_id=parent_id,artifact_kind=saved['artifact_kind'],sample_index=sample_index))
+
+    @tool
     def describe_research_tasks() -> dict:
-        """Inspect executable voltage-control, static-PV-impact and transmission-transfer task contracts and disclosed defaults."""
+        """Inspect purpose-driven construction, controlled comparisons, and optional response task contracts."""
         from .research_language import research_task_capabilities
         return research_task_capabilities()
 
     @tool
     def design_research_grid(request: str,design_id: str,execute: bool=True) -> dict:
-        """Generate a grid for a supported research purpose, with response search and finite task experiments. Pass the entire user request."""
+        """Translate a research purpose into justified model conditions or controlled comparisons. Response targets are optional. Pass the entire user request."""
         from .design import design_from_request
         from .agent_results import design_output
         return design_output(project_root, design_from_request(request,project_root,design_id,
-            execute=execute, normalize_requirements=True, planning_mode='adaptive'))
+            execute=execute, normalize_requirements=True, planning_mode='adaptive',research_intent=True))
 
     @tool
     def describe_electrical_response_capabilities() -> dict:
@@ -377,13 +418,13 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
     @tool
     def read_grid_result(result_id: str, family: str | None = None) -> dict:
         """Read verified model/response/task evidence. Optional family: experiment, electrical_response,
-        research_task, transmission, hierarchical, hierarchical_inverse. Use exact returned result_id;
+        research_task, study, transmission, hierarchical, hierarchical_inverse, daily_scenario, scenario_design. Use exact returned result_id;
         no need to read again after a tool has returned delivery.ready=true.
         """
         from .agent_results import read_grid_result as read, summarize_result
         return summarize_result(read(project_root, result_id, family))
 
-    return [describe_research_tasks,design_research_grid,describe_electrical_response_capabilities,design_electrical_response,revise_electrical_response_permissions,inspect_planning_memory,describe_transmission_capabilities,revise_existing_transmission,read_transmission_result,describe_hierarchy_capabilities,read_hierarchical_result,read_hierarchical_inverse_result,describe_taxonomy_references,describe_equipment_profiles,describe_topology_styles, revise_existing_case, list_reference_feeders, generate_reference_case, design_from_language, describe_calibration_profile, import_design_document, search_project_documents, extract_document_rules, recall_repair_experience,
+    return [describe_scenario_design,design_research_scenario,describe_daily_scenarios,design_daily_scenario,describe_research_tasks,design_research_grid,describe_electrical_response_capabilities,design_electrical_response,revise_electrical_response_permissions,inspect_planning_memory,describe_transmission_capabilities,revise_existing_transmission,read_transmission_result,describe_hierarchy_capabilities,read_hierarchical_result,read_hierarchical_inverse_result,describe_taxonomy_references,describe_equipment_profiles,describe_topology_styles, revise_existing_case, list_reference_feeders, generate_reference_case, design_from_language, describe_calibration_profile, import_design_document, search_project_documents, extract_document_rules, recall_repair_experience,
             list_project_rules, plan_paired_study, execute_paired_study,
             lookup_design_rules, read_project_memory, remember_project_fact,
             plan_experiment, execute_plan, generate_cases, read_experiment_result, read_grid_result]

@@ -1,0 +1,130 @@
+{
+  "accepted": true,
+  "electrical_accepted": true,
+  "suitability": {
+    "status": "evaluated",
+    "satisfied": true,
+    "checks": [],
+    "model_observations": [],
+    "recommendations": [],
+    "purpose_coverage": [
+      {
+        "family": "transmission_transfer",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "observed_phenomena": {
+    "source_power_samples": 0,
+    "reverse_flow_detected": null,
+    "import_export_contrast": null,
+    "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+  },
+  "compiled_requirement_acceptance": {
+    "samples": [
+      {
+        "sample_id": "sample_00000",
+        "electrical_accepted": true,
+        "model_accepted": true,
+        "joint_accepted": true,
+        "stage": "model",
+        "checks": [
+          {
+            "id": "compiled_0",
+            "field": "transmission.n_buses",
+            "semantic_field": "n_buses",
+            "expected": 57,
+            "observed": 57,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "57-bus",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_1",
+            "field": "transmission.voltage_kv",
+            "semantic_field": "primary_voltage_kv",
+            "expected": 220,
+            "observed": 220.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "220 kV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_2",
+            "field": "transmission.total_mw",
+            "semantic_field": "total_mw",
+            "expected": 250,
+            "observed": 250.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "total demand 250 MW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_3",
+            "field": "transmission.seed",
+            "semantic_field": "seed",
+            "expected": 6420,
+            "observed": 6420,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "random seed 6420",
+            "evidence_kind": "batch_execution"
+          },
+          {
+            "id": "compiled_4",
+            "field": "transmission.topology",
+            "semantic_field": "topology",
+            "expected": "meshed",
+            "observed": "meshed",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "meshed network",
+            "evidence_kind": "model"
+          }
+        ],
+        "all_satisfied": true,
+        "failed": 0,
+        "unverified": 0
+      }
+    ],
+    "attempted": 1,
+    "batch_integrity": true,
+    "jointly_accepted": 1,
+    "all_satisfied": true,
+    "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+  },
+  "purpose_evidence": [
+    {
+      "family": "transmission_transfer",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "Transfer ports and finite MW protocol for a transfer experiment"
+      ]
+    }
+  ],
+  "comparability_verified": null,
+  "requested_metrics_available": true,
+  "response_target": null,
+  "measurements": [
+    {
+      "sample_id": "sample_00000",
+      "max_loading_ratio": 0.12840987610822324,
+      "min_voltage_pu": 0.9987429276657569,
+      "max_voltage_pu": 1.0000000000000002,
+      "loss_kw": 126.83073854951363
+    }
+  ],
+  "downstream_work": [
+    "Execute AC power flow analysis",
+    "Perform transmission transfer capability studies",
+    "Analyze congestion patterns"
+  ],
+  "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+}

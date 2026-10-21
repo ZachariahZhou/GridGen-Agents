@@ -380,6 +380,17 @@ def audit_ledger(ledger,observed,stage='model'):
             status='passed' if op=='eq' and _phase_allocation_matches(actual,expected,observed.get('users')) else 'failed'
         elif key=='connectivity' and expected=='connected' and op=='eq':status='passed' if actual in ('connected','bridgeless') else 'failed'
         elif key=='voltage_layers':status='passed' if _compare_voltage_layers(actual,expected,op) else 'failed'
+        elif key=='scenario.topology' and isinstance(expected,dict):
+            from .schemas import TopologySettings
+            try:
+                TopologySettings.model_validate(expected)
+                TopologySettings.model_validate(actual)
+                # Omitted/None settings delegate their choice to construction.
+                # Every specified family/parameter still requires real evidence.
+                matched=op=='eq' and all(compare(actual.get(k),v) for k,v in expected.items() if v is not None)
+            except (ValueError,TypeError,AttributeError):
+                matched=False
+            status='passed' if matched else 'failed'
         else:status='passed' if compare(actual,expected,op) else 'failed'
         checks.append(dict(id=item.id,field=item.target_field,semantic_field=key,expected=item.expected_value,
             observed=actual,operator=op,status=status,evidence=item.evidence,

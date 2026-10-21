@@ -1,0 +1,12 @@
+{
+  "id": "network_reconfiguration_1",
+  "family": "network_reconfiguration",
+  "variant": 1,
+  "n_buses": 23,
+  "domain": "distribution",
+  "seed": 6389,
+  "request": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare it for feeder reconfiguration research with a radial energized base and suitable normally-open tie lines. I will supply the switching optimizer. Use random seed 6389. Explain inferred model choices.",
+  "purposes": [
+    "network_reconfiguration"
+  ]
+}

@@ -8,7 +8,7 @@ import re
 PRODUCT_SCOPE = (
     'Transmission and distribution models aim for engineering plausibility: consistent requirements, compatible equipment types and voltages, consistent parameter units and relationships, and compliance with the electrical constraints specified by the task. Real feeder distributions and equipment catalogs are references; reproducing real networks is not required. Do not treat missing calibration to real distributions as a blocker unless the user requests statistical fitting. '
     'This system delivers research grid models (distribution feeders or single/multi-voltage balanced transmission networks): topology, spatial positions, phases, equipment and customer-load configurations, visualizations, and callable model files. '
-    'It does not generate 8760-hour, daily/annual load, or PV time-series data, and does not deliver snapshots as generation products; power flow is used only for internal electrical validation. '
+    'Ordinary construction delivers static network models. The separate daily-scenario tool attaches 96-point, 15-minute load/PV profiles to an existing distribution feeder; annual/8760-hour series remain unsupported. '
     'Users may provide their own time series or use feeders for subsequent time-series research; do not reject such network-model requests. '
     'Electromagnetic-transient, protection-operation, and fault-waveform models are not delivered; using static networks for subsequent user-led transient research is allowed. '
     'Three-phase LV uses an equivalent grounded model without explicit neutral conductors, neutral potentials, or neutral displacement; do not promise a four-conductor mutual-impedance model. '
@@ -27,7 +27,12 @@ INTENT_GUIDANCE = PRODUCT_SCOPE + (
 )
 
 
-def request_guard(text):
+def request_guard(text, *, allow_daily=False):
+    if allow_daily:
+        from .timeseries_language import daily_scope_issues
+        issues = daily_scope_issues(text)
+        if issues:
+            return dict(status='unsupported', issues=issues, questions=[])
     # Exact count intervals can be checked arithmetically without asking an LLM
     # to construct conflicting executable specifications. Do not reinterpret
     # revisions, negations, examples or constraints on different quantities.
@@ -39,7 +44,7 @@ def request_guard(text):
             return dict(status='needs_clarification',issues=[issue],questions=[issue])
     # Inspect clauses separately: an external-data statement must not hide a
     # separate explicit demand for generated time series.
-    for clause in re.split(r'[，,。；;\n]',text):
+    for clause in re.split(r'[，,。；;\n]|(?<=[.!?])\s+(?=[A-Za-z])',text):
         frequency=re.search('(?:\u751f\u6210|\u6784\u5efa|\u5efa\u7acb|\u4ea4\u4ed8)\\s*(\\d+(?:\\.\\d+)?)\\s*(?:Hz|\u8d6b\u5179)|(?:\u9891\u7387\\s*(?:\u5fc5\u987b|\u8981\u6c42)?\\s*(?:\u4e3a|\u662f|=|\uff1a|:)?|\u5fc5\u987b\\s*(?:\u4e3a|\u4f7f\u7528|\u7528))\\s*(\\d+(?:\\.\\d+)?)\\s*(?:Hz|\u8d6b\u5179)',clause,re.I)
         if frequency and not re.search('\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u8981\u6c42|\u4e0d\u8981|\u81ea\u884c|\u540e\u7eed|\u539f\u5148|\u6539\u4e3a',clause):
             hz=float(next(v for v in frequency.groups() if v is not None))
@@ -53,8 +58,15 @@ def request_guard(text):
         temporal=re.search('8760|\u9010\u5c0f\u65f6|\u65f6\u5e8f|time[ -]?series|hourly',clause,re.I)
         if not temporal:continue
         external=re.search('\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u751f\u6210|\u4e0d\u8981\u6c42|\u4e0d\u8981|\u81ea\u884c|\u81ea\u5907|\u81ea\u5df1\u63d0\u4f9b|\u7531(?:\u6211|\u7528\u6237|\u6211\u4eec)\u63d0\u4f9b|\u6211(?:\u6765)?\u63d0\u4f9b|\u540e\u7eed|\u7528\u4e8e|do not|no need|my own|provided by',clause,re.I)
+        purpose=re.search(r'\bfor\s+[^.;\n]{0,50}time[ -]?series\s+(?:study|studies|analysis|research)\b',clause,re.I)
+        if purpose:
+            prefix=clause[:purpose.start()]
+            model_only=re.search(r'\b(?:feeder|grid|network|model)\b',prefix,re.I) and not re.search(r'time[ -]?series|profiles?|curves?|8760|hourly',prefix,re.I)
+            external=external or model_only
         demand=re.search('\u751f\u6210|\u8f93\u51fa|\u4ea4\u4ed8|\u63d0\u4f9b|\u8981\u6c42|\u9700\u8981|\u9644\u5e26|generate|produce|deliver|supply',clause,re.I)
         if demand and not external:
+            if allow_daily:
+                continue
             return dict(status='unsupported',issues=[PRODUCT_SCOPE+' This request explicitly requires generating time-series data, which is outside the delivery scope.'],questions=[])
     # A simultaneous 0% versus positive PV share is a clarification, since
     # either request is supported alone. Require complete comma-delimited

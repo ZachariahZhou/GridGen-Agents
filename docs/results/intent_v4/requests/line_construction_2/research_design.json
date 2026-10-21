@@ -1,0 +1,414 @@
+{
+  "objective": "Generate a static 53-bus urban distribution feeder model with 10 kV MV and 0.4 kV LV layers, 3 transformers, and 144 kW total load, featuring exclusively directly buried LV cables for line installation parameter studies.",
+  "evidence": "Generate one 53-bus urban MV-transformer-LV-customer feeder, including all voltage layers in that bus count, with total customer load 144 kW and 3 distribution transformers. Prepare it for line installation research with 10 kV MV and 0.4 kV LV. Use directly buried cables on all LV lines, with documented conductor parameters and ratings. Deliver one physical case, not an equipment optimization. Use random seed 6551.",
+  "rationale": "The request specifies a single physical case for line installation research, requiring a hierarchical multi-voltage model. The explicit constraint of 'directly buried cables on all LV lines' drives the lv_installation_decision. The bus count of 53 includes MV buses, transformer secondaries, and LV customer connection points. The task is model preparation, not optimization or paired study.",
+  "purposes": [
+    {
+      "family": "line_construction",
+      "evidence": "Prepare it for line installation research",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "loss_kw",
+    "max_loading_ratio"
+  ],
+  "downstream_work": [],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "line_construction",
+      "evidence": "Prepare it for line installation research",
+      "requested_delivery": "model_preparation",
+      "title": "Line installation and equipment-parameter studies",
+      "domains": [
+        "distribution"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Use task=hierarchical for documented LV overhead, directly buried or ducted product catalogs.",
+        "Set hierarchy.lv_installation from explicit requirements or a disclosed installation decision; urban/rural alone does not determine construction.",
+        "Retain catalog R/X matrices, current ratings, installation method and source provenance."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw",
+        "max_loading_ratio"
+      ],
+      "additional_inputs": [
+        "A dedicated matched-equipment comparison or thermal/cost model if requested"
+      ],
+      "boundary": "Catalog selection and base AC acceptance do not certify thermal transients, cost optimality or a paired installation sweep.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "line_construction",
+        "evidence": "line installation research",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "hierarchical",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "hierarchy.n_buses",
+      "value": 53,
+      "origin": "user",
+      "evidence": "53-bus",
+      "reason": "Explicit total bus count including all voltage layers."
+    },
+    {
+      "field": "hierarchy.scene",
+      "value": "urban",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Explicit scene requirement."
+    },
+    {
+      "field": "hierarchy.voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV MV",
+      "reason": "Explicit MV voltage level."
+    },
+    {
+      "field": "hierarchy.lv_voltage_kv",
+      "value": 0.4,
+      "origin": "user",
+      "evidence": "0.4 kV LV",
+      "reason": "Explicit LV voltage level."
+    },
+    {
+      "field": "hierarchy.transformer_count",
+      "value": 3,
+      "origin": "user",
+      "evidence": "3 distribution transformers",
+      "reason": "Explicit transformer count."
+    },
+    {
+      "field": "hierarchy.total_kw",
+      "value": 144,
+      "origin": "user",
+      "evidence": "total customer load 144 kW",
+      "reason": "Explicit total active power."
+    },
+    {
+      "field": "hierarchy.seed",
+      "value": 6551,
+      "origin": "user",
+      "evidence": "random seed 6551",
+      "reason": "Explicit random seed."
+    },
+    {
+      "field": "hierarchy.lv_installation_decision",
+      "value": {
+        "selected": "buried_direct",
+        "reason": "User explicitly requires directly buried cables on all LV lines for line installation research.",
+        "factors": [
+          {
+            "criterion": "installation_requirement",
+            "observation": "All LV lines must use directly buried cables.",
+            "origin": "user",
+            "evidence": "Use directly buried cables on all LV lines"
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Not selected because user explicitly required buried installation."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Selected to satisfy explicit user requirement for direct burial."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected as user specified direct burial rather than ducted installation."
+          }
+        ],
+        "unknowns": [
+          "Specific soil thermal resistivity and depth constraints not provided; using standard catalog assumptions."
+        ]
+      },
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Derived from explicit user requirement for directly buried LV cables."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [
+      {
+        "id": "documented_lv_equipment",
+        "purposes": [
+          "line_construction"
+        ],
+        "condition": "LV lines have installation-specific catalog impedances, ratings and provenance.",
+        "remedy": "Select a supported LV installation and retain each selected conductor catalog record.",
+        "evidence": [
+          "Prepare it for line installation research"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee"
+      }
+    ],
+    "purposes": [
+      {
+        "family": "line_construction",
+        "check_ids": [
+          "documented_lv_equipment"
+        ],
+        "scope": "Specific prerequisites"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "hierarchy.n_buses",
+      "value": 53,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "53-bus",
+      "reason": "Explicit total bus count including all voltage layers.",
+      "requested_value": 53,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.scene",
+      "value": "urban",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Explicit scene requirement.",
+      "requested_value": "urban",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.voltage_kv",
+      "value": 10,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10 kV MV",
+      "reason": "Explicit MV voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.lv_voltage_kv",
+      "value": 0.4,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "0.4 kV LV",
+      "reason": "Explicit LV voltage level.",
+      "requested_value": 0.4,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.transformer_count",
+      "value": 3,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "3 distribution transformers",
+      "reason": "Explicit transformer count.",
+      "requested_value": 3,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.total_kw",
+      "value": 144.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total customer load 144 kW",
+      "reason": "Explicit total active power.",
+      "requested_value": 144,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.seed",
+      "value": 6551,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6551",
+      "reason": "Explicit random seed.",
+      "requested_value": 6551,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.lv_installation_decision",
+      "value": {
+        "selected": "buried_direct",
+        "reason": "User explicitly requires directly buried cables on all LV lines for line installation research.",
+        "factors": [
+          {
+            "criterion": "installation_requirement",
+            "observation": "All LV lines must use directly buried cables.",
+            "origin": "user",
+            "evidence": "Use directly buried cables on all LV lines"
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Not selected because user explicitly required buried installation."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Selected to satisfy explicit user requirement for direct burial."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected as user specified direct burial rather than ducted installation."
+          }
+        ],
+        "unknowns": [
+          "Specific soil thermal resistivity and depth constraints not provided; using standard catalog assumptions."
+        ]
+      },
+      "purposes": [
+        "line_construction"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Derived from explicit user requirement for directly buried LV cables.",
+      "requested_value": {
+        "selected": "buried_direct",
+        "reason": "User explicitly requires directly buried cables on all LV lines for line installation research.",
+        "factors": [
+          {
+            "criterion": "installation_requirement",
+            "observation": "All LV lines must use directly buried cables.",
+            "origin": "user",
+            "evidence": "Use directly buried cables on all LV lines"
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Not selected because user explicitly required buried installation."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Selected to satisfy explicit user requirement for direct burial."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected as user specified direct burial rather than ducted installation."
+          }
+        ],
+        "unknowns": [
+          "Specific soil thermal resistivity and depth constraints not provided; using standard catalog assumptions."
+        ]
+      },
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.power_factor",
+      "value": 0.95,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.pv_ratio",
+      "value": 0.3,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.customer_connection",
+      "value": "distributed_taps",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "hierarchy.mv_topology",
+      "value": {
+        "family": "auto",
+        "branch_count": null,
+        "branching_factor": null,
+        "trunk_fraction": null,
+        "ring_count": null,
+        "terminal_count": null,
+        "local_tie_count": null
+      },
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

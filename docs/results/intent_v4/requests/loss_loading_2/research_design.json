@@ -1,0 +1,394 @@
+{
+  "objective": "Compare network losses and line loading at three load multipliers (0.5, 1.0, 1.5) on a fixed 37-bus 10 kV urban feeder with 420 kW base load.",
+  "evidence": "Compare network losses and line loading at three load multipliers of your choice, including 1.0. Keep the physical network and PV capacity fixed.",
+  "rationale": "Use paired_study to generate one base network and evaluate it at different load scales while freezing topology, geometry, equipment, and PV capacity. This allows direct comparison of loss and loading metrics under varying demand levels without confounding structural changes.",
+  "purposes": [
+    {
+      "family": "loss_loading",
+      "evidence": "network losses and line loading",
+      "requested_delivery": "execute_analysis"
+    }
+  ],
+  "factors": [
+    {
+      "axis": "load_scale",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Three load multipliers (0.5, 1.0, 1.5) chosen to demonstrate low, nominal, and high loading conditions while keeping the network fixed."
+    }
+  ],
+  "preserve": [
+    "equipment",
+    "geometry",
+    "phase_connections",
+    "pv_capacity",
+    "topology"
+  ],
+  "metrics": [
+    "loss_kw",
+    "max_loading_ratio",
+    "min_voltage_pu",
+    "max_voltage_pu"
+  ],
+  "downstream_work": [],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "loss_loading",
+      "evidence": "network losses and line loading",
+      "requested_delivery": "execute_analysis",
+      "title": "Loss reduction and equipment loading",
+      "domains": [
+        "distribution",
+        "transmission"
+      ],
+      "support": "model_and_snapshot",
+      "design_considerations": [
+        "Choose reasonable equipment and dispersed/concentrated demand according to the question.",
+        "For distribution load-level comparisons freeze PV capacity and the physical network."
+      ],
+      "measurements": [
+        "loss_kw",
+        "max_loading_ratio",
+        "min_voltage_pu",
+        "max_voltage_pu"
+      ],
+      "additional_inputs": [
+        "External loss-minimization optimizer if requested"
+      ],
+      "boundary": "Measured losses and loading are not an optimized operating solution.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "loss_loading",
+        "evidence": "network losses",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "paired_study",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "n_buses",
+      "value": 37,
+      "origin": "user",
+      "evidence": "37-bus",
+      "reason": "Exact total bus count including source."
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Specified medium voltage level."
+    },
+    {
+      "field": "scenario.kind",
+      "value": "urban",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Specified urban scenario."
+    },
+    {
+      "field": "total_kw_min",
+      "value": 420,
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power for the base case."
+    },
+    {
+      "field": "total_kw_max",
+      "value": 420,
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power for the base case."
+    },
+    {
+      "field": "seed",
+      "value": 6365,
+      "origin": "user",
+      "evidence": "random seed 6365",
+      "reason": "Specified random seed for reproducibility."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "factor_levels": {
+    "pv_ratio": [
+      0.0
+    ],
+    "load_scale": [
+      0.5,
+      1.0,
+      1.5
+    ]
+  },
+  "pv_denominator": "Original unscaled baseline active demand",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [],
+    "purposes": [
+      {
+        "family": "loss_loading",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "n_buses",
+      "value": 37,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "37-bus",
+      "reason": "Exact total bus count including source.",
+      "requested_value": 37,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Specified medium voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.kind",
+      "value": "urban",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "urban",
+      "reason": "Specified urban scenario.",
+      "requested_value": "urban",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_min",
+      "value": 420.0,
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power for the base case.",
+      "requested_value": 420,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_max",
+      "value": 420.0,
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 420 kW",
+      "reason": "Fixed total active power for the base case.",
+      "requested_value": 420,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "seed",
+      "value": 6365,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6365",
+      "reason": "Specified random seed for reproducibility.",
+      "requested_value": 6365,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "power_factor",
+      "value": 0.95,
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "pv_ratio",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.layout",
+      "value": "spatial_mst",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.tie_count",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.load_shape",
+      "value": "heterogeneous",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "balanced",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.load_phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.pv_phase_weights",
+      "value": null,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "equipment_design.mode",
+      "value": "auto",
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_min",
+      "value": 0.05,
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_max",
+      "value": 0.25,
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "repair_policy.strategy",
+      "value": "none",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "load_scale",
+      "value": [
+        0.5,
+        1.0,
+        1.5
+      ],
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Three load multipliers (0.5, 1.0, 1.5) chosen to demonstrate low, nominal, and high loading conditions while keeping the network fixed.",
+      "purposes": [
+        "loss_loading"
+      ],
+      "association_basis": "Executable comparison factor"
+    }
+  ]
+}

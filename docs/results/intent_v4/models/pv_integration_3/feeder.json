@@ -1,0 +1,6213 @@
+{
+  "phase_mode": "unbalanced",
+  "seed": 2943647921,
+  "voltage_kv": 10.0,
+  "frequency_hz": 50,
+  "source_bus": "source",
+  "total_kw": 900.0,
+  "buses": [
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "source",
+      "x_km": 0.0,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b1",
+      "x_km": 0.23029867247474112,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b2",
+      "x_km": 0.46059734494948223,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b3",
+      "x_km": 0.6908960174242234,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b4",
+      "x_km": 0.9211946898989645,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b5",
+      "x_km": 1.1514933623737056,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b6",
+      "x_km": 1.3817920348484467,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b7",
+      "x_km": 1.6120907073231878,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b8",
+      "x_km": 1.842389379797929,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b9",
+      "x_km": 2.07268805227267,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b10",
+      "x_km": 2.302986724747411,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b11",
+      "x_km": 2.5332853972221523,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b12",
+      "x_km": 2.7635840696968934,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b13",
+      "x_km": 2.9938827421716345,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b14",
+      "x_km": 3.2241814146463756,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b15",
+      "x_km": 3.4544800871211168,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b16",
+      "x_km": 3.684778759595858,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b17",
+      "x_km": 3.915077432070599,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b18",
+      "x_km": 4.14537610454534,
+      "y_km": 0.0
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b19",
+      "x_km": 0.6908960174242234,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b20",
+      "x_km": 0.777408636886284,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b21",
+      "x_km": 0.8639212563483446,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b22",
+      "x_km": 0.6908960174242234,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b23",
+      "x_km": 0.777408636886284,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b24",
+      "x_km": 0.8639212563483446,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b25",
+      "x_km": 0.6908960174242234,
+      "y_km": 0.2595378583861819
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b26",
+      "x_km": 1.3817920348484467,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b27",
+      "x_km": 1.4683046543105074,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b28",
+      "x_km": 1.554817273772568,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b29",
+      "x_km": 1.3817920348484467,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b30",
+      "x_km": 1.4683046543105074,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b31",
+      "x_km": 1.554817273772568,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b32",
+      "x_km": 1.3817920348484467,
+      "y_km": -0.2595378583861819
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b33",
+      "x_km": 2.07268805227267,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b34",
+      "x_km": 2.1592006717347307,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b35",
+      "x_km": 2.2457132911967914,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b36",
+      "x_km": 2.07268805227267,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b37",
+      "x_km": 2.1592006717347307,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b38",
+      "x_km": 2.2457132911967914,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b39",
+      "x_km": 2.07268805227267,
+      "y_km": 0.2595378583861819
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b40",
+      "x_km": 2.7635840696968934,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b41",
+      "x_km": 2.850096689158954,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b42",
+      "x_km": 2.9366093086210148,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b43",
+      "x_km": 2.7635840696968934,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b44",
+      "x_km": 2.850096689158954,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b45",
+      "x_km": 2.9366093086210148,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b46",
+      "x_km": 2.7635840696968934,
+      "y_km": -0.2595378583861819
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b47",
+      "x_km": 3.4544800871211168,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b48",
+      "x_km": 3.5409927065831774,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b49",
+      "x_km": 3.627505326045238,
+      "y_km": 0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b50",
+      "x_km": 3.4544800871211168,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b51",
+      "x_km": 3.5409927065831774,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b52",
+      "x_km": 3.627505326045238,
+      "y_km": 0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b53",
+      "x_km": 3.4544800871211168,
+      "y_km": 0.2595378583861819
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b54",
+      "x_km": 4.14537610454534,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b55",
+      "x_km": 4.2318887240074,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b56",
+      "x_km": 4.3184013434694615,
+      "y_km": -0.08651261946206062
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b57",
+      "x_km": 4.14537610454534,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b58",
+      "x_km": 4.2318887240074,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b59",
+      "x_km": 4.3184013434694615,
+      "y_km": -0.17302523892412125
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b60",
+      "x_km": 4.14537610454534,
+      "y_km": -0.2595378583861819
+    }
+  ],
+  "lines": [
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l1",
+      "bus1": "source",
+      "bus2": "b1",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l2",
+      "bus1": "b1",
+      "bus2": "b2",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l3",
+      "bus1": "b2",
+      "bus2": "b3",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l4",
+      "bus1": "b3",
+      "bus2": "b4",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l5",
+      "bus1": "b4",
+      "bus2": "b5",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l6",
+      "bus1": "b5",
+      "bus2": "b6",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l7",
+      "bus1": "b6",
+      "bus2": "b7",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l8",
+      "bus1": "b7",
+      "bus2": "b8",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l9",
+      "bus1": "b8",
+      "bus2": "b9",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l10",
+      "bus1": "b9",
+      "bus2": "b10",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l11",
+      "bus1": "b10",
+      "bus2": "b11",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l12",
+      "bus1": "b11",
+      "bus2": "b12",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l13",
+      "bus1": "b12",
+      "bus2": "b13",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l14",
+      "bus1": "b13",
+      "bus2": "b14",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l15",
+      "bus1": "b14",
+      "bus2": "b15",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l16",
+      "bus1": "b15",
+      "bus2": "b16",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l17",
+      "bus1": "b16",
+      "bus2": "b17",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l18",
+      "bus1": "b17",
+      "bus2": "b18",
+      "length_km": 0.23029867247474112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l19",
+      "bus1": "b3",
+      "bus2": "b19",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l20",
+      "bus1": "b19",
+      "bus2": "b22",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l21",
+      "bus1": "b19",
+      "bus2": "b20",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l22",
+      "bus1": "b22",
+      "bus2": "b25",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l23",
+      "bus1": "b20",
+      "bus2": "b21",
+      "length_km": 0.08651261946206057,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l24",
+      "bus1": "b20",
+      "bus2": "b23",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l25",
+      "bus1": "b23",
+      "bus2": "b24",
+      "length_km": 0.08651261946206057,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l26",
+      "bus1": "b6",
+      "bus2": "b26",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l27",
+      "bus1": "b26",
+      "bus2": "b29",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l28",
+      "bus1": "b26",
+      "bus2": "b27",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l29",
+      "bus1": "b29",
+      "bus2": "b32",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l30",
+      "bus1": "b27",
+      "bus2": "b30",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l31",
+      "bus1": "b27",
+      "bus2": "b28",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l32",
+      "bus1": "b28",
+      "bus2": "b31",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l33",
+      "bus1": "b9",
+      "bus2": "b33",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l34",
+      "bus1": "b33",
+      "bus2": "b36",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l35",
+      "bus1": "b33",
+      "bus2": "b34",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l36",
+      "bus1": "b36",
+      "bus2": "b39",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l37",
+      "bus1": "b34",
+      "bus2": "b37",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l38",
+      "bus1": "b34",
+      "bus2": "b35",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l39",
+      "bus1": "b35",
+      "bus2": "b38",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l40",
+      "bus1": "b12",
+      "bus2": "b40",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l41",
+      "bus1": "b40",
+      "bus2": "b43",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l42",
+      "bus1": "b40",
+      "bus2": "b41",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l43",
+      "bus1": "b43",
+      "bus2": "b46",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l44",
+      "bus1": "b41",
+      "bus2": "b44",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l45",
+      "bus1": "b41",
+      "bus2": "b42",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l46",
+      "bus1": "b42",
+      "bus2": "b45",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l47",
+      "bus1": "b15",
+      "bus2": "b47",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l48",
+      "bus1": "b47",
+      "bus2": "b50",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l49",
+      "bus1": "b47",
+      "bus2": "b48",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l50",
+      "bus1": "b50",
+      "bus2": "b53",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l51",
+      "bus1": "b48",
+      "bus2": "b51",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l52",
+      "bus1": "b48",
+      "bus2": "b49",
+      "length_km": 0.08651261946206068,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l53",
+      "bus1": "b49",
+      "bus2": "b52",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l54",
+      "bus1": "b18",
+      "bus2": "b54",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l55",
+      "bus1": "b54",
+      "bus2": "b55",
+      "length_km": 0.08651261946206024,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l56",
+      "bus1": "b54",
+      "bus2": "b57",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l57",
+      "bus1": "b55",
+      "bus2": "b56",
+      "length_km": 0.08651261946206112,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l58",
+      "bus1": "b57",
+      "bus2": "b58",
+      "length_km": 0.08651261946206024,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l59",
+      "bus1": "b57",
+      "bus2": "b60",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l60",
+      "bus1": "b56",
+      "bus2": "b59",
+      "length_km": 0.08651261946206062,
+      "conductor": "research_small",
+      "construction": "illustrative"
+    }
+  ],
+  "loads": [
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load1",
+      "bus": "b1",
+      "kw": 12.07641827914527,
+      "kvar": 3.9693267358465305,
+      "pv_kw": 0.0,
+      "contract_kva": 12.712019241205548,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.038209139572635,
+          "kvar": 1.9846633679232653,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.622925483743581,
+          "kvar": 1.190798020753959,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.4152836558290542,
+          "kvar": 0.7938653471693061,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load2",
+      "bus": "b2",
+      "kw": 16.50207479086804,
+      "kvar": 5.423969686231138,
+      "pv_kw": 0.0,
+      "contract_kva": 17.37060504301899,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.25103739543402,
+          "kvar": 2.711984843115569,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.950622437260412,
+          "kvar": 1.6271909058693415,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.300414958173608,
+          "kvar": 1.0847939372462276,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load3",
+      "bus": "b3",
+      "kw": 11.946012368714449,
+      "kvar": 3.9264643858665407,
+      "pv_kw": 0.0,
+      "contract_kva": 12.574749861804682,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 5.973006184357224,
+          "kvar": 1.9632321929332703,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.5838037106143346,
+          "kvar": 1.1779393157599622,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.38920247374289,
+          "kvar": 0.7852928771733082,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load4",
+      "bus": "b4",
+      "kw": 17.412242972836168,
+      "kvar": 5.723127500683605,
+      "pv_kw": 0.0,
+      "contract_kva": 18.328676813511755,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.706121486418084,
+          "kvar": 2.8615637503418023,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.223672891850851,
+          "kvar": 1.7169382502050814,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.482448594567234,
+          "kvar": 1.144625500136721,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load5",
+      "bus": "b5",
+      "kw": 14.39279193990387,
+      "kvar": 4.7306819397928574,
+      "pv_kw": 0.0,
+      "contract_kva": 15.150307305161968,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.196395969951935,
+          "kvar": 2.3653409698964287,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.317837581971161,
+          "kvar": 1.4192045819378571,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.878558387980774,
+          "kvar": 0.9461363879585716,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load6",
+      "bus": "b6",
+      "kw": 8.659014520974296,
+      "kvar": 2.8460804395572192,
+      "pv_kw": 0.0,
+      "contract_kva": 9.114752127341363,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.329507260487148,
+          "kvar": 1.4230402197786096,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.597704356292289,
+          "kvar": 0.8538241318671658,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.7318029041948593,
+          "kvar": 0.5692160879114438,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load7",
+      "bus": "b7",
+      "kw": 6.1052620184459565,
+      "kvar": 2.0067025834154095,
+      "pv_kw": 0.0,
+      "contract_kva": 6.4265915983641655,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.0526310092229783,
+          "kvar": 1.0033512917077048,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 1.8315786055337868,
+          "kvar": 0.6020107750246229,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.2210524036891914,
+          "kvar": 0.4013405166830819,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load8",
+      "bus": "b8",
+      "kw": 4.069107708270048,
+      "kvar": 1.3374510259691554,
+      "pv_kw": 0.0,
+      "contract_kva": 4.283271271863208,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.034553854135024,
+          "kvar": 0.6687255129845777,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 1.2207323124810143,
+          "kvar": 0.4012353077907466,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 0.8138215416540096,
+          "kvar": 0.2674902051938311,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load9",
+      "bus": "b9",
+      "kw": 7.469266517412727,
+      "kvar": 2.455029181618246,
+      "pv_kw": 0.0,
+      "contract_kva": 7.8623858078028706,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.7346332587063635,
+          "kvar": 1.227514590809123,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.240779955223818,
+          "kvar": 0.7365087544854737,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.4938533034825454,
+          "kvar": 0.4910058363236492,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load10",
+      "bus": "b10",
+      "kw": 12.750004937844846,
+      "kvar": 4.190723964021621,
+      "pv_kw": 0.0,
+      "contract_kva": 13.421057829310364,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.375002468922423,
+          "kvar": 2.0953619820108105,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.8250014813534534,
+          "kvar": 1.2572171892064863,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.5500009875689695,
+          "kvar": 0.8381447928043242,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load11",
+      "bus": "b11",
+      "kw": 7.3146808208766165,
+      "kvar": 2.4042193202788233,
+      "pv_kw": 0.0,
+      "contract_kva": 7.699664021975386,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.6573404104383083,
+          "kvar": 1.2021096601394117,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.1944042462629847,
+          "kvar": 0.7212657960836469,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.4629361641753234,
+          "kvar": 0.4808438640557647,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load12",
+      "bus": "b12",
+      "kw": 6.897023115087022,
+      "kvar": 2.2669418709803133,
+      "pv_kw": 0.0,
+      "contract_kva": 7.260024331670549,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.448511557543511,
+          "kvar": 1.1334709354901567,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.0691069345261064,
+          "kvar": 0.680082561294094,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.3794046230174044,
+          "kvar": 0.4533883741960627,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load13",
+      "bus": "b13",
+      "kw": 8.269715407339968,
+      "kvar": 2.7181240087453955,
+      "pv_kw": 0.0,
+      "contract_kva": 8.704963586673651,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.134857703669984,
+          "kvar": 1.3590620043726978,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.48091462220199,
+          "kvar": 0.8154372026236186,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.6539430814679936,
+          "kvar": 0.5436248017490791,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load14",
+      "bus": "b14",
+      "kw": 11.015200092597347,
+      "kvar": 3.62052118580149,
+      "pv_kw": 0.0,
+      "contract_kva": 11.594947465891943,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 5.507600046298673,
+          "kvar": 1.810260592900745,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.3045600277792038,
+          "kvar": 1.086156355740447,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.2030400185194696,
+          "kvar": 0.724104237160298,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load15",
+      "bus": "b15",
+      "kw": 19.669241300811514,
+      "kvar": 6.464966976504372,
+      "pv_kw": 0.0,
+      "contract_kva": 20.704464527170014,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 9.834620650405757,
+          "kvar": 3.232483488252186,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.900772390243454,
+          "kvar": 1.9394900929513115,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.933848260162303,
+          "kvar": 1.2929933953008745,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load16",
+      "bus": "b16",
+      "kw": 5.908092615215809,
+      "kvar": 1.941896134546058,
+      "pv_kw": 0.0,
+      "contract_kva": 6.219044858121905,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.9540463076079044,
+          "kvar": 0.970948067273029,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 1.7724277845647427,
+          "kvar": 0.5825688403638174,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.1816185230431617,
+          "kvar": 0.3883792269092116,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load17",
+      "bus": "b17",
+      "kw": 4.664100682481826,
+      "kvar": 1.533015759285664,
+      "pv_kw": 0.0,
+      "contract_kva": 4.909579665770343,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.332050341240913,
+          "kvar": 0.766507879642832,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 1.3992302047445477,
+          "kvar": 0.45990472778569913,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 0.9328201364963653,
+          "kvar": 0.3066031518571328,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load18",
+      "bus": "b18",
+      "kw": 4.879749911174242,
+      "kvar": 1.6038962330509432,
+      "pv_kw": 0.0,
+      "contract_kva": 5.136578853867624,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.439874955587121,
+          "kvar": 0.8019481165254716,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 1.4639249733522726,
+          "kvar": 0.48116886991528296,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 0.9759499822348485,
+          "kvar": 0.32077924661018864,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load19",
+      "bus": "b19",
+      "kw": 15.926987948330899,
+      "kvar": 5.23494778199168,
+      "pv_kw": 0.0,
+      "contract_kva": 16.765250471927263,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.963493974165449,
+          "kvar": 2.61747389099584,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.778096384499269,
+          "kvar": 1.5704843345975041,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.18539758966618,
+          "kvar": 1.046989556398336,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load20",
+      "bus": "b20",
+      "kw": 12.303534815707069,
+      "kvar": 4.043976331437667,
+      "pv_kw": 0.0,
+      "contract_kva": 12.951089279691653,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.1517674078535345,
+          "kvar": 2.0219881657188337,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.6910604447121207,
+          "kvar": 1.2131928994313002,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.460706963141414,
+          "kvar": 0.8087952662875335,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load21",
+      "bus": "b21",
+      "kw": 17.93408002000964,
+      "kvar": 5.8946470435829985,
+      "pv_kw": 0.0,
+      "contract_kva": 18.8779789684312,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.96704001000482,
+          "kvar": 2.9473235217914993,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.3802240060028925,
+          "kvar": 1.7683941130748995,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.5868160040019283,
+          "kvar": 1.1789294087165998,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load22",
+      "bus": "b22",
+      "kw": 15.911003868933673,
+      "kvar": 5.229694069157895,
+      "pv_kw": 0.0,
+      "contract_kva": 16.74842512519334,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.955501934466836,
+          "kvar": 2.6148470345789474,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.773301160680101,
+          "kvar": 1.5689082207473684,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.1822007737867346,
+          "kvar": 1.045938813831579,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load23",
+      "bus": "b23",
+      "kw": 27.618109576837583,
+      "kvar": 9.077633632994653,
+      "pv_kw": 0.0,
+      "contract_kva": 29.071694291407987,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 13.809054788418791,
+          "kvar": 4.538816816497326,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 8.285432873051274,
+          "kvar": 2.723290089898396,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 5.523621915367517,
+          "kvar": 1.8155267265989306,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load24",
+      "bus": "b24",
+      "kw": 12.399143442077193,
+      "kvar": 4.075401367243512,
+      "pv_kw": 0.0,
+      "contract_kva": 13.051729939028625,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.1995717210385966,
+          "kvar": 2.037700683621756,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.7197430326231578,
+          "kvar": 1.2226204101730536,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.479828688415439,
+          "kvar": 0.8150802734487025,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load25",
+      "bus": "b25",
+      "kw": 15.958632327149532,
+      "kvar": 5.2453487863276225,
+      "pv_kw": 0.0,
+      "contract_kva": 16.798560344367928,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.979316163574766,
+          "kvar": 2.6226743931638112,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.78758969814486,
+          "kvar": 1.5736046358982867,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.1917264654299067,
+          "kvar": 1.0490697572655245,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load26",
+      "bus": "b26",
+      "kw": 15.061903555826046,
+      "kvar": 4.950608292537022,
+      "pv_kw": 0.0,
+      "contract_kva": 15.854635321922155,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.530951777913023,
+          "kvar": 2.475304146268511,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.518571066747813,
+          "kvar": 1.4851824877611066,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.0123807111652092,
+          "kvar": 0.9901216585074044,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load27",
+      "bus": "b27",
+      "kw": 28.541559796862245,
+      "kvar": 9.381157042240684,
+      "pv_kw": 0.0,
+      "contract_kva": 30.043747154591838,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 14.270779898431122,
+          "kvar": 4.690578521120342,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 8.562467939058672,
+          "kvar": 2.814347112672205,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 5.708311959372449,
+          "kvar": 1.8762314084481369,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load28",
+      "bus": "b28",
+      "kw": 16.71270632139353,
+      "kvar": 5.4932009223643625,
+      "pv_kw": 0.0,
+      "contract_kva": 17.592322443572137,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.356353160696765,
+          "kvar": 2.7466004611821813,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.0138118964180585,
+          "kvar": 1.6479602767093087,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.3425412642787062,
+          "kvar": 1.0986401844728726,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load29",
+      "bus": "b29",
+      "kw": 13.489583733447885,
+      "kvar": 4.433811758663667,
+      "pv_kw": 0.0,
+      "contract_kva": 14.199561824681986,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.744791866723943,
+          "kvar": 2.2169058793318337,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.046875120034366,
+          "kvar": 1.3301435275991003,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.697916746689577,
+          "kvar": 0.8867623517327335,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load30",
+      "bus": "b30",
+      "kw": 13.930699247310361,
+      "kvar": 4.578799416618069,
+      "pv_kw": 0.0,
+      "contract_kva": 14.663893944537223,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.965349623655181,
+          "kvar": 2.2893997083090345,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.179209774193108,
+          "kvar": 1.3736398249854207,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.7861398494620726,
+          "kvar": 0.9157598833236138,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load31",
+      "bus": "b31",
+      "kw": 27.425081481937806,
+      "kvar": 9.01418836634814,
+      "pv_kw": 0.0,
+      "contract_kva": 28.868506823092428,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 13.712540740968903,
+          "kvar": 4.50709418317407,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 8.227524444581341,
+          "kvar": 2.7042565099044418,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 5.4850162963875615,
+          "kvar": 1.802837673269628,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load32",
+      "bus": "b32",
+      "kw": 19.38612913203962,
+      "kvar": 6.371912506646336,
+      "pv_kw": 0.0,
+      "contract_kva": 20.406451717936445,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 9.69306456601981,
+          "kvar": 3.185956253323168,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.815838739611886,
+          "kvar": 1.9115737519939007,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.8772258264079245,
+          "kvar": 1.2743825013292671,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load33",
+      "bus": "b33",
+      "kw": 23.86260117985197,
+      "kvar": 7.84325771603973,
+      "pv_kw": 0.0,
+      "contract_kva": 25.118527557738915,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 11.931300589925986,
+          "kvar": 3.921628858019865,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 7.158780353955591,
+          "kvar": 2.352977314811919,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 4.772520235970394,
+          "kvar": 1.5686515432079462,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load34",
+      "bus": "b34",
+      "kw": 11.791804640686129,
+      "kvar": 3.8757787567678874,
+      "pv_kw": 0.0,
+      "contract_kva": 12.412425937564349,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 5.8959023203430645,
+          "kvar": 1.9378893783839437,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.5375413922058385,
+          "kvar": 1.162733627030366,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.358360928137226,
+          "kvar": 0.7751557513535775,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load35",
+      "bus": "b35",
+      "kw": 14.097945573527012,
+      "kvar": 4.633770625695041,
+      "pv_kw": 0.0,
+      "contract_kva": 14.839942708975801,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.048972786763506,
+          "kvar": 2.3168853128475204,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.229383672058104,
+          "kvar": 1.3901311877085123,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.8195891147054026,
+          "kvar": 0.9267541251390082,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load36",
+      "bus": "b36",
+      "kw": 15.44615784489923,
+      "kvar": 5.076906569702182,
+      "pv_kw": 0.0,
+      "contract_kva": 16.259113520946556,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.723078922449615,
+          "kvar": 2.538453284851091,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.633847353469768,
+          "kvar": 1.5230719709106544,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.089231568979846,
+          "kvar": 1.0153813139404364,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load37",
+      "bus": "b37",
+      "kw": 25.646265167293357,
+      "kvar": 8.429519717691665,
+      "pv_kw": 0.0,
+      "contract_kva": 26.996068597150902,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 12.823132583646679,
+          "kvar": 4.214759858845833,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 7.693879550188007,
+          "kvar": 2.5288559153074996,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 5.129253033458672,
+          "kvar": 1.6859039435383332,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load38",
+      "bus": "b38",
+      "kw": 7.159350896031317,
+      "kvar": 2.3531648429235457,
+      "pv_kw": 0.0,
+      "contract_kva": 7.536158837927703,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.5796754480156583,
+          "kvar": 1.1765824214617728,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.1478052688093947,
+          "kvar": 0.7059494528770637,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.4318701792062634,
+          "kvar": 0.47063296858470915,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load39",
+      "bus": "b39",
+      "kw": 9.41846258806628,
+      "kvar": 3.095698947919165,
+      "pv_kw": 0.0,
+      "contract_kva": 9.914171145332926,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.70923129403314,
+          "kvar": 1.5478494739595825,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.825538776419884,
+          "kvar": 0.9287096843757494,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.8836925176132562,
+          "kvar": 0.6191397895838331,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load40",
+      "bus": "b40",
+      "kw": 19.534866551735735,
+      "kvar": 6.420800132345765,
+      "pv_kw": 0.0,
+      "contract_kva": 20.56301742287972,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 9.767433275867868,
+          "kvar": 3.2104000661728826,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.860459965520721,
+          "kvar": 1.9262400397037296,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.9069733103471473,
+          "kvar": 1.284160026469153,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load41",
+      "bus": "b41",
+      "kw": 13.981194741798012,
+      "kvar": 4.595396483039306,
+      "pv_kw": 0.0,
+      "contract_kva": 14.717047096629486,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.990597370899006,
+          "kvar": 2.297698241519653,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.194358422539404,
+          "kvar": 1.3786189449117918,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.7962389483596026,
+          "kvar": 0.9190792966078614,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load42",
+      "bus": "b42",
+      "kw": 22.146335280394908,
+      "kvar": 7.279148394627689,
+      "pv_kw": 0.0,
+      "contract_kva": 23.3119318740999,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 11.073167640197454,
+          "kvar": 3.6395741973138445,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 6.643900584118472,
+          "kvar": 2.1837445183883064,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 4.429267056078982,
+          "kvar": 1.4558296789255378,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load43",
+      "bus": "b43",
+      "kw": 11.938896928864464,
+      "kvar": 3.9241256538864944,
+      "pv_kw": 0.0,
+      "contract_kva": 12.567259925120489,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 5.969448464432232,
+          "kvar": 1.9620628269432472,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.5816690786593393,
+          "kvar": 1.1772376961659483,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.387779385772893,
+          "kvar": 0.7848251307772989,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load44",
+      "bus": "b44",
+      "kw": 23.407869419657104,
+      "kvar": 7.6937946143436715,
+      "pv_kw": 0.0,
+      "contract_kva": 24.639862547007482,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 11.703934709828552,
+          "kvar": 3.8468973071718358,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 7.022360825897131,
+          "kvar": 2.3081383843031014,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 4.681573883931421,
+          "kvar": 1.5387589228687344,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load45",
+      "bus": "b45",
+      "kw": 16.971727998912737,
+      "kvar": 5.578337230661693,
+      "pv_kw": 0.0,
+      "contract_kva": 17.86497684096078,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.485863999456368,
+          "kvar": 2.7891686153308464,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.091518399673821,
+          "kvar": 1.6735011691985078,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.3943455997825476,
+          "kvar": 1.1156674461323386,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load46",
+      "bus": "b46",
+      "kw": 8.265280283992993,
+      "kvar": 2.7166662541967375,
+      "pv_kw": 0.0,
+      "contract_kva": 8.700295035782098,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.132640141996497,
+          "kvar": 1.3583331270983687,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.479584085197898,
+          "kvar": 0.8149998762590213,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.6530560567985988,
+          "kvar": 0.5433332508393475,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load47",
+      "bus": "b47",
+      "kw": 35.46993432435048,
+      "kvar": 11.658403624152186,
+      "pv_kw": 0.0,
+      "contract_kva": 37.336772973000514,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 17.73496716217524,
+          "kvar": 5.829201812076093,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 10.640980297305145,
+          "kvar": 3.4975210872456555,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 7.0939868648700966,
+          "kvar": 2.3316807248304374,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load48",
+      "bus": "b48",
+      "kw": 16.747067099002557,
+      "kvar": 5.5044947638060355,
+      "pv_kw": 0.0,
+      "contract_kva": 17.628491683160586,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.373533549501278,
+          "kvar": 2.7522473819030178,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.0241201297007665,
+          "kvar": 1.6513484291418106,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.3494134198005114,
+          "kvar": 1.1008989527612072,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load49",
+      "bus": "b49",
+      "kw": 19.44941487583657,
+      "kvar": 6.3927135247168145,
+      "pv_kw": 0.0,
+      "contract_kva": 20.473068290354288,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 9.724707437918285,
+          "kvar": 3.1963567623584073,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.834824462750971,
+          "kvar": 1.9178140574150442,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.889882975167314,
+          "kvar": 1.278542704943363,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load50",
+      "bus": "b50",
+      "kw": 9.569283486726865,
+      "kvar": 3.1452713800376917,
+      "pv_kw": 0.0,
+      "contract_kva": 10.07292998602828,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.784641743363433,
+          "kvar": 1.5726356900188458,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.8707850460180597,
+          "kvar": 0.9435814140113075,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.9138566973453732,
+          "kvar": 0.6290542760075384,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load51",
+      "bus": "b51",
+      "kw": 17.73184067529896,
+      "kvar": 5.828174185534809,
+      "pv_kw": 0.0,
+      "contract_kva": 18.665095447683115,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 8.86592033764948,
+          "kvar": 2.9140870927674043,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.319552202589688,
+          "kvar": 1.7484522556604425,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.5463681350597924,
+          "kvar": 1.1656348371069618,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load52",
+      "bus": "b52",
+      "kw": 14.106383133768826,
+      "kvar": 4.636543917633015,
+      "pv_kw": 0.0,
+      "contract_kva": 14.848824351335606,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.053191566884413,
+          "kvar": 2.3182719588165077,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.231914940130648,
+          "kvar": 1.3909631752899045,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.8212766267537654,
+          "kvar": 0.9273087835266032,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load53",
+      "bus": "b53",
+      "kw": 14.236699724276763,
+      "kvar": 4.679376909574076,
+      "pv_kw": 0.0,
+      "contract_kva": 14.985999709765014,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.118349862138381,
+          "kvar": 2.339688454787038,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.2710099172830285,
+          "kvar": 1.4038130728722227,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.847339944855353,
+          "kvar": 0.9358753819148152,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load54",
+      "bus": "b54",
+      "kw": 9.459735440344287,
+      "kvar": 3.1092646784383415,
+      "pv_kw": 0.0,
+      "contract_kva": 9.957616252993988,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.729867720172144,
+          "kvar": 1.5546323392191708,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 2.837920632103286,
+          "kvar": 0.9327794035315025,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 1.8919470880688576,
+          "kvar": 0.6218529356876683,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load55",
+      "bus": "b55",
+      "kw": 12.319041052968515,
+      "kvar": 4.049072985156637,
+      "pv_kw": 0.0,
+      "contract_kva": 12.967411634703701,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.159520526484258,
+          "kvar": 2.0245364925783185,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.6957123158905545,
+          "kvar": 1.214721895546991,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.463808210593703,
+          "kvar": 0.8098145970313274,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load56",
+      "bus": "b56",
+      "kw": 19.969528212100013,
+      "kvar": 6.563666511238156,
+      "pv_kw": 0.0,
+      "contract_kva": 21.020556012736854,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 9.984764106050006,
+          "kvar": 3.281833255619078,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 5.990858463630004,
+          "kvar": 1.9690999533714468,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 3.993905642420003,
+          "kvar": 1.3127333022476313,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load57",
+      "bus": "b57",
+      "kw": 11.01406623261595,
+      "kvar": 3.6201485040481063,
+      "pv_kw": 0.0,
+      "contract_kva": 11.59375392906942,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 5.507033116307975,
+          "kvar": 1.8100742520240531,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 3.304219869784785,
+          "kvar": 1.0860445512144319,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.2028132465231898,
+          "kvar": 0.7240297008096213,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load58",
+      "bus": "b58",
+      "kw": 14.07071598187729,
+      "kvar": 4.6248206917292665,
+      "pv_kw": 0.0,
+      "contract_kva": 14.811279980923462,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 7.035357990938645,
+          "kvar": 2.3124103458646332,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 4.221214794563187,
+          "kvar": 1.38744620751878,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 2.814143196375458,
+          "kvar": 0.9249641383458533,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load59",
+      "bus": "b59",
+      "kw": 25.842661886037604,
+      "kvar": 8.494072197452184,
+      "pv_kw": 0.0,
+      "contract_kva": 27.20280198530274,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 12.921330943018802,
+          "kvar": 4.247036098726092,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 7.752798565811281,
+          "kvar": 2.548221659235655,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 5.168532377207521,
+          "kvar": 1.6988144394904368,
+          "pv_kw": 0.0
+        }
+      ]
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "load60",
+      "bus": "b60",
+      "kw": 23.74571351122092,
+      "kvar": 7.80483859726929,
+      "pv_kw": 0.0,
+      "contract_kva": 24.995487906548338,
+      "category": "aggregated",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 11.87285675561046,
+          "kvar": 3.902419298634645,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 2,
+          "kw": 7.1237140533662755,
+          "kvar": 2.341451579180787,
+          "pv_kw": 0.0
+        },
+        {
+          "phase": 3,
+          "kw": 4.7491427022441846,
+          "kvar": 1.560967719453858,
+          "pv_kw": 0.0
+        }
+      ]
+    }
+  ],
+  "tie_lines": [],
+  "assumptions": [
+    "Synthetic coordinates in km, not GIS; line crossings are not junctions.",
+    "Finite source equivalent: 1000 MVA three-phase and 500 MVA one-phase short circuit.",
+    "Contract kVA approximated by coincident load kVA; not real customer contract data.",
+    "PV is fixed unity-power-factor equivalent generation; no inverter controls or time series.",
+    "No full population calibration or complete standards certification.",
+    "Rural hierarchy: 6 synthetic settlements attached to one trunk; local distance-bounded MST inside each settlement.",
+    "Trunk carries 20% of load; settlement buses carry 80%. All non-source buses are aggregate load points, not additional junctions.",
+    "Cluster count, requested 0.3 trunk-node fraction (clipped for village membership) and 20/80 load split are explicit research hypotheses, not design-standard clauses.",
+    "Initial conductor selection uses downstream aggregate demand at nominal voltage and 80% catalogue ampacity; this margin is a research assumption.",
+    "No real roads, terrain, LV transformers, statistical calibration or guaranteed voltage feasibility; OpenDSS remains authoritative.",
+    "Selected voltage rule profile: 10 kV; single-voltage unbalanced equivalent, no transformers/explicit neutral/protection.",
+    "Paired case: load multiplier=1.0; PV capacity/unscaled baseline kW=0.0.",
+    "Topology, conductors, positions, load allocation and contract capacities frozen; no repair."
+  ],
+  "design_evidence": {
+    "method": "rural_villages_v1",
+    "status": "uncalibrated_research_hypothesis",
+    "trunk_buses": [
+      "source",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6",
+      "b7",
+      "b8",
+      "b9",
+      "b10",
+      "b11",
+      "b12",
+      "b13",
+      "b14",
+      "b15",
+      "b16",
+      "b17",
+      "b18"
+    ],
+    "villages": [
+      {
+        "id": "village_1",
+        "anchor": "b3",
+        "buses": [
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23",
+          "b24",
+          "b25"
+        ]
+      },
+      {
+        "id": "village_2",
+        "anchor": "b6",
+        "buses": [
+          "b26",
+          "b27",
+          "b28",
+          "b29",
+          "b30",
+          "b31",
+          "b32"
+        ]
+      },
+      {
+        "id": "village_3",
+        "anchor": "b9",
+        "buses": [
+          "b33",
+          "b34",
+          "b35",
+          "b36",
+          "b37",
+          "b38",
+          "b39"
+        ]
+      },
+      {
+        "id": "village_4",
+        "anchor": "b12",
+        "buses": [
+          "b40",
+          "b41",
+          "b42",
+          "b43",
+          "b44",
+          "b45",
+          "b46"
+        ]
+      },
+      {
+        "id": "village_5",
+        "anchor": "b15",
+        "buses": [
+          "b47",
+          "b48",
+          "b49",
+          "b50",
+          "b51",
+          "b52",
+          "b53"
+        ]
+      },
+      {
+        "id": "village_6",
+        "anchor": "b18",
+        "buses": [
+          "b54",
+          "b55",
+          "b56",
+          "b57",
+          "b58",
+          "b59",
+          "b60"
+        ]
+      }
+    ],
+    "village_load_share": 0.8,
+    "trunk_step_km": 0.23029867247474112,
+    "local_step_km": 0.08651261946206062,
+    "initial_conductor_sizing": [
+      {
+        "line_id": "l1",
+        "estimated_current_a": 82.04451193747313,
+        "phase_current_a": {
+          "1": 82.04451193747313,
+          "2": 49.22670716248387,
+          "3": 32.81780477498925
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l2",
+        "estimated_current_a": 80.94361877784506,
+        "phase_current_a": {
+          "1": 80.94361877784506,
+          "2": 48.56617126670703,
+          "3": 32.37744751113802
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l3",
+        "estimated_current_a": 79.43928025320902,
+        "phase_current_a": {
+          "1": 79.43928025320902,
+          "2": 47.6635681519254,
+          "3": 31.775712101283602
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l4",
+        "estimated_current_a": 67.58863380993968,
+        "phase_current_a": {
+          "1": 67.58863380993968,
+          "2": 40.553180285963805,
+          "3": 27.035453523975868
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l5",
+        "estimated_current_a": 66.00132383611408,
+        "phase_current_a": {
+          "1": 66.00132383611408,
+          "2": 39.600794301668444,
+          "3": 26.400529534445628
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l6",
+        "estimated_current_a": 64.68926873597297,
+        "phase_current_a": {
+          "1": 64.68926873597297,
+          "2": 38.81356124158378,
+          "3": 25.87570749438918
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l7",
+        "estimated_current_a": 51.63446652991692,
+        "phase_current_a": {
+          "1": 51.63446652991692,
+          "2": 30.98067991795015,
+          "3": 20.653786611966762
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l8",
+        "estimated_current_a": 51.077907371523814,
+        "phase_current_a": {
+          "1": 51.077907371523814,
+          "2": 30.646744422914285,
+          "3": 20.431162948609522
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l9",
+        "estimated_current_a": 50.70696519825045,
+        "phase_current_a": {
+          "1": 50.70696519825045,
+          "2": 30.42417911895027,
+          "3": 20.282786079300177
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l10",
+        "estimated_current_a": 40.233358397720956,
+        "phase_current_a": {
+          "1": 40.233358397720956,
+          "2": 24.140015038632573,
+          "3": 16.09334335908838
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l11",
+        "estimated_current_a": 39.07106069513667,
+        "phase_current_a": {
+          "1": 39.07106069513667,
+          "2": 23.442636417082,
+          "3": 15.628424278054668
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l12",
+        "estimated_current_a": 38.4042502307731,
+        "phase_current_a": {
+          "1": 38.4042502307731,
+          "2": 23.042550138463856,
+          "3": 15.361700092309238
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l13",
+        "estimated_current_a": 27.178446590281812,
+        "phase_current_a": {
+          "1": 27.178446590281812,
+          "2": 16.307067954169085,
+          "3": 10.871378636112723
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l14",
+        "estimated_current_a": 26.42457462977402,
+        "phase_current_a": {
+          "1": 26.42457462977402,
+          "2": 15.854744777864411,
+          "3": 10.569829851909608
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l15",
+        "estimated_current_a": 25.42042272367318,
+        "phase_current_a": {
+          "1": 25.42042272367318,
+          "2": 15.252253634203907,
+          "3": 10.168169089469272
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l16",
+        "estimated_current_a": 12.021654659906817,
+        "phase_current_a": {
+          "1": 12.021654659906817,
+          "2": 7.212992795944088,
+          "3": 4.808661863962725
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l17",
+        "estimated_current_a": 11.48306957646596,
+        "phase_current_a": {
+          "1": 11.48306957646596,
+          "2": 6.889841745879575,
+          "3": 4.593227830586383
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l18",
+        "estimated_current_a": 11.057887505219897,
+        "phase_current_a": {
+          "1": 11.057887505219897,
+          "2": 6.634732503131937,
+          "3": 4.423155002087958
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l19",
+        "estimated_current_a": 10.761641160613566,
+        "phase_current_a": {
+          "1": 10.761641160613566,
+          "2": 6.45698469636814,
+          "3": 4.304656464245427
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l20",
+        "estimated_current_a": 2.9052541637027494,
+        "phase_current_a": {
+          "1": 2.9052541637027494,
+          "2": 1.7431524982216495,
+          "3": 1.1621016654810996
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l21",
+        "estimated_current_a": 6.404473715961012,
+        "phase_current_a": {
+          "1": 6.404473715961012,
+          "2": 3.8426842295766073,
+          "3": 2.5617894863844044
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l22",
+        "estimated_current_a": 1.4547980005228491,
+        "phase_current_a": {
+          "1": 1.4547980005228491,
+          "2": 0.8728788003137097,
+          "3": 0.5819192002091398
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l23",
+        "estimated_current_a": 1.6348809358769774,
+        "phase_current_a": {
+          "1": 1.6348809358769774,
+          "2": 0.9809285615261863,
+          "3": 0.6539523743507909
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l24",
+        "estimated_current_a": 3.6479955477947064,
+        "phase_current_a": {
+          "1": 3.6479955477947064,
+          "2": 2.1887973286768236,
+          "3": 1.4591982191178827
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l25",
+        "estimated_current_a": 1.1303129690532712,
+        "phase_current_a": {
+          "1": 1.1303129690532712,
+          "2": 0.6781877814319626,
+          "3": 0.4521251876213085
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l26",
+        "estimated_current_a": 12.265441516908458,
+        "phase_current_a": {
+          "1": 12.265441516908458,
+          "2": 7.359264910145074,
+          "3": 4.906176606763384
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l27",
+        "estimated_current_a": 2.9969686851615873,
+        "phase_current_a": {
+          "1": 2.9969686851615873,
+          "2": 1.7981812110969524,
+          "3": 1.198787474064635
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l28",
+        "estimated_current_a": 7.895421136094605,
+        "phase_current_a": {
+          "1": 7.895421136094605,
+          "2": 4.737252681656763,
+          "3": 3.1581684544378423
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l29",
+        "estimated_current_a": 1.767250558883356,
+        "phase_current_a": {
+          "1": 1.767250558883356,
+          "2": 1.0603503353300134,
+          "3": 0.7069002235533425
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l30",
+        "estimated_current_a": 1.2699304674370033,
+        "phase_current_a": {
+          "1": 1.2699304674370033,
+          "2": 0.7619582804622019,
+          "3": 0.5079721869748014
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l31",
+        "estimated_current_a": 4.023625842582304,
+        "phase_current_a": {
+          "1": 4.023625842582304,
+          "2": 2.414175505549382,
+          "3": 1.6094503370329218
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l32",
+        "estimated_current_a": 2.500086027812244,
+        "phase_current_a": {
+          "1": 2.500086027812244,
+          "2": 1.5000516166873463,
+          "3": 1.0000344111248978
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l33",
+        "estimated_current_a": 9.792704216138347,
+        "phase_current_a": {
+          "1": 9.792704216138347,
+          "2": 5.875622529683008,
+          "3": 3.917081686455339
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l34",
+        "estimated_current_a": 2.2666729421479745,
+        "phase_current_a": {
+          "1": 2.2666729421479745,
+          "2": 1.3600037652887846,
+          "3": 0.9066691768591899
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l35",
+        "estimated_current_a": 5.350702976924232,
+        "phase_current_a": {
+          "1": 5.350702976924232,
+          "2": 3.2104217861545394,
+          "3": 2.140281190769693
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l36",
+        "estimated_current_a": 0.8585924069324977,
+        "phase_current_a": {
+          "1": 0.8585924069324977,
+          "2": 0.5151554441594985,
+          "3": 0.3434369627729991
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l37",
+        "estimated_current_a": 2.3379281207440012,
+        "phase_current_a": {
+          "1": 2.3379281207440012,
+          "2": 1.4027568724464006,
+          "3": 0.9351712482976006
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l38",
+        "estimated_current_a": 1.9378272377278707,
+        "phase_current_a": {
+          "1": 1.9378272377278707,
+          "2": 1.1626963426367223,
+          "3": 0.7751308950911484
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l39",
+        "estimated_current_a": 0.6526505000600004,
+        "phase_current_a": {
+          "1": 0.6526505000600004,
+          "2": 0.3915903000360002,
+          "3": 0.26106020002400016
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l40",
+        "estimated_current_a": 10.597067090159301,
+        "phase_current_a": {
+          "1": 10.597067090159301,
+          "2": 6.3582402540955805,
+          "3": 4.238826836063721
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l41",
+        "estimated_current_a": 1.8418242872523405,
+        "phase_current_a": {
+          "1": 1.8418242872523405,
+          "2": 1.1050945723514043,
+          "3": 0.7367297149009362
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l42",
+        "estimated_current_a": 6.974433256239376,
+        "phase_current_a": {
+          "1": 6.974433256239376,
+          "2": 4.184659953743625,
+          "3": 2.7897733024957505
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l43",
+        "estimated_current_a": 0.7534676521406938,
+        "phase_current_a": {
+          "1": 0.7534676521406938,
+          "2": 0.45208059128441636,
+          "3": 0.3013870608562776
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l44",
+        "estimated_current_a": 2.133874691146522,
+        "phase_current_a": {
+          "1": 2.133874691146522,
+          "2": 1.280324814687913,
+          "3": 0.8535498764586087
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l45",
+        "estimated_current_a": 3.5660248996555395,
+        "phase_current_a": {
+          "1": 3.5660248996555395,
+          "2": 2.1396149397933235,
+          "3": 1.4264099598622157
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l46",
+        "estimated_current_a": 1.54715237822927,
+        "phase_current_a": {
+          "1": 1.54715237822927,
+          "2": 0.9282914269375621,
+          "3": 0.618860951291708
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l47",
+        "estimated_current_a": 11.605708838538064,
+        "phase_current_a": {
+          "1": 11.605708838538064,
+          "2": 6.963425303122837,
+          "3": 4.642283535415225
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l48",
+        "estimated_current_a": 2.1701669708205245,
+        "phase_current_a": {
+          "1": 2.1701669708205245,
+          "2": 1.3021001824923146,
+          "3": 0.86806678832821
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l49",
+        "estimated_current_a": 6.20208247872247,
+        "phase_current_a": {
+          "1": 6.20208247872247,
+          "2": 3.721249487233482,
+          "3": 2.480832991488988
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l50",
+        "estimated_current_a": 1.2978256449762726,
+        "phase_current_a": {
+          "1": 1.2978256449762726,
+          "2": 0.7786953869857633,
+          "3": 0.5191302579905092
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l51",
+        "estimated_current_a": 1.6164446821754859,
+        "phase_current_a": {
+          "1": 1.6164446821754859,
+          "2": 0.9698668093052915,
+          "3": 0.6465778728701944
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l52",
+        "estimated_current_a": 3.0589656337450077,
+        "phase_current_a": {
+          "1": 3.0589656337450077,
+          "2": 1.8353793802470049,
+          "3": 1.2235862534980033
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l53",
+        "estimated_current_a": 1.2859459104589623,
+        "phase_current_a": {
+          "1": 1.2859459104589623,
+          "2": 0.7715675462753774,
+          "3": 0.514378364183585
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l54",
+        "estimated_current_a": 10.613046727620764,
+        "phase_current_a": {
+          "1": 10.613046727620764,
+          "2": 6.367828036572458,
+          "3": 4.245218691048305
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l55",
+        "estimated_current_a": 5.2992760979077085,
+        "phase_current_a": {
+          "1": 5.2992760979077085,
+          "2": 3.179565658744624,
+          "3": 2.119710439163083
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l56",
+        "estimated_current_a": 4.451415766090096,
+        "phase_current_a": {
+          "1": 4.451415766090096,
+          "2": 2.670849459654057,
+          "3": 1.780566306436038
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l57",
+        "estimated_current_a": 4.176265308209378,
+        "phase_current_a": {
+          "1": 4.176265308209378,
+          "2": 2.5057591849256267,
+          "3": 1.6705061232837515
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l58",
+        "estimated_current_a": 1.2826944726043614,
+        "phase_current_a": {
+          "1": 1.2826944726043614,
+          "2": 0.7696166835626167,
+          "3": 0.5130777890417446
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l59",
+        "estimated_current_a": 2.1646727507057575,
+        "phase_current_a": {
+          "1": 2.1646727507057575,
+          "2": 1.2988036504234544,
+          "3": 0.865869100282303
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      },
+      {
+        "line_id": "l60",
+        "estimated_current_a": 2.3558317573389935,
+        "phase_current_a": {
+          "1": 2.3558317573389935,
+          "2": 1.4134990544033958,
+          "3": 0.9423327029355973
+        },
+        "initial_conductor": "research_small",
+        "planning_loading_limit": 0.8,
+        "catalogue_margin_satisfied": true,
+        "scope": "Synthetic sequence-impedance conductor catalogue; maximum phase gross-load/full-PV endpoint currents, no losses or neutral sizing."
+      }
+    ],
+    "load_shape": {
+      "method": "synthetic_graph_depth_reweighting_v1",
+      "shape": "heterogeneous",
+      "concentration": 2.0,
+      "max_depth_edges": 22,
+      "positive_site_count": 60,
+      "loads": [
+        {
+          "load_id": "load1",
+          "bus": "b1",
+          "depth_edges": 1,
+          "normalized_depth": 0.045454545454545456,
+          "baseline_share": 0.013418242532383634,
+          "share": 0.013418242532383634
+        },
+        {
+          "load_id": "load2",
+          "bus": "b2",
+          "depth_edges": 2,
+          "normalized_depth": 0.09090909090909091,
+          "baseline_share": 0.018335638656520045,
+          "share": 0.018335638656520045
+        },
+        {
+          "load_id": "load3",
+          "bus": "b3",
+          "depth_edges": 3,
+          "normalized_depth": 0.13636363636363635,
+          "baseline_share": 0.013273347076349388,
+          "share": 0.013273347076349388
+        },
+        {
+          "load_id": "load4",
+          "bus": "b4",
+          "depth_edges": 4,
+          "normalized_depth": 0.18181818181818182,
+          "baseline_share": 0.01934693663648463,
+          "share": 0.01934693663648463
+        },
+        {
+          "load_id": "load5",
+          "bus": "b5",
+          "depth_edges": 5,
+          "normalized_depth": 0.22727272727272727,
+          "baseline_share": 0.01599199104433763,
+          "share": 0.01599199104433763
+        },
+        {
+          "load_id": "load6",
+          "bus": "b6",
+          "depth_edges": 6,
+          "normalized_depth": 0.2727272727272727,
+          "baseline_share": 0.009621127245526995,
+          "share": 0.009621127245526995
+        },
+        {
+          "load_id": "load7",
+          "bus": "b7",
+          "depth_edges": 7,
+          "normalized_depth": 0.3181818181818182,
+          "baseline_share": 0.006783624464939951,
+          "share": 0.006783624464939951
+        },
+        {
+          "load_id": "load8",
+          "bus": "b8",
+          "depth_edges": 8,
+          "normalized_depth": 0.36363636363636365,
+          "baseline_share": 0.0045212307869667194,
+          "share": 0.0045212307869667194
+        },
+        {
+          "load_id": "load9",
+          "bus": "b9",
+          "depth_edges": 9,
+          "normalized_depth": 0.4090909090909091,
+          "baseline_share": 0.008299185019347474,
+          "share": 0.008299185019347474
+        },
+        {
+          "load_id": "load10",
+          "bus": "b10",
+          "depth_edges": 10,
+          "normalized_depth": 0.45454545454545453,
+          "baseline_share": 0.01416667215316094,
+          "share": 0.01416667215316094
+        },
+        {
+          "load_id": "load11",
+          "bus": "b11",
+          "depth_edges": 11,
+          "normalized_depth": 0.5,
+          "baseline_share": 0.008127423134307352,
+          "share": 0.008127423134307352
+        },
+        {
+          "load_id": "load12",
+          "bus": "b12",
+          "depth_edges": 12,
+          "normalized_depth": 0.5454545454545454,
+          "baseline_share": 0.007663359016763357,
+          "share": 0.007663359016763357
+        },
+        {
+          "load_id": "load13",
+          "bus": "b13",
+          "depth_edges": 13,
+          "normalized_depth": 0.5909090909090909,
+          "baseline_share": 0.009188572674822187,
+          "share": 0.009188572674822187
+        },
+        {
+          "load_id": "load14",
+          "bus": "b14",
+          "depth_edges": 14,
+          "normalized_depth": 0.6363636363636364,
+          "baseline_share": 0.012239111213997051,
+          "share": 0.012239111213997051
+        },
+        {
+          "load_id": "load15",
+          "bus": "b15",
+          "depth_edges": 15,
+          "normalized_depth": 0.6818181818181818,
+          "baseline_share": 0.021854712556457236,
+          "share": 0.021854712556457236
+        },
+        {
+          "load_id": "load16",
+          "bus": "b16",
+          "depth_edges": 16,
+          "normalized_depth": 0.7272727272727273,
+          "baseline_share": 0.006564547350239787,
+          "share": 0.006564547350239787
+        },
+        {
+          "load_id": "load17",
+          "bus": "b17",
+          "depth_edges": 17,
+          "normalized_depth": 0.7727272727272727,
+          "baseline_share": 0.005182334091646474,
+          "share": 0.005182334091646474
+        },
+        {
+          "load_id": "load18",
+          "bus": "b18",
+          "depth_edges": 18,
+          "normalized_depth": 0.8181818181818182,
+          "baseline_share": 0.005421944345749158,
+          "share": 0.005421944345749158
+        },
+        {
+          "load_id": "load19",
+          "bus": "b19",
+          "depth_edges": 4,
+          "normalized_depth": 0.18181818181818182,
+          "baseline_share": 0.01769665327592322,
+          "share": 0.01769665327592322
+        },
+        {
+          "load_id": "load20",
+          "bus": "b20",
+          "depth_edges": 5,
+          "normalized_depth": 0.22727272727272727,
+          "baseline_share": 0.013670594239674521,
+          "share": 0.013670594239674521
+        },
+        {
+          "load_id": "load21",
+          "bus": "b21",
+          "depth_edges": 6,
+          "normalized_depth": 0.2727272727272727,
+          "baseline_share": 0.01992675557778849,
+          "share": 0.01992675557778849
+        },
+        {
+          "load_id": "load22",
+          "bus": "b22",
+          "depth_edges": 5,
+          "normalized_depth": 0.22727272727272727,
+          "baseline_share": 0.01767889318770408,
+          "share": 0.01767889318770408
+        },
+        {
+          "load_id": "load23",
+          "bus": "b23",
+          "depth_edges": 6,
+          "normalized_depth": 0.2727272727272727,
+          "baseline_share": 0.030686788418708425,
+          "share": 0.030686788418708425
+        },
+        {
+          "load_id": "load24",
+          "bus": "b24",
+          "depth_edges": 7,
+          "normalized_depth": 0.3181818181818182,
+          "baseline_share": 0.013776826046752436,
+          "share": 0.013776826046752436
+        },
+        {
+          "load_id": "load25",
+          "bus": "b25",
+          "depth_edges": 6,
+          "normalized_depth": 0.2727272727272727,
+          "baseline_share": 0.017731813696832813,
+          "share": 0.017731813696832813
+        },
+        {
+          "load_id": "load26",
+          "bus": "b26",
+          "depth_edges": 7,
+          "normalized_depth": 0.3181818181818182,
+          "baseline_share": 0.016735448395362274,
+          "share": 0.016735448395362274
+        },
+        {
+          "load_id": "load27",
+          "bus": "b27",
+          "depth_edges": 8,
+          "normalized_depth": 0.36363636363636365,
+          "baseline_share": 0.031712844218735825,
+          "share": 0.031712844218735825
+        },
+        {
+          "load_id": "load28",
+          "bus": "b28",
+          "depth_edges": 9,
+          "normalized_depth": 0.4090909090909091,
+          "baseline_share": 0.018569673690437254,
+          "share": 0.018569673690437254
+        },
+        {
+          "load_id": "load29",
+          "bus": "b29",
+          "depth_edges": 8,
+          "normalized_depth": 0.36363636363636365,
+          "baseline_share": 0.01498842637049765,
+          "share": 0.01498842637049765
+        },
+        {
+          "load_id": "load30",
+          "bus": "b30",
+          "depth_edges": 9,
+          "normalized_depth": 0.4090909090909091,
+          "baseline_share": 0.015478554719233735,
+          "share": 0.015478554719233735
+        },
+        {
+          "load_id": "load31",
+          "bus": "b31",
+          "depth_edges": 10,
+          "normalized_depth": 0.45454545454545453,
+          "baseline_share": 0.03047231275770867,
+          "share": 0.03047231275770867
+        },
+        {
+          "load_id": "load32",
+          "bus": "b32",
+          "depth_edges": 9,
+          "normalized_depth": 0.4090909090909091,
+          "baseline_share": 0.021540143480044023,
+          "share": 0.021540143480044023
+        },
+        {
+          "load_id": "load33",
+          "bus": "b33",
+          "depth_edges": 10,
+          "normalized_depth": 0.45454545454545453,
+          "baseline_share": 0.026514001310946635,
+          "share": 0.026514001310946635
+        },
+        {
+          "load_id": "load34",
+          "bus": "b34",
+          "depth_edges": 11,
+          "normalized_depth": 0.5,
+          "baseline_share": 0.01310200515631792,
+          "share": 0.01310200515631792
+        },
+        {
+          "load_id": "load35",
+          "bus": "b35",
+          "depth_edges": 12,
+          "normalized_depth": 0.5454545454545454,
+          "baseline_share": 0.015664383970585567,
+          "share": 0.015664383970585567
+        },
+        {
+          "load_id": "load36",
+          "bus": "b36",
+          "depth_edges": 11,
+          "normalized_depth": 0.5,
+          "baseline_share": 0.017162397605443587,
+          "share": 0.017162397605443587
+        },
+        {
+          "load_id": "load37",
+          "bus": "b37",
+          "depth_edges": 12,
+          "normalized_depth": 0.5454545454545454,
+          "baseline_share": 0.028495850185881508,
+          "share": 0.028495850185881508
+        },
+        {
+          "load_id": "load38",
+          "bus": "b38",
+          "depth_edges": 13,
+          "normalized_depth": 0.5909090909090909,
+          "baseline_share": 0.007954834328923684,
+          "share": 0.007954834328923684
+        },
+        {
+          "load_id": "load39",
+          "bus": "b39",
+          "depth_edges": 12,
+          "normalized_depth": 0.5454545454545454,
+          "baseline_share": 0.010464958431184756,
+          "share": 0.010464958431184756
+        },
+        {
+          "load_id": "load40",
+          "bus": "b40",
+          "depth_edges": 13,
+          "normalized_depth": 0.5909090909090909,
+          "baseline_share": 0.021705407279706372,
+          "share": 0.021705407279706372
+        },
+        {
+          "load_id": "load41",
+          "bus": "b41",
+          "depth_edges": 14,
+          "normalized_depth": 0.6363636363636364,
+          "baseline_share": 0.015534660824220014,
+          "share": 0.015534660824220014
+        },
+        {
+          "load_id": "load42",
+          "bus": "b42",
+          "depth_edges": 15,
+          "normalized_depth": 0.6818181818181818,
+          "baseline_share": 0.024607039200438788,
+          "share": 0.024607039200438788
+        },
+        {
+          "load_id": "load43",
+          "bus": "b43",
+          "depth_edges": 14,
+          "normalized_depth": 0.6363636363636364,
+          "baseline_share": 0.013265441032071628,
+          "share": 0.013265441032071628
+        },
+        {
+          "load_id": "load44",
+          "bus": "b44",
+          "depth_edges": 15,
+          "normalized_depth": 0.6818181818181818,
+          "baseline_share": 0.026008743799619004,
+          "share": 0.026008743799619004
+        },
+        {
+          "load_id": "load45",
+          "bus": "b45",
+          "depth_edges": 16,
+          "normalized_depth": 0.7272727272727273,
+          "baseline_share": 0.018857475554347487,
+          "share": 0.018857475554347487
+        },
+        {
+          "load_id": "load46",
+          "bus": "b46",
+          "depth_edges": 15,
+          "normalized_depth": 0.6818181818181818,
+          "baseline_share": 0.009183644759992214,
+          "share": 0.009183644759992214
+        },
+        {
+          "load_id": "load47",
+          "bus": "b47",
+          "depth_edges": 16,
+          "normalized_depth": 0.7272727272727273,
+          "baseline_share": 0.0394110381381672,
+          "share": 0.0394110381381672
+        },
+        {
+          "load_id": "load48",
+          "bus": "b48",
+          "depth_edges": 17,
+          "normalized_depth": 0.7727272727272727,
+          "baseline_share": 0.018607852332225065,
+          "share": 0.018607852332225065
+        },
+        {
+          "load_id": "load49",
+          "bus": "b49",
+          "depth_edges": 18,
+          "normalized_depth": 0.8181818181818182,
+          "baseline_share": 0.021610460973151745,
+          "share": 0.021610460973151745
+        },
+        {
+          "load_id": "load50",
+          "bus": "b50",
+          "depth_edges": 17,
+          "normalized_depth": 0.7727272727272727,
+          "baseline_share": 0.010632537207474296,
+          "share": 0.010632537207474296
+        },
+        {
+          "load_id": "load51",
+          "bus": "b51",
+          "depth_edges": 18,
+          "normalized_depth": 0.8181818181818182,
+          "baseline_share": 0.019702045194776623,
+          "share": 0.019702045194776623
+        },
+        {
+          "load_id": "load52",
+          "bus": "b52",
+          "depth_edges": 19,
+          "normalized_depth": 0.8636363636363636,
+          "baseline_share": 0.01567375903752092,
+          "share": 0.01567375903752092
+        },
+        {
+          "load_id": "load53",
+          "bus": "b53",
+          "depth_edges": 18,
+          "normalized_depth": 0.8181818181818182,
+          "baseline_share": 0.015818555249196405,
+          "share": 0.015818555249196405
+        },
+        {
+          "load_id": "load54",
+          "bus": "b54",
+          "depth_edges": 19,
+          "normalized_depth": 0.8636363636363636,
+          "baseline_share": 0.010510817155938098,
+          "share": 0.010510817155938098
+        },
+        {
+          "load_id": "load55",
+          "bus": "b55",
+          "depth_edges": 20,
+          "normalized_depth": 0.9090909090909091,
+          "baseline_share": 0.01368782339218724,
+          "share": 0.01368782339218724
+        },
+        {
+          "load_id": "load56",
+          "bus": "b56",
+          "depth_edges": 21,
+          "normalized_depth": 0.9545454545454546,
+          "baseline_share": 0.022188364680111126,
+          "share": 0.022188364680111126
+        },
+        {
+          "load_id": "load57",
+          "bus": "b57",
+          "depth_edges": 20,
+          "normalized_depth": 0.9090909090909091,
+          "baseline_share": 0.012237851369573277,
+          "share": 0.012237851369573277
+        },
+        {
+          "load_id": "load58",
+          "bus": "b58",
+          "depth_edges": 21,
+          "normalized_depth": 0.9545454545454546,
+          "baseline_share": 0.015634128868752546,
+          "share": 0.015634128868752546
+        },
+        {
+          "load_id": "load59",
+          "bus": "b59",
+          "depth_edges": 22,
+          "normalized_depth": 1.0,
+          "baseline_share": 0.028714068762264004,
+          "share": 0.028714068762264004
+        },
+        {
+          "load_id": "load60",
+          "bus": "b60",
+          "depth_edges": 21,
+          "normalized_depth": 0.9545454545454546,
+          "baseline_share": 0.0263841261235788,
+          "share": 0.0263841261235788
+        }
+      ],
+      "baseline_weighted_normalized_depth": 0.5508484604068871,
+      "weighted_normalized_depth": 0.5508484604068871,
+      "depth_definition": "Number of graph edges from the source, divided by maximum feeder depth.",
+      "hypothesis": "Retain the existing heterogeneous allocation.",
+      "boundary": "Explicit synthetic hypothesis, not an empirical population distribution. Directional concentration is relative to the same incoming allocation; individual loads need not rank by depth."
+    },
+    "phase_design": {
+      "mode": "unbalanced",
+      "engineering_profile": "generic",
+      "single_phase_laterals": 0,
+      "two_phase_laterals": 0,
+      "load_phase_weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "pv_phase_weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "scope": "Leaf-only synthetic phase assignment; local weight renormalization, not an exact global ratio or real circuit reconstruction.",
+      "phase_totals_kw": [
+        450.0,
+        270.0,
+        180.0
+      ],
+      "phase_ratios_kw": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "phase_totals_kvar": [
+        147.90784733048844,
+        88.74470839829306,
+        59.16313893219538
+      ],
+      "phase_ratios_kvar": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "phase_totals_pv_kw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "phase_ratios_pv_kw": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "final_equipment_assignments": [
+      {
+        "line_id": "l1",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l2",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l3",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l4",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l5",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l6",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l7",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l8",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l9",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l10",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l11",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l12",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l13",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l14",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l15",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l16",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l17",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l18",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l19",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l20",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l21",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l22",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l23",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l24",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l25",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l26",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l27",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l28",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l29",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l30",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l31",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l32",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l33",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l34",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l35",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l36",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l37",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l38",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l39",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l40",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l41",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l42",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l43",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l44",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l45",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l46",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l47",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l48",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l49",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l50",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l51",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l52",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l53",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l54",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l55",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l56",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l57",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l58",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l59",
+        "equipment_id": "research_small"
+      },
+      {
+        "line_id": "l60",
+        "equipment_id": "research_small"
+      }
+    ],
+    "style_contract": {
+      "version": "research_style_v1",
+      "purpose": "synthetic_research_case",
+      "controls": {
+        "scenario": {
+          "load_placement": "all_nodes",
+          "reference_case_id": null,
+          "kind": "rural",
+          "layout": "rural_villages",
+          "engineering_profile": "generic",
+          "topology": null,
+          "tie_count": 0,
+          "load_shape": "heterogeneous",
+          "load_concentration": 2.0,
+          "calibration_profile": null,
+          "empirical_weight": 0.7,
+          "village_count": null,
+          "trunk_fraction": 0.3,
+          "aspect_ratio": null,
+          "positions_km": null
+        },
+        "phase_design": {
+          "mode": "unbalanced",
+          "load_phase_weights": [
+            0.5,
+            0.3,
+            0.2
+          ],
+          "pv_phase_weights": null,
+          "single_phase_laterals": null,
+          "two_phase_laterals": null,
+          "max_vuf_percent": 2.0
+        },
+        "equipment_design": {
+          "mode": "auto",
+          "reference_feeders": [
+            "J1",
+            "K1",
+            "Ckt5",
+            "Ckt24"
+          ],
+          "source_weighting": "equal_feeder",
+          "loading_margin": 0.8,
+          "capacity_band": 2.0,
+          "conditioning": "length_voltage",
+          "length_bandwidth": 0.65,
+          "voltage_drop_budget_pu": 0.05,
+          "selection_reason": "Scenario construction, phase count, downstream endpoint capacity and observed usage frequency."
+        },
+        "voltage_kv": 10.0,
+        "mode": "normal",
+        "power_factor": 0.95,
+        "pv_ratio": 0.0,
+        "segment_km": [
+          0.05,
+          0.25
+        ]
+      },
+      "observed": {
+        "source_branches": 1,
+        "max_children": 2,
+        "mean_depth": 12.0,
+        "max_degree": 3,
+        "tie_count": 0,
+        "physical_cycle_rank": 0,
+        "load_weighted_depth": 12.118666128951515,
+        "trunk_length_share": 0.5328996184755577,
+        "village_count": 6,
+        "mean_village_anchor_distance_km": 1.6120907073231878,
+        "buses": 61,
+        "load_sites": 60,
+        "junctions": 0,
+        "max_depth": 22,
+        "leaf_fraction": 0.3,
+        "branch_nodes": 17,
+        "extent_x_km": 4.3184013434694615,
+        "extent_y_km": 0.5190757167723637,
+        "total_line_km": 7.778906121951886,
+        "total_kw": 900.0,
+        "pv_kw": 0.0,
+        "phase_mode": "unbalanced",
+        "phase_counts": {
+          "3": 60
+        },
+        "construction": {
+          "illustrative": 60
+        },
+        "conductors": {
+          "research_small": 60
+        }
+      },
+      "evidence": {
+        "reference_case_id": null,
+        "calibration_profile": null,
+        "document_rule_ids": []
+      },
+      "scope": "Supported controls and measured model morphology; not a learned style classifier or full engineering compliance.",
+      "origins": "User/inferred/default provenance, when available, remains in the design brief and experiment plan."
+    },
+    "load_semantics": "aggregated",
+    "rule_system": {
+      "version": 1,
+      "voltage_profile": {
+        "tier": "mv",
+        "label": "10 kV \u4e2d\u538b",
+        "defaults": {},
+        "research_voltage": [
+          0.93,
+          1.07
+        ],
+        "id": "cn_research_10kv_v1",
+        "version": 1,
+        "voltage_kv": 10.0,
+        "origin": "project_assumption",
+        "supported": true,
+        "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+        "missing_capabilities": [
+          "transformers",
+          "switching",
+          "protection",
+          "unbalance",
+          "neutral",
+          "time_series"
+        ]
+      },
+      "network_policy": {
+        "network_kind": "distribution",
+        "source_model": "upstream_grid_equivalent",
+        "thermal_generation": "Possible in distribution (e.g. CHP), but explicit thermal units are unsupported by this generator",
+        "transmission": "Unsupported; not inferred solely from voltage or generator fuel",
+        "supported_injections": [
+          "fixed_unity_pf_pv"
+        ]
+      },
+      "requirements": [
+        {
+          "id": "S01",
+          "version": 1,
+          "title": "\u7535\u538b\u3001\u9891\u7387\u3001\u5730\u57df\u3001\u76f8\u522b\u53ca\u5efa\u6a21\u7c92\u5ea6\u4e0e\u89c4\u5219\u5305\u517c\u5bb9",
+          "stages": [
+            "\u9700\u6c42\u7f16\u8bd1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a0.38/6/10/20/35 kV\u300150 Hz\u5355\u7535\u538b\u5e73\u8861\u7814\u7a76\u6a21\u578b\uff1b66/110 kV\u4ec5\u89c4\u5212\u767b\u8bb0",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "design.voltage_scope"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "S02",
+          "version": 1,
+          "title": "\u7528\u6237\u660e\u786e\u7ed9\u5b9a\u7684\u603b\u8282\u70b9\u6570\u3001\u8d1f\u8377\u3001PV\u3001\u5750\u6807\u53ca\u533a\u95f4\u5168\u90e8\u8fdb\u5165\u4efb\u52a1\u5408\u540c",
+          "stages": [
+            "\u9700\u6c42\u7f16\u8bd1",
+            "\u4ea4\u4ed8"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5e38\u89c1\u5b57\u6bb5\u548c\u533a\u95f4\u8986\u76d6",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "S03",
+          "version": 1,
+          "title": "\u8282\u70b9\u6570\u7f3a\u7701\u65f6\u4f9d\u636e\u573a\u666f\u4e0e\u8d1f\u8377\u89c4\u6a21\u63a8\u65ad\uff0c\u5e76\u5c55\u793a\u5047\u8bbe",
+          "stages": [
+            "\u9700\u6c42\u7f16\u8bd1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u6709\u9ed8\u8ba4/\u63a8\u65ad\uff0c\u672a\u7edf\u8ba1\u6807\u5b9a",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "S04",
+          "version": 1,
+          "title": "\u533a\u5206\u6bcd\u7ebf\u3001\u8fde\u63a5\u70b9\u3001\u8d1f\u8377\u70b9\u3001\u914d\u53d8\u548c\u5b9e\u9645\u7528\u6237\u6570",
+          "stages": [
+            "\u6570\u636e\u5efa\u6a21"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u53ef\u9009\u603b\u8282\u70b9\u4e0e\u6b63\u8d1f\u8377\u70b9\u5206\u5f00\uff1breference_conditioned\u652f\u6301\u96f6\u8d1f\u8377\u8fde\u63a5\u8282\u70b9\uff0c\u8bbe\u5907\u8282\u70b9\u4ecd\u672a\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.demand"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "S05",
+          "version": 1,
+          "title": "\u68c0\u67e5\u89c4\u5219\u524d\u63d0\u3001\u5355\u4f4d\u3001\u4ea4\u96c6\u53ca\u6a21\u578b\u80fd\u529b\uff0c\u751f\u6210\u672a\u652f\u6301\u9879\u76ee\u6e05\u5355",
+          "stages": [
+            "\u9700\u6c42\u7f16\u8bd1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u7c7b\u578b\u548c\u8303\u56f4\u68c0\u67e5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G01",
+          "version": 1,
+          "title": "\u6bcf\u4e2a\u8282\u70b9\u5750\u6807\u5177\u6709\u5355\u4f4d\u4e0e\u5750\u6807\u7cfb\uff1b\u65e0\u5b9e\u9645 GIS \u65f6\u6807\u4e3a\u5408\u6210\u5c40\u90e8\u5750\u6807",
+          "stages": [
+            "\u5e03\u5c40",
+            "\u4ea4\u4ed8"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5c40\u90e8 km \u5750\u6807",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "design.geometry"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G02",
+          "version": 1,
+          "title": "\u6309\u5c45\u6c11\u533a\u3001\u6751\u843d\u3001\u5de5\u4e1a\u8d1f\u8377\u7b49\u5f62\u6210\u7a7a\u95f4\u805a\u96c6\u4e0e\u8d1f\u8377\u4e2d\u5fc3",
+          "stages": [
+            "\u5e03\u5c40"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u57ce\u5e02/\u519c\u6751\u53ca\u6751\u843d\u7814\u7a76\u5e03\u5c40",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G03",
+          "version": 1,
+          "title": "\u5728\u53ef\u884c\u8d70\u5eca\u3001\u5206\u533a\u3001\u7981\u5165\u533a\u53ca\u957f\u5ea6\u8fb9\u754c\u5185\u4f18\u5148\u9009\u62e9\u77ed\u8def\u5f84",
+          "stages": [
+            "\u5019\u9009\u8fb9",
+            "\u62d3\u6251"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u8ddd\u79bb\u7ea6\u675f MST\uff0c\u65e0 GIS \u8d70\u5eca",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.demand",
+            "design.geometry"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G04",
+          "version": 1,
+          "title": "\u533a\u5206\u6b27\u6c0f\u8ddd\u79bb\u3001\u5b9e\u9645\u8def\u5f84\u957f\u5ea6\u3001\u7b49\u503c\u7535\u6c14\u7ebf\u6bb5\u548c\u6746\u5854\u6863\u8ddd",
+          "stages": [
+            "\u5e03\u5c40",
+            "\u5bfc\u51fa"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\uff1a\u5f53\u524d\u8981\u6c42\u957f\u5ea6\u7b49\u4e8e\u7aef\u70b9\u76f4\u7ebf\u8ddd\u79bb",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "design.geometry"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G05",
+          "version": 1,
+          "title": "\u540c\u65f6\u8bb0\u5f55\u6e90\u70b9\u76f4\u7ebf\u8986\u76d6\u534a\u5f84\u3001\u6700\u5927\u4f9b\u7535\u8def\u5f84\u957f\u5ea6\u548c\u603b\u7ebf\u8def\u957f\u5ea6",
+          "stages": [
+            "\u5e03\u5c40",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u6709\u957f\u5ea6\uff1b\u4f9b\u7535\u534a\u5f84\u6761\u6b3e\u53e3\u5f84\u5c1a\u672a\u7f16\u8bd1",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "G06",
+          "version": 1,
+          "title": "\u4f9b\u7535\u5206\u533a\u3001\u8de8\u533a\u8fde\u63a5\u53ca\u7a7a\u95f4\u4ea4\u53c9\u9700\u660e\u786e\u89e3\u91ca\uff1b\u51e0\u4f55\u76f8\u4ea4\u4e0d\u81ea\u52a8\u6784\u6210\u7535\u6c14\u8fde\u63a5",
+          "stages": [
+            "\u5e03\u5c40",
+            "\u62d3\u6251"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "T01",
+          "version": 1,
+          "title": "\u8fd0\u884c\u56fe\u4e2d\u8d1f\u8377\u53ef\u8fbe\u3001\u6807\u8bc6\u552f\u4e00\u3001\u65e0\u975e\u6cd5\u81ea\u73af\u6216\u91cd\u590d\u8bbe\u5907",
+          "stages": [
+            "\u751f\u6210",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709\u5355\u6e90\u6811\u68c0\u67e5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.radial_connected"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "T02",
+          "version": 1,
+          "title": "\u5f84\u5411\u8fd0\u884c\u65f6\u8fd0\u884c\u56fe\u4e3a\u6811\uff1b\u7269\u7406\u5efa\u8bbe\u56fe\u53ef\u542b\u5904\u4e8e\u65ad\u5f00\u72b6\u6001\u7684\u8054\u7edc\u7ebf",
+          "stages": [
+            "\u62d3\u6251",
+            "\u5de5\u51b5"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u5df2\u652f\u6301\u5e26\u7535\u6811+\u72ec\u7acb\u5e38\u5f00\u8054\u7edc\uff1bDSS\u9010\u76f8\u4e24\u7aef\u65ad\u5f00\u4e0e\u8fd1\u96f6\u7535\u6d41\u9a8c\u8bc1\u3002\u5c1a\u4e0d\u652f\u6301\u5207\u6362\u7b56\u7565/\u6062\u590d/N-1\u3002",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "T03",
+          "version": 1,
+          "title": "\u4e3b\u5e72\u3001\u652f\u7ebf\u3001\u63a5\u5165\u6bb5\u6709\u660e\u786e\u89d2\u8272\uff1b\u5206\u652f\u6570\u3001\u6df1\u5ea6\u3001\u957f\u5ea6\u4e0e\u573a\u666f\u76f8\u9002\u5e94",
+          "stages": [
+            "\u62d3\u6251"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u6751\u843d\u4e3b\u5e72/\u7ecf\u9a8c\u5b50\u8282\u70b9\u6570",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "T04",
+          "version": 1,
+          "title": "\u5206\u6bb5\u5f00\u5173\u3001\u5206\u652f\u5f00\u5173\u53ca\u8054\u7edc\u4f4d\u7f6e\u4f9d\u8d56\u8d1f\u8377\u5206\u5e03\u548c\u8fd0\u884c\u9700\u6c42",
+          "stages": [
+            "\u8bbe\u5907\u5e03\u7f6e"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "T05",
+          "version": 1,
+          "title": "\u91cd\u8981\u8d1f\u8377\u6240\u9700\u7684\u4f9b\u7535\u8def\u5f84\u72ec\u7acb\u6027\u3001\u5907\u7528\u4f9b\u7535\u6216\u5e94\u6025\u7535\u6e90\u663e\u5f0f\u5efa\u6a21",
+          "stages": [
+            "\u62d3\u6251",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\uff1b\u5355\u6e90\u6a21\u578b\u4e0d\u80fd\u627f\u8bfa",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L01",
+          "version": 1,
+          "title": "\u603b\u8d1f\u8377\u3001\u529f\u7387\u56e0\u6570\u3001PV \u5bb9\u91cf\u53ca\u5206\u6bcd\u5b9a\u4e49\u7b26\u5408\u4efb\u52a1\u5408\u540c",
+          "stages": [
+            "\u8d1f\u8377\u5206\u914d",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709\u57fa\u672c\u68c0\u67e5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.demand"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L02",
+          "version": 1,
+          "title": "\u96f6\u8d1f\u8377\u8fde\u63a5\u8282\u70b9\u4e0e\u8d1f\u8377\u63a5\u5165\u8282\u70b9\u5206\u5f00\uff0c\u8d1f\u8377\u5360\u4f4d\u7387\u6309\u573a\u666f\u91c7\u6837",
+          "stages": [
+            "\u8d1f\u8377\u5e03\u70b9"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1areference_conditioned\u6309\u663e\u5f0f\u53c2\u8003\u5360\u4f4d\u7387\u4e0e\u62d3\u6251\u6761\u4ef6\u91c7\u6837\uff1b\u5355\u4f8b\u8fc1\u79fb\uff0c\u975e\u573a\u666f\u603b\u4f53\u6807\u5b9a",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.demand"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L03",
+          "version": 1,
+          "title": "\u5206\u914d\u8d1f\u8377\u7c7b\u578b\u3001\u5bb9\u91cf\u3001\u7a7a\u95f4\u4f4d\u7f6e\u53ca\u4e3b\u5e72/\u652f\u7ebf\u4f4d\u7f6e\u4e4b\u95f4\u7684\u6761\u4ef6\u5173\u7cfb",
+          "stages": [
+            "\u8054\u5408\u91c7\u6837"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u6309\u53c2\u8003\u5b50\u8282\u70b9\u6570\u548c\u76f8\u5bf9\u6df1\u5ea6\u5206\u7ec4\u91c7\u6837\u6b63\u8d1f\u8377\u4f4d\u7f6e\u53ca\u6743\u91cd\uff1b\u7a7a\u95f4\u548c\u8bbe\u5907\u8054\u5408\u5206\u5e03\u4ecd\u672a\u6807\u5b9a",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L04",
+          "version": 1,
+          "title": "\u533a\u5206\u88c5\u673a\u5bb9\u91cf\u3001\u540c\u65f6\u5cf0\u503c\u3001\u9700\u6c42\u7cfb\u6570\u3001\u540c\u65f6\u7cfb\u6570\u3001\u89c4\u5212\u5e74\u8d1f\u8377",
+          "stages": [
+            "\u9700\u6c42",
+            "\u9009\u578b"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u4ec5\u540c\u6b65\u5cf0\u503c\u7814\u7a76\u6a21\u578b",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L05",
+          "version": 1,
+          "title": "\u8d1f\u8377\u65f6\u5e8f\u53ca PV \u65f6\u5e8f\u6709\u76f8\u5173\u6027\u3001\u5b63\u8282\u548c\u5de5\u51b5\u6765\u6e90",
+          "stages": [
+            "\u5de5\u51b5\u6784\u5efa"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\uff1a\u5f53\u524d\u4e3a\u7528\u6237\u6307\u5b9a\u500d\u7387\u5feb\u7167",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "L06",
+          "version": 1,
+          "title": "\u4e0d\u5e73\u8861\u7814\u7a76\u5fc5\u987b\u5177\u5907\u76f8\u522b\u4e0e\u5404\u76f8\u8d1f\u8377\uff0c\u4e0d\u80fd\u7528\u5e73\u8861\u6a21\u578b\u58f0\u79f0\u9a8c\u8bc1",
+          "stages": [
+            "\u6570\u636e",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "partial",
+          "implementation_note": "6/10/20kV\u652f\u6301\u663e\u5f0f\u76f8\u522b\u3001\u9010\u76f8P/Q/PV\u3001\u672b\u7aef\u7f3a\u76f8\u3001DSS\u9010\u76f8\u7535\u538b/\u7535\u6d41\u548cABC\u8282\u70b9VUF\uff1b\u7b49\u6548\u63a5\u5730\u56de\u8def\uff0c\u65e0\u663e\u5f0f\u4e2d\u6027\u7ebf/\u914d\u53d8\uff1bresearch.unbalance\u4e3a\u7814\u7a76\u9608\u503c",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E01",
+          "version": 1,
+          "title": "\u5bfc\u7ebf\u6750\u6599\u3001\u622a\u9762\u3001\u963b\u6297\u3001\u989d\u5b9a\u7535\u6d41\u53ca\u9002\u7528\u6761\u4ef6\u6765\u81ea\u4e00\u81f4\u76ee\u5f55",
+          "stages": [
+            "\u9009\u578b",
+            "\u5bfc\u51fa"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u793a\u4f8b\u963b\u6297\u548c\u8f7d\u6d41\u91cf",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "design.equipment"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E02",
+          "version": 1,
+          "title": "\u5bfc\u7ebf\u521d\u9009\u8003\u8651\u5404\u8bbe\u8ba1\u5de5\u51b5\u7684\u4e0b\u6e38\u89c6\u5728\u529f\u7387\uff0c\u6700\u7ec8\u4ee5\u6f6e\u6d41\u7535\u6d41\u590d\u6838",
+          "stages": [
+            "\u521d\u9009",
+            "\u9a8c\u8bc1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u8d1f\u8377\u53ca\u6ee1 PV \u7aef\u70b9\u4f30\u7b97",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E03",
+          "version": 1,
+          "title": "\u70ed\u7ea6\u675f\u3001\u538b\u964d\u3001\u77ed\u8def\u8010\u53d7\u53ca\u9002\u7528\u673a\u68b0\u6761\u4ef6\u5171\u540c\u7ea6\u675f\u5bfc\u7ebf\u9009\u62e9",
+          "stages": [
+            "\u9009\u578b",
+            "\u9a8c\u8bc1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u4ec5\u7535\u6d41\u548c\u7535\u538b\u68c0\u67e5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E04",
+          "version": 1,
+          "title": "\u914d\u53d8\u4f4d\u7f6e\u9760\u8fd1\u670d\u52a1\u8d1f\u8377\uff0c\u5bb9\u91cf\u3001\u963b\u6297\u3001\u63a5\u7ebf\u7ec4\u522b\u53ca\u5206\u63a5\u5934\u660e\u786e",
+          "stages": [
+            "\u8bbe\u5907\u5e03\u70b9",
+            "\u9009\u578b"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E05",
+          "version": 1,
+          "title": "\u65e0\u529f\u8865\u507f\u548c\u8c03\u538b\u8bbe\u5907\u6709\u5bb9\u91cf\u3001\u4f4d\u7f6e\u3001\u63a7\u5236\u6a21\u5f0f\u53ca\u52a8\u4f5c\u8fb9\u754c",
+          "stages": [
+            "\u9009\u578b",
+            "\u5de5\u51b5"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "E06",
+          "version": 1,
+          "title": "\u5f00\u5173\u989d\u5b9a\u7535\u6d41\u3001\u5f00\u65ad\u80fd\u529b\u4e0e\u9884\u671f\u8fd0\u884c/\u6545\u969c\u6761\u4ef6\u5339\u914d",
+          "stages": [
+            "\u9009\u578b",
+            "\u6821\u9a8c"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O01",
+          "version": 1,
+          "title": "\u6f6e\u6d41\u6536\u655b\uff0c\u7ed3\u679c\u5b8c\u6574\u6709\u9650\uff0c\u529f\u7387\u5e73\u8861\u4e14\u5b9e\u9645\u8d1f\u8377/PV \u4e0e\u8bf7\u6c42\u4e00\u81f4",
+          "stages": [
+            "\u4eff\u771f",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "model.solver"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O02",
+          "version": 1,
+          "title": "\u53d7\u7535\u70b9\u6807\u51c6\u7535\u538b\u68c0\u67e5\u548c\u5168\u7f51\u7814\u7a76\u7535\u538b\u76ee\u6807\u5206\u5f00\uff0c\u5e76\u4fdd\u7559\u9002\u7528\u524d\u63d0",
+          "stages": [
+            "\u4eff\u771f",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709\u53d7\u9650\u6620\u5c04",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "cn.voltage",
+            "research.voltage"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O03",
+          "version": 1,
+          "title": "\u8f7d\u6d41\u91cf\u6309\u5404\u76f8\u3001\u5404\u5de5\u51b5\u53ca\u989d\u5b9a\u6761\u4ef6\u68c0\u67e5\uff0c\u88d5\u5ea6\u4e0e\u70ed\u9650\u503c\u5206\u5f00",
+          "stages": [
+            "\u4eff\u771f",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u6700\u5927\u76f8\u7535\u6d41/\u793a\u4f8b\u989d\u5b9a\u503c",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "research.ampacity"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O04",
+          "version": 1,
+          "title": "\u7528\u6237\u5cf0\u503c\u529f\u7387\u56e0\u6570\u6309\u7528\u6237\u7c7b\u522b\u3001\u5bb9\u91cf\u3001\u7279\u6b8a\u7ea6\u5b9a\u53ca\u8ba1\u91cf\u8fb9\u754c\u5224\u65ad",
+          "stages": [
+            "\u4eff\u771f",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u65e0 PV \u7684\u975e\u519c\u4e1a\u9ad8\u538b\u7528\u6237\u7814\u7a76\u6620\u5c04",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "partial_executable",
+          "check_ids": [
+            "cn.power_factor"
+          ],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O05",
+          "version": 1,
+          "title": "PV \u63a5\u5165\u70b9\u3001\u5bb9\u91cf\u5206\u6bcd\u3001\u9006\u53d8\u5668 kVA\u3001\u65e0\u529f\u80fd\u529b\u53ca\u63a7\u5236\u6a21\u5f0f\u4e00\u81f4",
+          "stages": [
+            "\u5efa\u6a21",
+            "\u4eff\u771f"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u6052\u529f\u7387\u3001\u5355\u4f4d PF \u7b49\u6548\u53d1\u7535\u673a",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O06",
+          "version": 1,
+          "title": "\u53cd\u5411\u6f6e\u6d41\u5141\u8bb8\u6027\u53ca\u63a5\u5165\u7ea6\u675f\u6309\u9879\u76ee\u660e\u786e\uff0c\u4e0d\u628a\u53cd\u9001\u81ea\u52a8\u8ba4\u5b9a\u4e3a\u6545\u969c",
+          "stages": [
+            "\u5de5\u51b5",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\u63a5\u5165\u89c4\u5219",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O07",
+          "version": 1,
+          "title": "\u77ed\u8def\u7535\u6d41\u6c34\u5e73\u3001\u4fdd\u62a4\u7075\u654f\u6027/\u9009\u62e9\u6027\u3001\u63a5\u5730\u53ca\u7edd\u7f18\u914d\u5408\u5355\u72ec\u6821\u9a8c",
+          "stages": [
+            "\u4e13\u9879\u4eff\u771f"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "O08",
+          "version": 1,
+          "title": "\u8c10\u6ce2\u3001\u7535\u538b\u4e0d\u5e73\u8861\u3001\u95ea\u53d8\u53ca\u52a8\u6001\u6027\u80fd\u4f7f\u7528\u5bf9\u5e94\u6a21\u578b\u548c\u8ba1\u7b97\u65b9\u6cd5",
+          "stages": [
+            "\u4e13\u9879\u4eff\u771f"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\uff1b\u5feb\u7167\u6f6e\u6d41\u4e0d\u8db3",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "R01",
+          "version": 1,
+          "title": "\u6b63\u5e38\u3001\u5cf0\u8377\u4f4e PV\u3001\u8f7b\u8f7d\u9ad8 PV \u5de5\u51b5\u6309\u7814\u7a76\u76ee\u7684\u9009\u62e9\u5e76\u8bb0\u5f55",
+          "stages": [
+            "\u5b9e\u9a8c\u89c4\u5212"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u6709\u663e\u5f0f\u914d\u5bf9\u5de5\u51b5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "R02",
+          "version": 1,
+          "title": "\u8f6c\u4f9b\u6216 N\u22121 \u8981\u6c42\u5fc5\u987b\u6709\u90bb\u9988\u7ebf\u3001\u5907\u7528\u5bb9\u91cf\u53ca\u5141\u8bb8\u64cd\u4f5c\u5e8f\u5217",
+          "stages": [
+            "\u89c4\u5212",
+            "\u4e8b\u6545\u4eff\u771f"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u6269\u5c55\uff0c\u4e0d\u5bf9\u6240\u6709\u9988\u7ebf\u4e00\u5f8b\u5f3a\u5236",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "R03",
+          "version": 1,
+          "title": "\u8de8\u5de5\u51b5\u6bd4\u8f83\u51bb\u7ed3\u7f51\u7edc\u4e0e\u8bbe\u5907\uff0c\u4ec5\u6539\u53d8\u660e\u786e\u6388\u6743\u7684\u5de5\u51b5\u53d8\u91cf",
+          "stages": [
+            "\u7814\u7a76\u6267\u884c"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709\u7f51\u7edc\u6307\u7eb9\u548c\u8d1f\u8377\u53d8\u6362\u68c0\u67e5",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "R04",
+          "version": 1,
+          "title": "\u53cd\u5411\u8bbe\u8ba1\u5bf9\u540c\u4e00\u5019\u9009\u9988\u7ebf\u540c\u65f6\u68c0\u67e5\u5168\u90e8\u5de5\u51b5\u76ee\u6807\u548c\u4fdd\u62a4\u7ea6\u675f",
+          "stages": [
+            "\u76ee\u6807\u641c\u7d22"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709\u79cd\u5b50\u53ca\u7edf\u4e00\u7f29\u653e\u641c\u7d22",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "R05",
+          "version": 1,
+          "title": "\u672a\u627e\u5230\u76ee\u6807\u89e3\u4e0e\u6570\u5b66\u4e0d\u53ef\u884c\u8bc1\u660e\u5206\u5f00\uff1b\u4fdd\u7559\u6700\u8fd1\u5019\u9009\u53ca\u5dee\u8ddd",
+          "stages": [
+            "\u641c\u7d22",
+            "\u4ea4\u4ed8"
+          ],
+          "coverage": "implemented",
+          "implementation_note": "\u5df2\u6709 target_unmet",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "C01",
+          "version": 1,
+          "title": "\u7edf\u8ba1\u53c2\u8003\u6309\u573a\u666f/\u7c92\u5ea6\u9009\u62e9\uff0c\u8bb0\u5f55\u5355\u4f4d\u3001\u72ec\u7acb\u9988\u7ebf\u6570\u3001\u5408\u6210\u6216\u5b9e\u9645\u6d3e\u751f\u6765\u6e90",
+          "stages": [
+            "\u6807\u5b9a",
+            "\u91c7\u6837"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1aJ1/K1 \u4e0e M1 \u7559\u51fa",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "C02",
+          "version": 1,
+          "title": "\u9a8c\u8bc1\u957f\u5ea6\u3001\u5206\u652f\u3001\u8d1f\u8377\u5360\u4f4d\u53ca\u8bbe\u5907\u2014\u8d1f\u8377\u7684\u8054\u5408\u5173\u7cfb",
+          "stages": [
+            "\u7edf\u8ba1\u9a8c\u8bc1"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u8fb9\u9645\u5206\u5e03\uff0c\u7f3a\u8054\u5408\u5173\u7cfb",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "C03",
+          "version": 1,
+          "title": "\u9006\u5411\u4fee\u6539\u540e\u91cd\u65b0\u8bc4\u4ef7\u7edf\u8ba1\u504f\u79bb\uff0c\u8d85\u8fc7\u663e\u5f0f\u754c\u9650\u62d2\u7edd\u6216\u6807\u4e3a\u975e\u5178\u578b\u6837\u672c",
+          "stages": [
+            "\u76ee\u6807\u641c\u7d22",
+            "\u9a8c\u6536"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u8bb0\u5f55\u957f\u5ea6\u8ddd\u79bb\uff0c\u672a\u7ea6\u675f",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "C04",
+          "version": 1,
+          "title": "\u6279\u91cf\u8f93\u51fa\u8bc4\u4ef7\u91cd\u590d\u7387\u3001\u573a\u666f\u8986\u76d6\u548c\u9988\u7ebf\u7ea7\u5206\u5e03\uff0c\u907f\u514d\u53ea\u8bc4\u4f30\u6210\u529f\u6837\u672c",
+          "stages": [
+            "\u6279\u6b21\u9a8c\u6536"
+          ],
+          "coverage": "unsupported",
+          "implementation_note": "\u5f85\u5f62\u6210\u7edf\u4e00\u7edf\u8ba1\u9a8c\u6536",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "A01",
+          "version": 1,
+          "title": "\u4fee\u590d\u53ea\u7528\u6709\u524d\u63d0\u7684\u5141\u8bb8\u52a8\u4f5c\uff0c\u4fdd\u7559\u9700\u6c42\u3001\u4fdd\u62a4\u89c4\u5219\u548c\u5df2\u51bb\u7ed3\u53c2\u6570",
+          "stages": [
+            "\u4fee\u590d"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5347\u7ea7/\u53ef\u9009\u91cd\u63a5\u53ca\u56de\u6eda",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "A02",
+          "version": 1,
+          "title": "\u6bcf\u6b21\u4fee\u590d\u548c\u641c\u7d22\u5747\u8bb0\u5f55\u89e6\u53d1\u89c4\u5219\u3001\u4fee\u6539\u5bf9\u8c61\u3001\u9884\u6d4b\u53ca\u5b9e\u9645\u7ed3\u679c",
+          "stages": [
+            "\u4fee\u590d",
+            "\u641c\u7d22"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u6709\u8f68\u8ff9\u548c\u5019\u9009\u7ed3\u679c",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "A03",
+          "version": 1,
+          "title": "\u51bb\u7ed3\u89c4\u5219\u3001\u76ee\u5f55\u3001\u53c2\u8003\u5206\u5e03\u3001\u6a21\u578b\u53ca\u6c42\u89e3\u5668\u7248\u672c\uff1b\u8bb0\u5fc6\u4e0d\u81ea\u52a8\u4fee\u6539\u89c4\u5219",
+          "stages": [
+            "\u5168\u6d41\u7a0b"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u6709\u5feb\u7167\u3001\u54c8\u5e0c\u548c\u8bb0\u5fc6\u8fc7\u6ee4",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        },
+        {
+          "id": "A04",
+          "version": 1,
+          "title": "\u6a21\u578b\u3001\u5730\u7406\u56fe\u3001\u7535\u6c14\u56fe\u3001\u7edf\u8ba1\u548c\u7ea6\u675f\u62a5\u544a\u5bf9\u5e94\u540c\u4e00\u6700\u7ec8\u7f51\u7edc",
+          "stages": [
+            "\u5bfc\u51fa",
+            "\u4ea4\u4ed8"
+          ],
+          "coverage": "partial",
+          "implementation_note": "\u90e8\u5206\uff1a\u5df2\u6709\u6700\u7ec8\u6a21\u578b\u53ca\u53ef\u89c6\u5316\uff0c\u5c1a\u65e0\u72ec\u7acb\u5b8c\u6574\u5355\u7ebf\u56fe",
+          "origin": "project_requirement",
+          "source": "docs/architecture/feeder-design-rule-system.md",
+          "enforcement": "inventory_only",
+          "check_ids": [],
+          "selected_voltage_kv": 10.0
+        }
+      ],
+      "available_profiles": [
+        {
+          "tier": "lv",
+          "label": "\u4f4e\u538b\u4e09\u76f8\u5e73\u8861",
+          "defaults": {
+            "total_kw_min": 20,
+            "total_kw_max": 80,
+            "segment_km_min": 0.005,
+            "segment_km_max": 0.03
+          },
+          "research_voltage": [
+            0.93,
+            1.07
+          ],
+          "id": "cn_research_0.38kv_v1",
+          "version": 1,
+          "voltage_kv": 0.38,
+          "origin": "project_assumption",
+          "supported": true,
+          "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+          "missing_capabilities": [
+            "transformers",
+            "switching",
+            "protection",
+            "unbalance",
+            "neutral",
+            "time_series"
+          ]
+        },
+        {
+          "tier": "mv",
+          "label": "6 kV \u4e2d\u538b",
+          "defaults": {
+            "total_kw_min": 500,
+            "total_kw_max": 1500,
+            "segment_km_min": 0.03,
+            "segment_km_max": 0.2
+          },
+          "research_voltage": [
+            0.93,
+            1.07
+          ],
+          "id": "cn_research_6kv_v1",
+          "version": 1,
+          "voltage_kv": 6,
+          "origin": "project_assumption",
+          "supported": true,
+          "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+          "missing_capabilities": [
+            "transformers",
+            "switching",
+            "protection",
+            "unbalance",
+            "neutral",
+            "time_series"
+          ]
+        },
+        {
+          "tier": "mv",
+          "label": "10 kV \u4e2d\u538b",
+          "defaults": {},
+          "research_voltage": [
+            0.93,
+            1.07
+          ],
+          "id": "cn_research_10kv_v1",
+          "version": 1,
+          "voltage_kv": 10,
+          "origin": "project_assumption",
+          "supported": true,
+          "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+          "missing_capabilities": [
+            "transformers",
+            "switching",
+            "protection",
+            "unbalance",
+            "neutral",
+            "time_series"
+          ]
+        },
+        {
+          "tier": "mv",
+          "label": "20 kV \u4e2d\u538b",
+          "defaults": {
+            "total_kw_min": 1500,
+            "total_kw_max": 4000,
+            "segment_km_min": 0.05,
+            "segment_km_max": 0.4
+          },
+          "research_voltage": [
+            0.93,
+            1.07
+          ],
+          "id": "cn_research_20kv_v1",
+          "version": 1,
+          "voltage_kv": 20,
+          "origin": "project_assumption",
+          "supported": true,
+          "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+          "missing_capabilities": [
+            "transformers",
+            "switching",
+            "protection",
+            "unbalance",
+            "neutral",
+            "time_series"
+          ]
+        },
+        {
+          "tier": "hv",
+          "label": "35 kV \u9ad8\u538b\u914d\u7535\u7814\u7a76\u7b49\u503c",
+          "defaults": {
+            "total_kw_min": 3000,
+            "total_kw_max": 10000,
+            "segment_km_min": 0.1,
+            "segment_km_max": 1
+          },
+          "research_voltage": [
+            0.95,
+            1.05
+          ],
+          "id": "cn_research_35kv_v1",
+          "version": 1,
+          "voltage_kv": 35,
+          "origin": "project_assumption",
+          "supported": true,
+          "equipment_basis": "Illustrative sequence impedances/current ratings; not certified insulation, thermal or fault ratings.",
+          "missing_capabilities": [
+            "transformers",
+            "switching",
+            "protection",
+            "unbalance",
+            "neutral",
+            "time_series"
+          ]
+        },
+        {
+          "voltage_kv": 66,
+          "tier": "hv",
+          "supported": false,
+          "status": "planning_only"
+        },
+        {
+          "voltage_kv": 110,
+          "tier": "hv",
+          "supported": false,
+          "status": "planning_only"
+        }
+      ],
+      "notice": "Inventory coverage is not a pass verdict. Unsupported capabilities are never certified."
+    }
+  }
+}

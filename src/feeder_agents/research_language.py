@@ -35,11 +35,18 @@ def is_research_request(request):
 
 
 def research_task_capabilities():
-    return dict(version='research_task_v1',tasks={
+    from .research_catalog import public_catalog
+    from .research_intent import RESEARCH_INTENT_VERSION
+    return dict(version=RESEARCH_INTENT_VERSION, intent_planning={
+        'ordinary':'Infer justified supported model conditions from research purpose; no automatic response target',
+        'paired':'PV-capacity and load-level factorial comparisons on the same frozen distribution network',
+        'evidence':'Source quotes, decision origins, engineering reasons, model checks and measured outputs',
+        'downstream':'External controllers and optimizers remain researcher-supplied'},
+        common_research_intents=public_catalog(),tasks={
         'voltage_control':'Design d|V|/dQ plus finite external Q-support validation; not a controller',
         'static_pv_impact':'Design d|V|/dP at actual PV ports plus same-network PV-off/on contrast',
         'transmission_transfer':'Design peak branch MW/MW response plus fixed-Q balanced MW transfer validation'},
-        defaults='Disclosed baseline-relative research protocols, not calibrated high/medium/low bands',
+        defaults='Response defaults belong only to the explicitly selected legacy task protocol; purpose-only language does not activate them',
         outputs=['OpenDSS or MATPOWER model','Visualization','Frozen task contract','Suitability metrics','Candidate feedback','Verified dataset zip'],
         schema=ResearchTaskPlan.model_json_schema())
 

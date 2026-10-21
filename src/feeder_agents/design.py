@@ -70,6 +70,7 @@ PARAMETERS.update({'transmission.'+key:'Transmission steady-state research model
 
 
 def compile_intent(request, intent, project_root, require_installation_analysis=False):
+    from .research_intent import bind_research_design
     intent=DesignIntent.model_validate(intent.model_dump())
     from .request_contract import request_guard
     guard=request_guard(request)
@@ -109,8 +110,8 @@ def compile_intent(request, intent, project_root, require_installation_analysis=
         if 'document_rules' in parameters:settings['document_rules']=parameters.pop('document_rules')
         if parameters:raise ValueError('Transmission must use transmission.<field>, not distribution fields')
         spec=TransmissionSpec.model_validate(settings)
-        return dict(status='ready',plan_type='transmission',plan=dict(spec=spec.model_dump()),intent=intent.model_dump(),
-                    parameter_evidence=[a.model_dump() for a in intent.assignments])
+        return bind_research_design(request,intent,dict(status='ready',plan_type='transmission',plan=dict(spec=spec.model_dump()),intent=intent.model_dump(),
+                    parameter_evidence=[a.model_dump() for a in intent.assignments]))
     if intent.task in ('hierarchical','hierarchical_inverse'):
         from .hierarchy import HierarchicalPlan
         if intent.rule_ids or intent.pv_ratios is not None or intent.load_scales is not None:
@@ -160,7 +161,7 @@ def compile_intent(request, intent, project_root, require_installation_analysis=
         _check_inverse_numeric_coverage(request,plan)
     elif intent.task=='paired_study':
         if intent.pv_ratios is None or intent.load_scales is None:
-            raise ValueError('Paired study requires explicit factor levels')
+            raise ValueError('Paired study requires BOTH top-level pv_ratios and load_scales arrays. For fixed demand set load_scales=[1.0]; for fixed PV supply one pv_ratios value. Do not repeat identical factor levels.')
         if 'pv_ratio' in parameters:
             raise ValueError('Paired study uses pv_ratios axis; remove ambiguous single-case pv_ratio')
         plan=build_study_plan(intent.summary,parameters,intent.pv_ratios,intent.load_scales)
@@ -172,9 +173,9 @@ def compile_intent(request, intent, project_root, require_installation_analysis=
         plan.assumptions.extend(f'{a.field}: {a.reason}' for a in intent.assignments if a.origin=='inferred')
     if intent.task not in ('inverse_design','hierarchical_inverse') and intent.inverse is not None:
         raise ValueError('Inverse requirements cannot be discarded by selecting another task')
-    return {'status':'ready','intent':intent.model_dump(),'plan_type':intent.task,'plan':plan.model_dump(),
+    return bind_research_design(request,intent,{'status':'ready','intent':intent.model_dump(),'plan_type':intent.task,'plan':plan.model_dump(),
             'parameter_evidence':[a.model_dump() for a in intent.assignments],
-            'notice':'Origin quotes are checked, but semantic extraction is not a formal proof of complete intent understanding.'}
+            'notice':'Origin quotes are checked, but semantic extraction is not a formal proof of complete intent understanding.'})
 
 
 def _check_inverse_numeric_coverage(request,plan):
@@ -203,12 +204,15 @@ def _check_inverse_numeric_coverage(request,plan):
         raise ValueError('; '.join(errors))
 
 
-def interpret_request(request, project_root, model=None, node_count=None, task_scope=None,requirement_ledger=None):
+def interpret_request(request, project_root, model=None, node_count=None, task_scope=None,requirement_ledger=None,research_planning=False):
     if task_scope not in (None,'hierarchical'):raise ValueError('Unsupported task scope')
     if not request.strip() or len(request)>12000:
         raise ValueError('Provide1–12000 characters of natural-language design requirements')
     from .request_contract import request_guard
     guard=request_guard(request)
+    if research_planning:
+        from .research_intent import research_request_guard
+        guard=guard or research_request_guard(request)
     if guard:
         return {**guard,'request':request,'interpreter_model':None,
                 'interpretation_corrections':[],'interpretation_traces':[],
@@ -341,10 +345,22 @@ def interpret_request(request, project_root, model=None, node_count=None, task_s
             'capability.phase_model is a built-in model capability, not necessarily a spec field. hierarchical is already a phase-resolved unbalanced three-phase model; do not reject it for lacking phase_design, and no switch assignment is required. '
             'Preserve urban/rural scene and user-specified installation. With lv_installation=auto, acceptance checks decision.selected or actual regional installation. Do not replace a rural underground request with overhead. ')
     from .structured_planning import StructuredPlanner,StructuredPlanningError
+    if research_planning:
+        from .research_intent import GUIDANCE
+        from .research_catalog import planning_catalog
+        from .schemas import ResearchPlanningIntent
+        schema=ResearchPlanningIntent
+        prompt += '\n\n' + GUIDANCE
+        context['research_intent_catalog']=planning_catalog(request)
+        context['research_planning']={'research_design':'Required for a ready plan',
+            'single_case':'Use assignments; factors=[] and preserve=[]',
+            'paired_study':'Vary justified pv_ratios/load_scales; preserve the same physical network',
+            'response_target':'Do not infer a numerical target from a purpose'}
     interpreter=StructuredPlanner(model,schema,root)
     messages=[('system',prompt),('human',json.dumps(context,ensure_ascii=False))]
     corrections=[]
-    for attempt in range(2):
+    attempts=3 if research_planning else 2
+    for attempt in range(attempts):
         try:
             # include_raw retains the response even when LangChain's schema parser fails.
             raw=interpreter.invoke(messages)
@@ -355,6 +371,11 @@ def interpret_request(request, project_root, model=None, node_count=None, task_s
                 intent=DesignIntent.model_validate(raw.model_dump())
                 _apply_node_count(intent,node_count)
                 compiled=compile_intent(request,intent,root,require_installation_analysis=True)
+                if research_planning and compiled['status']=='ready' and intent.research_design is None:
+                    raise ValueError('Research planning requires research_design with purpose, rationale and measurements')
+                if research_planning:
+                    from .research_intent import preview_research_construction
+                    preview_research_construction(compiled)
                 if requirement_ledger is not None:
                     from .requirements import check_ledger_plan
                     check_ledger_plan(requirement_ledger,compiled)
@@ -362,7 +383,7 @@ def interpret_request(request, project_root, model=None, node_count=None, task_s
                 break
             except ValueError as exc:
                 interpreter.invalid(str(exc));error=exc
-        if attempt:
+        if attempt==attempts-1:
             raise ValueError(f'Design intent validation still failed: {error}') from error
         corrections.append(str(error))
         messages.append(('human',json.dumps({'previous_response':interpreter.correction_payload(),
@@ -405,15 +426,17 @@ def _apply_node_count(intent,node_count):
         reason='all_nodes mode: subtract 1 source node from total nodes to obtain load-point count') for field in ('n_loads_min','n_loads_max'))
 
 
-def design_from_request(request, project_root, design_id, execute=True, workers=1, model=None, node_count=None,local_topology=False,normalize_requirements=False,planning_mode='legacy',planning_memory_mode='learn',planning_memory_path=None):
+def design_from_request(request, project_root, design_id, execute=True, workers=1, model=None, node_count=None,local_topology=False,normalize_requirements=False,planning_mode='legacy',planning_memory_mode='learn',planning_memory_path=None,research_intent=False):
     if planning_mode not in ('legacy','adaptive'):raise ValueError('Unknown planning mode')
     if planning_memory_mode not in ('learn','read_only','off'):raise ValueError('Unknown planning memory mode')
     if not request.strip() or len(request)>12000:raise ValueError("Provide 1–12000 characters of natural-language requirements")
-    from .research_language import is_research_request,design_research_from_request
-    if is_research_request(request):
+    from .research_intent import research_route, RESEARCH_INTENT_VERSION
+    route=research_route(request,force=research_intent)
+    from .research_language import design_research_from_request
+    if route=='response_task':
         return design_research_from_request(request,project_root,design_id,execute=execute,model=model,node_count=node_count)
     from .response_language import is_response_request, design_response_from_request
-    if is_response_request(request):
+    if route=='response':
         return design_response_from_request(request, project_root, design_id,
             execute=execute, model=model, node_count=node_count)
     if local_topology:
@@ -439,11 +462,24 @@ def design_from_request(request, project_root, design_id, execute=True, workers=
             if digest(saved)!=checksum or saved['request']!=request or saved.get('planning_mode','legacy')!=planning_mode or (normalize_requirements and not saved.get('normalization_enabled') and 'requirement_ledger' not in saved):
                 raise ValueError('Design request/brief changed; use a new design_id')
             brief=saved
+            if route=='intent' and saved.get('research_intent_version')!=RESEARCH_INTENT_VERSION:
+                raise ValueError('Research planning behavior changed; use a new design_id')
             if 'planning_memory_mode' in saved and saved['planning_memory_mode']!=planning_memory_mode:
                 raise ValueError('Planning memory mode changed; use a new design_id')
             if brief.get('status')=='ready' and brief.get('plan_type')=='inverse_design':
                 from .inverse import InverseDesignPlan
                 _check_inverse_numeric_coverage(request,InverseDesignPlan.model_validate(brief['plan']))
+        elif route=='intent':
+            try:
+                brief=interpret_request(request,root,model,node_count,research_planning=True)
+            except ValueError as exc:
+                brief=dict(status='planning_failed',request=request,issues=[str(exc)],
+                    failure_origin='compiler',
+                    intent={'summary':'Research intent could not be compiled without violating its requirements'},
+                    interpreter_model=getattr(model,'model_name',None))
+            brief.update(planning_mode=planning_mode,normalization_enabled=normalize_requirements,
+                research_intent_version=RESEARCH_INTENT_VERSION)
+            atomic_json(path,{**brief,'brief_hash':digest(brief)})
         elif planning_mode=='adaptive':
             from .adaptive_planning import adaptive_plan
             from .planning_memory import PlanningMemory
@@ -541,12 +577,23 @@ def design_from_request(request, project_root, design_id, execute=True, workers=
                     result['delivery_recovery']=recovery['trace']
                     if not recovery['audit']['all_satisfied']:result['status']='completed_unaccepted'
                     result['verified_report']+='\n\nDelivery feedback stop reason: '+recovery['trace']['stop_reason']+'. All unselected cases remain in their round directories.'
+                if brief.get('research_design'):
+                    from .research_intent import audit_research_delivery
+                    audit=audit_research_delivery(brief,output)
+                    result['research_design_acceptance']=audit
+                    atomic_json(directory/'research_design_acceptance.json',audit)
+                    if not audit['accepted']:result['status']='completed_unaccepted'
+                    result['verified_report']+='\n\nResearch design acceptance: '+str(audit['accepted'])+'. Measurements and assumptions are saved in the design record.'
+                    if audit.get('suitability',{}).get('recommendations'):
+                        result['verified_report']+='\n\nUnmet research conditions:\n'+ '\n'.join(audit['suitability']['recommendations'])
         if brief.get('adaptive_trace'):
             result['adaptive_trace']=brief['adaptive_trace']
             route=brief['adaptive_trace']['route']
             result['verified_report']+=f'\n\nAnalysis route: {route}; planning stop reason: {brief["adaptive_trace"]["stop_reason"]}. Electrical failures enter bounded domain feedback repair.'
         for key in ('planning_memory','planning_memory_delivery','planning_memory_error','research_contract'):
             if key in brief:result[key]=brief[key]
+        from .research_intent import write_research_record
+        write_research_record(directory,brief,result)
         atomic_json(directory/'result.json',result)
         (directory/'report.md').write_text(result['verified_report'],encoding='utf-8')
         return result

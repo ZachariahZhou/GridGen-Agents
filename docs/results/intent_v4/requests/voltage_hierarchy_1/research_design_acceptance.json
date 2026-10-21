@@ -1,0 +1,187 @@
+{
+  "accepted": true,
+  "electrical_accepted": true,
+  "suitability": {
+    "status": "evaluated",
+    "satisfied": true,
+    "checks": [
+      {
+        "id": "multi_voltage",
+        "purposes": [
+          "voltage_hierarchy"
+        ],
+        "condition": "Connected MV and LV layers linked by explicit transformers with matching voltage ratings.",
+        "remedy": "Use a hierarchical model and preserve the transformer endpoints and voltage bases.",
+        "evidence": [
+          "MV-LV coordination research"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+        "passed": true
+      }
+    ],
+    "model_observations": [
+      {
+        "sample_id": "sample_00000",
+        "experiment_id": null,
+        "radial": true,
+        "usable_ties": 0,
+        "invalid_ties": [],
+        "multi_voltage": true,
+        "documented_lv_equipment": true,
+        "voltage_levels_kv": [
+          0.4,
+          6.0
+        ],
+        "transformer_count": 2,
+        "phase_resolved": true,
+        "pv_kw": 28.799999999999997,
+        "total_kw": 96.0,
+        "single_phase_loads": 22
+      }
+    ],
+    "recommendations": [],
+    "purpose_coverage": [
+      {
+        "family": "voltage_hierarchy",
+        "check_ids": [
+          "multi_voltage"
+        ],
+        "scope": "Specific prerequisites"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "observed_phenomena": {
+    "source_power_samples": 1,
+    "reverse_flow_detected": false,
+    "import_export_contrast": false,
+    "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+  },
+  "compiled_requirement_acceptance": {
+    "samples": [
+      {
+        "sample_id": "sample_00000",
+        "electrical_accepted": true,
+        "model_accepted": true,
+        "joint_accepted": true,
+        "stage": "model",
+        "checks": [
+          {
+            "id": "compiled_0",
+            "field": "hierarchy.scene",
+            "semantic_field": "scene",
+            "expected": "rural",
+            "observed": "rural",
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "rural",
+            "evidence_kind": "configuration"
+          },
+          {
+            "id": "compiled_1",
+            "field": "hierarchy.voltage_kv",
+            "semantic_field": "mv_voltage_kv",
+            "expected": 6,
+            "observed": 6.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "6 kV MV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_2",
+            "field": "hierarchy.lv_voltage_kv",
+            "semantic_field": "lv_voltage_kv",
+            "expected": 0.4,
+            "observed": 0.4,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "0.4 kV LV",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_3",
+            "field": "hierarchy.n_buses",
+            "semantic_field": "n_buses",
+            "expected": 31,
+            "observed": 31,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "31-bus",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_4",
+            "field": "hierarchy.total_kw",
+            "semantic_field": "total_kw",
+            "expected": 96,
+            "observed": 96.0,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "total customer load 96 kW",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_5",
+            "field": "hierarchy.transformer_count",
+            "semantic_field": "transformers",
+            "expected": 2,
+            "observed": 2,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "2 distribution transformers",
+            "evidence_kind": "model"
+          },
+          {
+            "id": "compiled_6",
+            "field": "hierarchy.seed",
+            "semantic_field": "seed",
+            "expected": 6513,
+            "observed": 6513,
+            "operator": "eq",
+            "status": "passed",
+            "evidence": "random seed 6513",
+            "evidence_kind": "batch_execution"
+          }
+        ],
+        "all_satisfied": true,
+        "failed": 0,
+        "unverified": 0
+      }
+    ],
+    "attempted": 1,
+    "batch_integrity": true,
+    "jointly_accepted": 1,
+    "all_satisfied": true,
+    "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+  },
+  "purpose_evidence": [
+    {
+      "family": "voltage_hierarchy",
+      "base_model_accepted": true,
+      "requested_metrics_available": true,
+      "external_analysis_executed": false,
+      "additional_inputs": [
+        "An external coordinated controller or planning optimizer"
+      ]
+    }
+  ],
+  "comparability_verified": null,
+  "requested_metrics_available": true,
+  "response_target": null,
+  "measurements": [
+    {
+      "sample_id": "sample_00000",
+      "max_voltage_pu": 0.9999598229851514,
+      "min_voltage_pu": 0.9615489071644189,
+      "max_loading_ratio": 0.5496701285961679,
+      "loss_kw": 2.0992823180876496
+    }
+  ],
+  "downstream_work": [
+    "External controller implementation",
+    "Dynamic simulation"
+  ],
+  "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+}

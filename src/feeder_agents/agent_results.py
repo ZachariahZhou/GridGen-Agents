@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-FAMILIES = {'experiment': 'experiments', 'electrical_response': 'response_designs',
+FAMILIES = {'study': 'studies', 'scenario_design': 'scenario_designs', 'daily_scenario': 'daily_scenarios', 'experiment': 'experiments', 'electrical_response': 'response_designs',
     'research_task': 'research_tasks', 'transmission': 'transmission_experiments',
     'hierarchical': 'hierarchical_experiments', 'hierarchical_inverse': 'hierarchical_inverse_designs'}
 
@@ -28,7 +28,16 @@ def read_grid_result(root, result_id, family=None):
     kind, folder = candidates[0]
     if not folder.resolve().is_relative_to(root):
         raise ValueError('Saved result escaped the project directory')
-    if kind == 'experiment':
+    if kind == 'study':
+        from .studies import read_verified_study
+        result = read_verified_study(folder)
+    elif kind == 'scenario_design':
+        from .scenario_design import read_scenario_design
+        result = read_scenario_design(folder)
+    elif kind == 'daily_scenario':
+        from .timeseries_workflow import read_daily_result
+        result = read_daily_result(folder)
+    elif kind == 'experiment':
         from .workflow import read_verified_experiment
         result = read_verified_experiment(folder)
     elif kind in {'electrical_response', 'research_task'}:
@@ -66,13 +75,15 @@ def summarize_result(result):
     """Keep verifiable conclusions in context; retain complete arrays in the artifact."""
     keys = ('status', 'artifact_kind', 'result_id', 'directory', 'attempted', 'accepted',
         'failed_or_unaccepted', 'target_met', 'verification_passed', 'protected_contract_preserved',
-        'task', 'task_validation', 'diagnosis', 'accepted_steps', 'stop_reason', 'verified_report')
+        'task', 'task_validation', 'diagnosis', 'accepted_steps', 'stop_reason', 'verified_report',
+        'completed_steps', 'converged_steps', 'profile_matched_steps', 'operating_pass_steps', 'operational_pass')
     return {k: result[k] for k in keys if k in result}
 
 
 def design_output(root, output):
     """Attach a verified handoff only after execution and successful acceptance."""
-    keys = ('status', 'directory', 'design_directory', 'outcome', 'questions', 'issues', 'verified_report')
+    keys = ('status', 'directory', 'design_directory', 'outcome', 'questions', 'issues', 'verified_report',
+        'research_design', 'research_design_acceptance', 'failure_origin')
     reduced = {k: output[k] for k in keys if k in output}
     if output.get('status') in {'draft', 'ready'}:
         reduced['plan'] = output.get('plan')
@@ -87,7 +98,7 @@ def design_output(root, output):
     kinds = [kind for kind, folder in FAMILIES.items()
         if resolved.parent == Path(root).resolve()/folder]
     if not kinds:
-        # Older study/inverse workflows retain their existing report and normal
+        # Older inverse workflows retain their existing report and normal
         # conversational handoff until a dedicated verified reader is available.
         return reduced
     result = read_grid_result(root, resolved.name, kinds[0])

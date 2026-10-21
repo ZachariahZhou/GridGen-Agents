@@ -1,0 +1,12 @@
+{
+  "id": "topology_analysis_3",
+  "family": "topology_analysis",
+  "variant": 3,
+  "n_buses": 157,
+  "domain": "transmission",
+  "seed": 6465,
+  "request": "Generate one 157-bus 220 kV transmission network with total demand 750 MW. Prepare it for topology benchmarking. Use a meshed topology and retain all requested counts. Use random seed 6465. Explain inferred model choices.",
+  "purposes": [
+    "topology_analysis"
+  ]
+}

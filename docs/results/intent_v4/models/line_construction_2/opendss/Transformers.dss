@@ -1,0 +1,6 @@
+! source=reference_data/epri_large/ckt24/transformers_ckt24.dss:340 sha256=52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913
+New Transformer.tx_1 phases=3 windings=2 buses=[b1.1.2.3 lv_1.1.2.3.0] conns=[delta wye] kvs=[10.0 0.4] kvas=[300.0 300.0] xhl=2.92083333333 %loadloss=0.818166666667 %noloadloss=0.1525 %imag=0.5 leadlag=lag wdg=2 rneut=0 xneut=0
+! source=reference_data/epri_large/ckt24/transformers_ckt24.dss:364 sha256=52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913
+New Transformer.tx_2 phases=3 windings=2 buses=[b2.1.2.3 lv_2.1.2.3.0] conns=[delta wye] kvs=[10.0 0.4] kvas=[150.0 150.0] xhl=1.6375 %loadloss=1.134 %noloadloss=0.181 %imag=0.5 leadlag=lag wdg=2 rneut=0 xneut=0
+! source=reference_data/epri_large/ckt24/transformers_ckt24.dss:637 sha256=52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913
+New Transformer.tx_3 phases=3 windings=2 buses=[b3.1.2.3 lv_3.1.2.3.0] conns=[delta wye] kvs=[10.0 0.4] kvas=[30.0 30.0] xhl=1.3125 %loadloss=1.4 %noloadloss=0.325 %imag=0.5 leadlag=lag wdg=2 rneut=0 xneut=0

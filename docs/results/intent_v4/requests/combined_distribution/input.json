@@ -1,0 +1,15 @@
+{
+  "id": "combined_distribution",
+  "family": "combined",
+  "variant": 1,
+  "n_buses": 41,
+  "domain": "distribution",
+  "seed": 7103,
+  "purposes": [
+    "voltage_control",
+    "pv_integration",
+    "phase_balancing",
+    "network_reconfiguration"
+  ],
+  "request": "Generate one 41-bus 10 kV rural feeder with total load 360 kW for voltage control, PV integration, phase balancing and feeder reconfiguration research. Use unbalanced phase-resolved loads, two single-phase laterals and suitable normally-open ties. Compare three useful PV levels on the same fixed network and demand. I will supply the controllers and switching optimizer. Use random seed 7103."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "loss_loading_2",
+  "family": "loss_loading",
+  "variant": 2,
+  "n_buses": 37,
+  "domain": "distribution",
+  "seed": 6365,
+  "request": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Compare network losses and line loading at three load multipliers of your choice, including 1.0. Keep the physical network and PV capacity fixed. These are static operating cases. Use random seed 6365. Explain inferred model choices.",
+  "purposes": [
+    "loss_loading"
+  ]
+}

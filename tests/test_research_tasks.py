@@ -107,9 +107,9 @@ def test_research_language_route_preserves_exact_counts_and_supports_draft(tmp_p
     class Model:
         def with_structured_output(self,*args,**kwargs):return self
         def invoke(self,messages):return dict(status='ready',plan=task_payload(),issues=[])
-    good=design_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u519c\u6751\u9988\u7ebf\uff0c\u7528\u4e8e\u7814\u7a76\u7535\u538b\u63a7\u5236\u3002',tmp_path,'draft',execute=False,model=Model())
+    good=design_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u519c\u6751\u9988\u7ebf\uff0c\u7528\u4e8e\u7814\u7a76\u7535\u538b\u63a7\u5236\uff0c\u4f7f\u7528\u9ed8\u8ba4\u54cd\u5e94\u534f\u8bae\u3002',tmp_path,'draft',execute=False,model=Model())
     assert good['status']=='draft' and good['plan_type']=='research_task'
-    bad=design_from_request('\u751f\u621037\u4e2a\u8282\u70b9\u7684\u519c\u6751\u9988\u7ebf\uff0c\u7528\u4e8e\u7814\u7a76\u7535\u538b\u63a7\u5236\u3002',tmp_path,'bad',execute=False,model=Model())
+    bad=design_from_request('\u751f\u621037\u4e2a\u8282\u70b9\u7684\u519c\u6751\u9988\u7ebf\uff0c\u7528\u4e8e\u7814\u7a76\u7535\u538b\u63a7\u5236\uff0c\u4f7f\u7528\u9ed8\u8ba4\u54cd\u5e94\u534f\u8bae\u3002',tmp_path,'bad',execute=False,model=Model())
     assert bad['status']=='planning_failed' and not (tmp_path/'research_tasks/bad').exists()
     assert bad['failure_origin']=='compiler'
 

@@ -1,0 +1,659 @@
+{
+  "id": "network_reconfiguration_3",
+  "family": "network_reconfiguration",
+  "variant": 3,
+  "n_buses": 61,
+  "domain": "distribution",
+  "seed": 6403,
+  "request": "Generate one 61-bus 10 kV rural feeder with total load 900 kW. Prepare it for feeder reconfiguration research with a radial energized base and suitable normally-open tie lines. I will supply the switching optimizer. Use random seed 6403. Explain inferred model choices.",
+  "purposes": [
+    "network_reconfiguration"
+  ],
+  "model": "qwen3.7-plus",
+  "status": "completed",
+  "checks": {
+    "verified_delivery": true,
+    "reloaded_acceptance": true,
+    "intended_purposes": true,
+    "traceable_decisions": true,
+    "no_invented_response": true
+  },
+  "passed": true,
+  "plan_type": "feeder",
+  "acceptance": {
+    "accepted": true,
+    "electrical_accepted": true,
+    "suitability": {
+      "status": "evaluated",
+      "satisfied": true,
+      "checks": [
+        {
+          "id": "switching_paths",
+          "purposes": [
+            "network_reconfiguration"
+          ],
+          "condition": "Radial energized base with at least one valid normally-open alternative path in every model.",
+          "remedy": "Provide a nonduplicate, phase/voltage-compatible tie between existing buses; verify the switched case separately.",
+          "evidence": [
+            "feeder reconfiguration research"
+          ],
+          "origin": "research_prerequisite",
+          "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+          "passed": true
+        }
+      ],
+      "model_observations": [
+        {
+          "sample_id": "sample_00000",
+          "experiment_id": null,
+          "radial": true,
+          "usable_ties": 1,
+          "invalid_ties": [],
+          "multi_voltage": false,
+          "documented_lv_equipment": false,
+          "voltage_levels_kv": [
+            10.0
+          ],
+          "transformer_count": 0,
+          "phase_resolved": true,
+          "pv_kw": 0.0,
+          "total_kw": 900.0,
+          "single_phase_loads": 0
+        }
+      ],
+      "recommendations": [],
+      "purpose_coverage": [
+        {
+          "family": "network_reconfiguration",
+          "check_ids": [
+            "switching_paths"
+          ],
+          "scope": "Specific prerequisites"
+        }
+      ],
+      "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+    },
+    "observed_phenomena": {
+      "source_power_samples": 1,
+      "reverse_flow_detected": false,
+      "import_export_contrast": false,
+      "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+    },
+    "compiled_requirement_acceptance": {
+      "samples": [
+        {
+          "sample_id": "sample_00000",
+          "electrical_accepted": true,
+          "model_accepted": true,
+          "joint_accepted": true,
+          "stage": "model",
+          "checks": [
+            {
+              "id": "compiled_0",
+              "field": "n_buses",
+              "semantic_field": "n_buses",
+              "expected": 61,
+              "observed": 61,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "61-bus",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_1",
+              "field": "voltage_kv",
+              "semantic_field": "voltage_kv",
+              "expected": 10,
+              "observed": 10.0,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "10 kV",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_2",
+              "field": "scenario.kind",
+              "semantic_field": "scene",
+              "expected": "rural",
+              "observed": "rural",
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "rural feeder",
+              "evidence_kind": "configuration"
+            },
+            {
+              "id": "compiled_3",
+              "field": "total_kw_min",
+              "semantic_field": "total_kw_min",
+              "expected": 900,
+              "observed": 900.0,
+              "operator": "ge",
+              "status": "passed",
+              "evidence": "total load 900 kW",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_4",
+              "field": "total_kw_max",
+              "semantic_field": "total_kw_max",
+              "expected": 900,
+              "observed": 900.0,
+              "operator": "le",
+              "status": "passed",
+              "evidence": "total load 900 kW",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_5",
+              "field": "seed",
+              "semantic_field": "seed",
+              "expected": 6403,
+              "observed": 6403,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "random seed 6403",
+              "evidence_kind": "batch_execution"
+            }
+          ],
+          "all_satisfied": true,
+          "failed": 0,
+          "unverified": 0
+        }
+      ],
+      "attempted": 1,
+      "batch_integrity": true,
+      "jointly_accepted": 1,
+      "all_satisfied": true,
+      "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+    },
+    "purpose_evidence": [
+      {
+        "family": "network_reconfiguration",
+        "base_model_accepted": true,
+        "requested_metrics_available": true,
+        "external_analysis_executed": false,
+        "additional_inputs": [
+          "Switching optimizer, outage specification and restoration objective"
+        ]
+      }
+    ],
+    "comparability_verified": null,
+    "requested_metrics_available": true,
+    "response_target": null,
+    "measurements": [
+      {
+        "sample_id": "sample_00000",
+        "max_voltage_pu": 1.000246347515879,
+        "min_voltage_pu": 0.9376813402306838,
+        "max_loading_ratio": 0.3923384136728145,
+        "loss_kw": 21.747030213574384
+      }
+    ],
+    "downstream_work": [
+      "External switching optimizer execution",
+      "Reconfiguration algorithm testing"
+    ],
+    "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+  },
+  "research_design": {
+    "objective": "Prepare a static 61-bus 10 kV rural distribution feeder model with 900 kW total load and normally-open tie lines for external feeder reconfiguration research.",
+    "evidence": "Generate one 61-bus 10 kV rural feeder with total load 900 kW. Prepare it for feeder reconfiguration research with a radial energized base and suitable normally-open tie lines.",
+    "rationale": "The request requires a distribution feeder model specifically structured for reconfiguration studies. This necessitates a radial energized base (standard for distribution) plus physical normally-open tie lines that can be closed by an external optimizer. A rural context dictates overhead equipment profiles. The open_ring topology is selected to guarantee the inclusion of a normally-open tie line, fulfilling the 'suitable normally-open tie lines' requirement while keeping the energized network radial. The fixed bus count and load define the scale. Unbalanced phase modeling is selected for 10 kV to provide higher fidelity for research purposes.",
+    "purposes": [
+      {
+        "family": "network_reconfiguration",
+        "evidence": "feeder reconfiguration research",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "factors": [],
+    "preserve": [],
+    "metrics": [
+      "min_voltage_pu",
+      "max_voltage_pu",
+      "loss_kw",
+      "max_loading_ratio"
+    ],
+    "downstream_work": [
+      "External switching optimizer execution",
+      "Reconfiguration algorithm testing"
+    ],
+    "response_target": null,
+    "purpose_analysis": [
+      {
+        "family": "network_reconfiguration",
+        "evidence": "feeder reconfiguration research",
+        "requested_delivery": "model_preparation",
+        "title": "Feeder reconfiguration model preparation",
+        "domains": [
+          "distribution"
+        ],
+        "support": "model_preparation",
+        "design_considerations": [
+          "For switch-based comparisons infer a small nonzero normally-open tie count unless the user specifies otherwise.",
+          "Keep the energized base radial; record physical ties separately from closed branches."
+        ],
+        "measurements": [
+          "min_voltage_pu",
+          "max_voltage_pu",
+          "loss_kw",
+          "max_loading_ratio"
+        ],
+        "additional_inputs": [
+          "Switching optimizer, outage specification and restoration objective"
+        ],
+        "boundary": "A network with ties is not a completed reconfiguration or restoration study.",
+        "analysis_executed": false,
+        "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+      }
+    ],
+    "purpose_coverage": {
+      "source_cues": [
+        {
+          "family": "network_reconfiguration",
+          "evidence": "feeder reconfiguration",
+          "requested_delivery": "model_preparation"
+        }
+      ],
+      "added_from_source": [],
+      "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+    },
+    "compiler_version": "research_intent_v4",
+    "execution": "feeder",
+    "assumptions": [],
+    "parameter_decisions": [
+      {
+        "field": "n_buses",
+        "value": 61,
+        "origin": "user",
+        "evidence": "61-bus",
+        "reason": "Exact total bus count including source and load points."
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10,
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Specified medium voltage level."
+      },
+      {
+        "field": "scenario.kind",
+        "value": "rural",
+        "origin": "user",
+        "evidence": "rural feeder",
+        "reason": "Specified rural context."
+      },
+      {
+        "field": "total_kw_min",
+        "value": 900,
+        "origin": "user",
+        "evidence": "total load 900 kW",
+        "reason": "Exact total active power requirement."
+      },
+      {
+        "field": "total_kw_max",
+        "value": 900,
+        "origin": "user",
+        "evidence": "total load 900 kW",
+        "reason": "Exact total active power requirement."
+      },
+      {
+        "field": "seed",
+        "value": 6403,
+        "origin": "user",
+        "evidence": "random seed 6403",
+        "reason": "Specified random seed for reproducibility."
+      },
+      {
+        "field": "scenario.engineering_profile",
+        "value": "rural",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Rural context implies overhead lines and specific equipment profiles; matches scenario.kind=rural."
+      },
+      {
+        "field": "scenario.layout",
+        "value": "structured_radial",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Required for explicit topology family configuration."
+      },
+      {
+        "field": "scenario.topology",
+        "value": {
+          "family": "open_ring"
+        },
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Open_ring family ensures the presence of exactly one normally-open tie line, satisfying the requirement for 'suitable normally-open tie lines' while maintaining a radial energized base."
+      },
+      {
+        "field": "scenario.tie_count",
+        "value": 1,
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Required by open_ring topology family to define the single normally-open tie."
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "unbalanced",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "10 kV supports unbalanced mode; provides more realistic phase-resolved model for research."
+      },
+      {
+        "field": "load_semantics",
+        "value": "aggregated",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Default for standard feeder modeling without high-voltage users."
+      }
+    ],
+    "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+    "suitability_contract": {
+      "version": "research_suitability_v1",
+      "checks": [
+        {
+          "id": "switching_paths",
+          "purposes": [
+            "network_reconfiguration"
+          ],
+          "condition": "Radial energized base with at least one valid normally-open alternative path in every model.",
+          "remedy": "Provide a nonduplicate, phase/voltage-compatible tie between existing buses; verify the switched case separately.",
+          "evidence": [
+            "feeder reconfiguration research"
+          ],
+          "origin": "research_prerequisite",
+          "scope": "Static model or measured comparison; no downstream algorithm guarantee"
+        }
+      ],
+      "purposes": [
+        {
+          "family": "network_reconfiguration",
+          "check_ids": [
+            "switching_paths"
+          ],
+          "scope": "Specific prerequisites"
+        }
+      ],
+      "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+    },
+    "decision_trace": [
+      {
+        "field": "n_buses",
+        "value": 61,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "61-bus",
+        "reason": "Exact total bus count including source and load points.",
+        "requested_value": 61,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10.0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Specified medium voltage level.",
+        "requested_value": 10,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.kind",
+        "value": "rural",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "rural feeder",
+        "reason": "Specified rural context.",
+        "requested_value": "rural",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_min",
+        "value": 900.0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 900 kW",
+        "reason": "Exact total active power requirement.",
+        "requested_value": 900,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_max",
+        "value": 900.0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 900 kW",
+        "reason": "Exact total active power requirement.",
+        "requested_value": 900,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "seed",
+        "value": 6403,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "random seed 6403",
+        "reason": "Specified random seed for reproducibility.",
+        "requested_value": 6403,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.engineering_profile",
+        "value": "rural",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Rural context implies overhead lines and specific equipment profiles; matches scenario.kind=rural.",
+        "requested_value": "rural",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.layout",
+        "value": "structured_radial",
+        "purposes": [
+          "network_reconfiguration"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Required for explicit topology family configuration.",
+        "requested_value": "structured_radial",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.topology",
+        "value": {
+          "family": "open_ring",
+          "branch_count": null,
+          "branching_factor": null,
+          "trunk_fraction": null
+        },
+        "purposes": [
+          "network_reconfiguration"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Open_ring family ensures the presence of exactly one normally-open tie line, satisfying the requirement for 'suitable normally-open tie lines' while maintaining a radial energized base.",
+        "requested_value": {
+          "family": "open_ring"
+        },
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": true
+      },
+      {
+        "field": "scenario.tie_count",
+        "value": 1,
+        "purposes": [
+          "network_reconfiguration"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Required by open_ring topology family to define the single normally-open tie.",
+        "requested_value": 1,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "unbalanced",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "10 kV supports unbalanced mode; provides more realistic phase-resolved model for research.",
+        "requested_value": "unbalanced",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "load_semantics",
+        "value": "aggregated",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Default for standard feeder modeling without high-voltage users.",
+        "requested_value": "aggregated",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "count",
+        "value": 1,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "power_factor",
+        "value": 0.95,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "pv_ratio",
+        "value": 0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.load_shape",
+        "value": "heterogeneous",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.load_phase_weights",
+        "value": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.pv_phase_weights",
+        "value": null,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "equipment_design.mode",
+        "value": "auto",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_min",
+        "value": 0.05,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_max",
+        "value": 0.25,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "repair_policy.strategy",
+        "value": "fixed",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      }
+    ]
+  },
+  "issues": [],
+  "interpretation_attempts": 2,
+  "model_directory": "experiments/core_intent_matrix_20261021/batch/network_reconfiguration_3/experiments/design",
+  "seconds": 37.504538919078186
+}

@@ -1,0 +1,216 @@
+{
+  "objective": "Create a static 220 kV transmission grid model for structural topology benchmarking.",
+  "evidence": "Generate one 157-bus 220 kV transmission network with total demand 750 MW. Prepare it for topology benchmarking. Use a meshed topology and retain all requested counts. Use random seed 6465.",
+  "rationale": "The request specifies a single-voltage transmission network. The task is mapped to 'transmission' to utilize meshed topologies and high-voltage parameters. All explicit numerical constraints (buses, voltage, power, seed) are preserved as fixed assignments. No multi-scenario factors are defined as this is a single-case generation.",
+  "purposes": [
+    {
+      "family": "topology_analysis",
+      "evidence": "topology benchmarking",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "loss_kw",
+    "max_loading_ratio"
+  ],
+  "downstream_work": [
+    "External topology benchmarking algorithms"
+  ],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "topology_analysis",
+      "evidence": "topology benchmarking",
+      "requested_delivery": "model_preparation",
+      "title": "Topology and structural benchmarking",
+      "domains": [
+        "distribution",
+        "transmission"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Choose a supported radial distribution or meshed transmission family matching the structural question.",
+        "Use separate ordinary designs for different families or sizes; the paired engine only varies PV/load levels.",
+        "Report actual degrees and connectivity from exported model objects; geographic layout is not electrical topology."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw"
+      ],
+      "additional_inputs": [
+        "External graph algorithm; matched-network experimental design for causal comparisons"
+      ],
+      "boundary": "A structural benchmark is not evidence of statistically realistic topology or N-1 security.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "topology_analysis",
+        "evidence": "topology benchmark",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "transmission",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "transmission.n_buses",
+      "value": 157,
+      "origin": "user",
+      "evidence": "157-bus",
+      "reason": "Exact total bus count requested."
+    },
+    {
+      "field": "transmission.voltage_kv",
+      "value": 220,
+      "origin": "user",
+      "evidence": "220 kV",
+      "reason": "Explicit voltage level."
+    },
+    {
+      "field": "transmission.total_mw",
+      "value": 750,
+      "origin": "user",
+      "evidence": "total demand 750 MW",
+      "reason": "Total active power demand."
+    },
+    {
+      "field": "transmission.topology",
+      "value": "meshed",
+      "origin": "user",
+      "evidence": "meshed topology",
+      "reason": "Explicit topology style."
+    },
+    {
+      "field": "transmission.seed",
+      "value": 6465,
+      "origin": "user",
+      "evidence": "random seed 6465",
+      "reason": "Reproducibility requirement."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [],
+    "purposes": [
+      {
+        "family": "topology_analysis",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "transmission.n_buses",
+      "value": 157,
+      "purposes": [
+        "topology_analysis"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "157-bus",
+      "reason": "Exact total bus count requested.",
+      "requested_value": 157,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.voltage_kv",
+      "value": 220,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "220 kV",
+      "reason": "Explicit voltage level.",
+      "requested_value": 220,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.total_mw",
+      "value": 750.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total demand 750 MW",
+      "reason": "Total active power demand.",
+      "requested_value": 750,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.topology",
+      "value": "meshed",
+      "purposes": [
+        "topology_analysis"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "meshed topology",
+      "reason": "Explicit topology style.",
+      "requested_value": "meshed",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.seed",
+      "value": 6465,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6465",
+      "reason": "Reproducibility requirement.",
+      "requested_value": 6465,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.power_factor",
+      "value": 0.97,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.n_generators",
+      "value": 3,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

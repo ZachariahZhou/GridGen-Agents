@@ -19,6 +19,20 @@ def main():
     parser = argparse.ArgumentParser(description='Feeder Agents: synthetic research cases')
     parser.add_argument('--workspace', type=Path, default=Path('workspace'))
     sub = parser.add_subparsers(dest='command', required=True)
+    daily=sub.add_parser('timeseries',help='Attach 96-point load/PV QSTS to an existing distribution feeder')
+    daily.add_argument('--model',type=Path,required=True,help='Existing feeder.json, including MV/LV hierarchy')
+    daily_input=daily.add_mutually_exclusive_group(required=True)
+    daily_input.add_argument('--plan',type=Path)
+    daily_input.add_argument('--request',help='Complete daily scenario requirement; uses the configured model')
+    daily.add_argument('--id',required=True)
+    daily.add_argument('--draft',action='store_true')
+    scenario=sub.add_parser('scenario-design',help='Design daily profiles for explicit research targets with AC feedback')
+    scenario.add_argument('--model',type=Path,required=True)
+    scenario_input=scenario.add_mutually_exclusive_group(required=True)
+    scenario_input.add_argument('--plan',type=Path)
+    scenario_input.add_argument('--request')
+    scenario.add_argument('--id',required=True)
+    scenario.add_argument('--draft',action='store_true')
     research=sub.add_parser('research-design',help='Generate a grid for voltage control, static PV impact or transmission transfer research')
     research_input=research.add_mutually_exclusive_group(required=True)
     research_input.add_argument('--plan',type=Path)
@@ -99,7 +113,30 @@ def main():
     rules.add_argument('--query', default='')
     args = parser.parse_args()
     try:
-        if args.command=='research-design':
+        if args.command=='timeseries':
+            from .agent_results import identifier
+            from .timeseries_schema import DailyScenarioPlan
+            from .timeseries_workflow import run_daily_scenario
+            identifier(args.id)
+            directory=args.workspace/'daily_scenarios'/args.id
+            if args.request:
+                from .timeseries_language import design_daily_from_request
+                output=design_daily_from_request(args.request,args.model,directory,execute=not args.draft)
+            else:
+                plan=DailyScenarioPlan.model_validate(yaml.safe_load(args.plan.read_text(encoding='utf-8')))
+                output=dict(status='draft',plan=plan.model_dump(mode='json')) if args.draft else run_daily_scenario(args.model,plan,directory)
+        elif args.command=='scenario-design':
+            from .agent_results import identifier
+            from .scenario_design import ScenarioDesignPlan,run_scenario_design
+            identifier(args.id)
+            directory=args.workspace/'scenario_designs'/args.id
+            if args.request:
+                from .scenario_language import design_scenario_from_request
+                output=design_scenario_from_request(args.request,args.model,directory,execute=not args.draft)
+            else:
+                plan=ScenarioDesignPlan.model_validate(yaml.safe_load(args.plan.read_text(encoding='utf-8')))
+                output=dict(status='draft',plan=plan.model_dump(mode='json')) if args.draft else run_scenario_design(args.model,plan,directory)
+        elif args.command=='research-design':
             from .research_tasks import run_research_task,compile_research_task
             if args.request:
                 from .research_language import design_research_from_request

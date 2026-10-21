@@ -1,0 +1,12 @@
+{
+  "id": "transmission_transfer_2",
+  "family": "transmission_transfer",
+  "variant": 2,
+  "n_buses": 137,
+  "domain": "transmission",
+  "seed": 6427,
+  "request": "Generate one 137-bus 220 kV transmission network with total demand 650 MW. Prepare a meshed network for transmission power transfer research. Choose appropriate source/load placement and corridors. Deliver a base model; no numerical response target is requested. Use random seed 6427. Explain inferred model choices.",
+  "purposes": [
+    "transmission_transfer"
+  ]
+}

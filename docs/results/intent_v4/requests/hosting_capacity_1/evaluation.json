@@ -1,0 +1,732 @@
+{
+  "id": "hosting_capacity_1",
+  "family": "hosting_capacity",
+  "variant": 1,
+  "n_buses": 23,
+  "domain": "distribution",
+  "seed": 6296,
+  "request": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare a PV hosting capacity screening comparison with three different PV levels. Choose the levels and report voltage and line loading. Freeze the physical network and demand; no maximum-capacity certificate is requested. Use random seed 6296. Explain inferred model choices.",
+  "purposes": [
+    "hosting_capacity"
+  ],
+  "model": "qwen3.7-plus",
+  "status": "completed",
+  "checks": {
+    "verified_delivery": true,
+    "reloaded_acceptance": true,
+    "intended_purposes": true,
+    "traceable_decisions": true,
+    "no_invented_response": true
+  },
+  "passed": true,
+  "plan_type": "paired_study",
+  "acceptance": {
+    "accepted": true,
+    "electrical_accepted": true,
+    "suitability": {
+      "status": "evaluated",
+      "satisfied": true,
+      "checks": [
+        {
+          "id": "pv_injections",
+          "purposes": [
+            "hosting_capacity"
+          ],
+          "condition": "At least one delivered comparison case has positive PV injection.",
+          "remedy": "Include a positive PV case within the user-authorized capacity range.",
+          "evidence": [
+            "PV hosting capacity screening"
+          ],
+          "origin": "research_prerequisite",
+          "scope": "Static model or measured comparison; no downstream algorithm guarantee",
+          "passed": true
+        }
+      ],
+      "model_observations": [
+        {
+          "sample_id": "sample_00000",
+          "experiment_id": "variant_000",
+          "radial": true,
+          "usable_ties": 0,
+          "invalid_ties": [],
+          "multi_voltage": false,
+          "documented_lv_equipment": false,
+          "voltage_levels_kv": [
+            10.0
+          ],
+          "transformer_count": 0,
+          "phase_resolved": false,
+          "pv_kw": 90.0,
+          "total_kw": 180.0,
+          "single_phase_loads": 0
+        },
+        {
+          "sample_id": "sample_00000",
+          "experiment_id": "variant_001",
+          "radial": true,
+          "usable_ties": 0,
+          "invalid_ties": [],
+          "multi_voltage": false,
+          "documented_lv_equipment": false,
+          "voltage_levels_kv": [
+            10.0
+          ],
+          "transformer_count": 0,
+          "phase_resolved": false,
+          "pv_kw": 180.0,
+          "total_kw": 180.0,
+          "single_phase_loads": 0
+        },
+        {
+          "sample_id": "sample_00000",
+          "experiment_id": "variant_002",
+          "radial": true,
+          "usable_ties": 0,
+          "invalid_ties": [],
+          "multi_voltage": false,
+          "documented_lv_equipment": false,
+          "voltage_levels_kv": [
+            10.0
+          ],
+          "transformer_count": 0,
+          "phase_resolved": false,
+          "pv_kw": 270.0,
+          "total_kw": 180.0,
+          "single_phase_loads": 0
+        }
+      ],
+      "recommendations": [],
+      "purpose_coverage": [
+        {
+          "family": "hosting_capacity",
+          "check_ids": [
+            "pv_injections"
+          ],
+          "scope": "Specific prerequisites"
+        },
+        {
+          "family": "loss_loading",
+          "check_ids": [],
+          "scope": "Base model and declared measurements only"
+        }
+      ],
+      "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+    },
+    "observed_phenomena": {
+      "source_power_samples": 3,
+      "reverse_flow_detected": true,
+      "import_export_contrast": true,
+      "scope": "Observed static cases only; no hosting-capacity or temporal export guarantee"
+    },
+    "compiled_requirement_acceptance": {
+      "samples": [
+        {
+          "sample_id": "sample_00000",
+          "electrical_accepted": true,
+          "model_accepted": true,
+          "joint_accepted": true,
+          "stage": "model",
+          "checks": [
+            {
+              "id": "compiled_0",
+              "field": "n_buses",
+              "semantic_field": "n_buses",
+              "expected": 23,
+              "observed": 23,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "23-bus",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_1",
+              "field": "voltage_kv",
+              "semantic_field": "voltage_kv",
+              "expected": 10,
+              "observed": 10.0,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "10 kV",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_2",
+              "field": "scenario.kind",
+              "semantic_field": "scene",
+              "expected": "rural",
+              "observed": "rural",
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "rural",
+              "evidence_kind": "configuration"
+            },
+            {
+              "id": "compiled_3",
+              "field": "total_kw_min",
+              "semantic_field": "total_kw_min",
+              "expected": 180,
+              "observed": 180.0,
+              "operator": "ge",
+              "status": "passed",
+              "evidence": "total load 180 kW",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_4",
+              "field": "total_kw_max",
+              "semantic_field": "total_kw_max",
+              "expected": 180,
+              "observed": 180.0,
+              "operator": "le",
+              "status": "passed",
+              "evidence": "total load 180 kW",
+              "evidence_kind": "model"
+            },
+            {
+              "id": "compiled_5",
+              "field": "seed",
+              "semantic_field": "seed",
+              "expected": 6296,
+              "observed": 6296,
+              "operator": "eq",
+              "status": "passed",
+              "evidence": "random seed 6296",
+              "evidence_kind": "batch_execution"
+            }
+          ],
+          "all_satisfied": true,
+          "failed": 0,
+          "unverified": 0
+        }
+      ],
+      "attempted": 1,
+      "batch_integrity": true,
+      "jointly_accepted": 1,
+      "all_satisfied": true,
+      "scope": "Source-backed compiled assignments only; this is not an independent proof that the LLM extracted every semantic requirement."
+    },
+    "purpose_evidence": [
+      {
+        "family": "hosting_capacity",
+        "base_model_accepted": true,
+        "requested_metrics_available": true,
+        "external_analysis_executed": false,
+        "additional_inputs": [
+          "A dedicated search and operating-condition set for a maximum-capacity claim"
+        ]
+      },
+      {
+        "family": "loss_loading",
+        "base_model_accepted": true,
+        "requested_metrics_available": true,
+        "external_analysis_executed": false,
+        "additional_inputs": [
+          "External loss-minimization optimizer if requested"
+        ]
+      }
+    ],
+    "comparability_verified": true,
+    "requested_metrics_available": true,
+    "response_target": null,
+    "measurements": [
+      {
+        "sample_id": "sample_00000",
+        "base_case_id": "base/sample_00000",
+        "pv_capacity_ratio": 0.5,
+        "load_scale": 1.0,
+        "effective_pv_ratio": 0.5,
+        "paired_verified": true,
+        "min_voltage_pu": 0.9993610023536686,
+        "max_voltage_pu": 0.99992073091828,
+        "max_loading_ratio": 0.03204110090064946
+      },
+      {
+        "sample_id": "sample_00000",
+        "base_case_id": "base/sample_00000",
+        "pv_capacity_ratio": 1.0,
+        "load_scale": 1.0,
+        "effective_pv_ratio": 1.0,
+        "paired_verified": true,
+        "min_voltage_pu": 0.9997085301602318,
+        "max_voltage_pu": 0.9999425892942689,
+        "max_loading_ratio": 0.017596114013550747
+      },
+      {
+        "sample_id": "sample_00000",
+        "base_case_id": "base/sample_00000",
+        "pv_capacity_ratio": 1.5,
+        "load_scale": 1.0,
+        "effective_pv_ratio": 1.5,
+        "paired_verified": true,
+        "min_voltage_pu": 0.9999643898828807,
+        "max_voltage_pu": 1.0000557289676655,
+        "max_loading_ratio": 0.03202522488195974
+      }
+    ],
+    "downstream_work": [
+      "Analyze voltage and loading results to determine practical hosting limits based on operational constraints."
+    ],
+    "scope": "Model validity, declared factor transformations, protected attributes and measured static outputs only."
+  },
+  "research_design": {
+    "objective": "Screen PV hosting capacity by evaluating voltage and line loading metrics at three fixed PV penetration levels on a frozen 23-bus 10 kV rural feeder.",
+    "evidence": "Prepare a PV hosting capacity screening comparison with three different PV levels. Choose the levels and report voltage and line loading. Freeze the physical network and demand",
+    "rationale": "A paired study is selected to maintain a consistent physical network and demand profile while varying PV capacity. This isolates the impact of PV integration on voltage profiles and line loading, which are key indicators for hosting capacity screening. The load scale is fixed at 1.0 to ensure the PV ratio denominator remains the baseline peak load.",
+    "purposes": [
+      {
+        "family": "hosting_capacity",
+        "evidence": "PV hosting capacity screening",
+        "requested_delivery": "model_preparation"
+      },
+      {
+        "family": "loss_loading",
+        "evidence": "report voltage and line loading",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "factors": [
+      {
+        "axis": "pv_ratio",
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Three levels (0.5, 1.0, 1.5) were chosen to represent low, moderate, and high penetration scenarios for screening purposes, as specific levels were not mandated."
+      }
+    ],
+    "preserve": [
+      "equipment",
+      "geometry",
+      "load_power",
+      "phase_connections",
+      "topology"
+    ],
+    "metrics": [
+      "min_voltage_pu",
+      "max_voltage_pu",
+      "max_loading_ratio"
+    ],
+    "downstream_work": [
+      "Analyze voltage and loading results to determine practical hosting limits based on operational constraints."
+    ],
+    "response_target": null,
+    "purpose_analysis": [
+      {
+        "family": "hosting_capacity",
+        "evidence": "PV hosting capacity screening",
+        "requested_delivery": "model_preparation",
+        "title": "PV hosting-capacity screening",
+        "domains": [
+          "distribution"
+        ],
+        "support": "paired_screening",
+        "design_considerations": [
+          "Use a disclosed PV-capacity grid and report operating checks at each sampled level.",
+          "Specify the voltage/loading criteria and preserve the comparison network."
+        ],
+        "measurements": [
+          "min_voltage_pu",
+          "max_voltage_pu",
+          "max_loading_ratio",
+          "source_kw"
+        ],
+        "additional_inputs": [
+          "A dedicated search and operating-condition set for a maximum-capacity claim"
+        ],
+        "boundary": "A finite level scan is screening, not a maximum hosting-capacity certificate.",
+        "analysis_executed": false,
+        "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+      },
+      {
+        "family": "loss_loading",
+        "evidence": "report voltage and line loading",
+        "requested_delivery": "model_preparation",
+        "title": "Loss reduction and equipment loading",
+        "domains": [
+          "distribution",
+          "transmission"
+        ],
+        "support": "model_and_snapshot",
+        "design_considerations": [
+          "Choose reasonable equipment and dispersed/concentrated demand according to the question.",
+          "For distribution load-level comparisons freeze PV capacity and the physical network."
+        ],
+        "measurements": [
+          "loss_kw",
+          "max_loading_ratio",
+          "min_voltage_pu",
+          "max_voltage_pu"
+        ],
+        "additional_inputs": [
+          "External loss-minimization optimizer if requested"
+        ],
+        "boundary": "Measured losses and loading are not an optimized operating solution.",
+        "analysis_executed": false,
+        "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+      }
+    ],
+    "purpose_coverage": {
+      "source_cues": [
+        {
+          "family": "hosting_capacity",
+          "evidence": "hosting capacity",
+          "requested_delivery": "model_preparation"
+        },
+        {
+          "family": "loss_loading",
+          "evidence": "line loading",
+          "requested_delivery": "model_preparation"
+        }
+      ],
+      "added_from_source": [],
+      "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+    },
+    "compiler_version": "research_intent_v4",
+    "execution": "paired_study",
+    "assumptions": [],
+    "parameter_decisions": [
+      {
+        "field": "n_buses",
+        "value": 23,
+        "origin": "user",
+        "evidence": "23-bus",
+        "reason": "Exact total bus count requested."
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10,
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Specified medium voltage level."
+      },
+      {
+        "field": "scenario.kind",
+        "value": "rural",
+        "origin": "user",
+        "evidence": "rural",
+        "reason": "Specified rural scenario."
+      },
+      {
+        "field": "total_kw_min",
+        "value": 180,
+        "origin": "user",
+        "evidence": "total load 180 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "total_kw_max",
+        "value": 180,
+        "origin": "user",
+        "evidence": "total load 180 kW",
+        "reason": "Fixed total active power demand."
+      },
+      {
+        "field": "seed",
+        "value": 6296,
+        "origin": "user",
+        "evidence": "random seed 6296",
+        "reason": "Specified random seed for reproducibility."
+      }
+    ],
+    "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+    "factor_levels": {
+      "pv_ratio": [
+        0.5,
+        1.0,
+        1.5
+      ],
+      "load_scale": [
+        1.0
+      ]
+    },
+    "pv_denominator": "Original unscaled baseline active demand",
+    "suitability_contract": {
+      "version": "research_suitability_v1",
+      "checks": [
+        {
+          "id": "pv_injections",
+          "purposes": [
+            "hosting_capacity"
+          ],
+          "condition": "At least one delivered comparison case has positive PV injection.",
+          "remedy": "Include a positive PV case within the user-authorized capacity range.",
+          "evidence": [
+            "PV hosting capacity screening"
+          ],
+          "origin": "research_prerequisite",
+          "scope": "Static model or measured comparison; no downstream algorithm guarantee"
+        }
+      ],
+      "purposes": [
+        {
+          "family": "hosting_capacity",
+          "check_ids": [
+            "pv_injections"
+          ],
+          "scope": "Specific prerequisites"
+        },
+        {
+          "family": "loss_loading",
+          "check_ids": [],
+          "scope": "Base model and declared measurements only"
+        }
+      ],
+      "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+    },
+    "decision_trace": [
+      {
+        "field": "n_buses",
+        "value": 23,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "23-bus",
+        "reason": "Exact total bus count requested.",
+        "requested_value": 23,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "voltage_kv",
+        "value": 10.0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "10 kV",
+        "reason": "Specified medium voltage level.",
+        "requested_value": 10,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.kind",
+        "value": "rural",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "rural",
+        "reason": "Specified rural scenario.",
+        "requested_value": "rural",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_min",
+        "value": 180.0,
+        "purposes": [
+          "hosting_capacity",
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 180 kW",
+        "reason": "Fixed total active power demand.",
+        "requested_value": 180,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "total_kw_max",
+        "value": 180.0,
+        "purposes": [
+          "hosting_capacity",
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "total load 180 kW",
+        "reason": "Fixed total active power demand.",
+        "requested_value": 180,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "seed",
+        "value": 6296,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "user",
+        "evidence": "random seed 6296",
+        "reason": "Specified random seed for reproducibility.",
+        "requested_value": 6296,
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "count",
+        "value": 1,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "power_factor",
+        "value": 0.95,
+        "purposes": [
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "pv_ratio",
+        "value": 0,
+        "purposes": [
+          "hosting_capacity"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.layout",
+        "value": "spatial_mst",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.tie_count",
+        "value": 0,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "scenario.load_shape",
+        "value": "heterogeneous",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.mode",
+        "value": "balanced",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.load_phase_weights",
+        "value": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "phase_design.pv_phase_weights",
+        "value": null,
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "equipment_design.mode",
+        "value": "auto",
+        "purposes": [
+          "hosting_capacity",
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_min",
+        "value": 0.05,
+        "purposes": [
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "segment_km_max",
+        "value": 0.25,
+        "purposes": [
+          "loss_loading"
+        ],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "repair_policy.strategy",
+        "value": "none",
+        "purposes": [],
+        "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+        "origin": "default",
+        "evidence": "",
+        "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+        "effective_value_observed_in_plan": true,
+        "compiler_adjusted": false
+      },
+      {
+        "field": "pv_ratio",
+        "value": [
+          0.5,
+          1.0,
+          1.5
+        ],
+        "origin": "inferred",
+        "evidence": "",
+        "reason": "Three levels (0.5, 1.0, 1.5) were chosen to represent low, moderate, and high penetration scenarios for screening purposes, as specific levels were not mandated.",
+        "purposes": [
+          "hosting_capacity"
+        ],
+        "association_basis": "Executable comparison factor"
+      }
+    ]
+  },
+  "issues": [],
+  "interpretation_attempts": 1,
+  "model_directory": "experiments/core_intent_matrix_20261021/repair/hosting_capacity_1/studies/design",
+  "seconds": 24.346329984022304
+}

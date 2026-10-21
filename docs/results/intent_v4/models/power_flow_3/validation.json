@@ -1,0 +1,32 @@
+{
+  "accepted": true,
+  "converged": true,
+  "checks": {
+    "converged": true,
+    "finite": true,
+    "connected": true,
+    "topology": true,
+    "demand": true,
+    "voltage": true,
+    "generator_p_limits": true,
+    "generator_q_limits": true,
+    "branch_limits": true,
+    "balance": true,
+    "line_unit_consistency": true,
+    "transformer_consistency": true,
+    "shunt_consistency": true,
+    "nominal_voltage_consistency": true,
+    "parameter_catalogue_consistency": true
+  },
+  "metrics": {
+    "min_voltage_pu": 0.9955561242341782,
+    "max_voltage_pu": 1.0,
+    "max_branch_loading": 0.3868634020852014,
+    "generation_mw": 650.9902960552339,
+    "demand_mw": 650.0,
+    "losses_mw": 0.9902960551680969
+  },
+  "conditions": [],
+  "document_rules": [],
+  "boundary": "Steady-state AC check with explicit post-solve P/Q/rating checks; no OPF, security or dynamic certification."
+}

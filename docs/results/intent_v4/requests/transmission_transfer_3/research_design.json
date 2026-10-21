@@ -1,0 +1,259 @@
+{
+  "objective": "Deliver a static 223-bus, 220 kV meshed transmission network model with 1100 MW total demand to serve as a base case for transmission power transfer research.",
+  "evidence": "Generate one 223-bus 220 kV transmission network with total demand 1100 MW. Prepare a meshed network for transmission power transfer research.",
+  "rationale": "The request specifies a single-voltage transmission network (220 kV) with a fixed size (223 buses) and demand (1100 MW). A meshed topology is required to support power transfer analysis, which typically involves multiple paths between sources and loads. The regional mesh family is selected as it provides a robust spatial structure with closed corridors, suitable for studying transfer capabilities without the constraints of a simple ring or elongated corridor. Dispersed load placement ensures that power flows are distributed across the network, providing a realistic baseline for subsequent transfer experiments.",
+  "purposes": [
+    {
+      "family": "transmission_transfer",
+      "evidence": "transmission power transfer research",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "max_loading_ratio",
+    "loss_kw"
+  ],
+  "downstream_work": [
+    "Execute specific power transfer experiments with defined source/sink ports and MW protocols.",
+    "Perform N-1 contingency analysis.",
+    "Conduct dynamic stability studies."
+  ],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "transmission_transfer",
+      "evidence": "transmission power transfer research",
+      "requested_delivery": "model_preparation",
+      "title": "Transmission transfer and congestion",
+      "domains": [
+        "transmission"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Select meshed corridors and source/sink generator/load placement matching the transfer question.",
+        "Use the specialized transfer-response contract for explicitly quantified response requirements."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "max_loading_ratio",
+        "loss_kw"
+      ],
+      "additional_inputs": [
+        "Transfer ports and finite MW protocol for a transfer experiment"
+      ],
+      "boundary": "Base-case feasibility is not a transfer-capacity or congestion-security guarantee.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "transmission_transfer",
+        "evidence": "transmission power transfer",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "transmission",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "transmission.n_buses",
+      "value": 223,
+      "origin": "user",
+      "evidence": "223-bus",
+      "reason": "Exact total bus count requested."
+    },
+    {
+      "field": "transmission.voltage_kv",
+      "value": 220,
+      "origin": "user",
+      "evidence": "220 kV",
+      "reason": "Explicit voltage level."
+    },
+    {
+      "field": "transmission.total_mw",
+      "value": 1100,
+      "origin": "user",
+      "evidence": "total demand 1100 MW",
+      "reason": "Explicit total active power demand."
+    },
+    {
+      "field": "transmission.topology",
+      "value": "meshed",
+      "origin": "user",
+      "evidence": "meshed network",
+      "reason": "Explicit topology style."
+    },
+    {
+      "field": "transmission.mesh_family",
+      "value": "regional",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Regional spatial meshed skeleton is the default for general meshed transmission networks, suitable for power transfer studies requiring multiple corridors."
+    },
+    {
+      "field": "transmission.load_pattern",
+      "value": "dispersed",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Dispersed load pattern provides a realistic baseline for transfer studies across a regional network, avoiding artificial concentration at specific nodes unless specified."
+    },
+    {
+      "field": "transmission.seed",
+      "value": 6434,
+      "origin": "user",
+      "evidence": "random seed 6434",
+      "reason": "Explicit random seed for reproducibility."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [],
+    "purposes": [
+      {
+        "family": "transmission_transfer",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "transmission.n_buses",
+      "value": 223,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "223-bus",
+      "reason": "Exact total bus count requested.",
+      "requested_value": 223,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.voltage_kv",
+      "value": 220,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "220 kV",
+      "reason": "Explicit voltage level.",
+      "requested_value": 220,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.total_mw",
+      "value": 1100.0,
+      "purposes": [
+        "transmission_transfer"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total demand 1100 MW",
+      "reason": "Explicit total active power demand.",
+      "requested_value": 1100,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.topology",
+      "value": "meshed",
+      "purposes": [
+        "transmission_transfer"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "meshed network",
+      "reason": "Explicit topology style.",
+      "requested_value": "meshed",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.mesh_family",
+      "value": "regional",
+      "purposes": [
+        "transmission_transfer"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Regional spatial meshed skeleton is the default for general meshed transmission networks, suitable for power transfer studies requiring multiple corridors.",
+      "requested_value": "regional",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.load_pattern",
+      "value": "dispersed",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Dispersed load pattern provides a realistic baseline for transfer studies across a regional network, avoiding artificial concentration at specific nodes unless specified.",
+      "requested_value": "dispersed",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.seed",
+      "value": 6434,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6434",
+      "reason": "Explicit random seed for reproducibility.",
+      "requested_value": 6434,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.power_factor",
+      "value": 0.97,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "transmission.n_generators",
+      "value": 3,
+      "purposes": [
+        "transmission_transfer"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

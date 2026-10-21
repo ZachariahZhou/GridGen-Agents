@@ -44,6 +44,26 @@ The runner uses three task specifications and three seeds; it records every atte
 
 `python scripts/check_examples.py` executes the seven base generation examples and validates the schemas of the five response and three research-task specifications. The latter eight are not physically executed by that checker; use their dedicated commands and experiment runners for numerical validation.
 
+## Model-study purposes
+
+The ordinary `design` interface accepts a model request with or without a research purpose. For example:
+
+```bash
+feeder-agents --workspace workspace/studies design 'Generate a rural 10 kV feeder with exactly 37 buses for three-phase voltage-unbalance analysis.' --id phases
+feeder-agents --workspace workspace/studies design 'Generate an urban 10 kV feeder with exactly 43 buses for network-reconfiguration studies, with normally open tie lines.' --id ties
+```
+
+These commands use the configured language model. The twelve purposes and their acceptance checks are listed in [the method](paper/METHOD.md) and [the case-study report](paper/CORE_INTENT_CASE_STUDIES.md). Composition is supported when conditions are compatible; contradictory or unsupported conditions require an explicit outcome instead of silently changing the request. A purpose such as voltage control does not automatically request a numerical response target. Use `research-design` for the explicit response-task workflow described above.
+
+Check and redraw the published compact evidence without provider calls:
+
+```bash
+python scripts/verify_intent_results.py
+python scripts/plot_intent_results.py
+```
+
+For fresh provider-backed runs, see `python scripts/run_core_intent_matrix.py --help`. New runs incur provider calls and produce new records; they do not reproduce the exact stochastic outputs preserved in the compact bundle. The published subset includes all 39 request audits and all 59 measurement rows, plus twelve representative native models.
+
 ## Model configuration
 
 Copy `.env.example` to `.env`. Set `FEEDER_MODEL`, `OPENAI_API_KEY` and `OPENAI_BASE_URL` for an available compatible service. Process environment variables override the file in the launch directory. The template contains no API key.

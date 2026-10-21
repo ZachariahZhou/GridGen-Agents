@@ -1,0 +1,12 @@
+{
+  "id": "power_flow_1",
+  "family": "power_flow",
+  "variant": 1,
+  "n_buses": 23,
+  "domain": "distribution",
+  "seed": 6203,
+  "request": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare a reference for power-flow algorithm research; I will run my own solver. Select sensible model conditions. Use random seed 6203. Explain inferred model choices.",
+  "purposes": [
+    "power_flow"
+  ]
+}

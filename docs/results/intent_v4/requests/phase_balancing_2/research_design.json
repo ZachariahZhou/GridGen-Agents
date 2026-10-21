@@ -1,0 +1,415 @@
+{
+  "objective": "Generate a static 10kV urban distribution feeder model with unbalanced phase loading to serve as a baseline for external phase balancing algorithm research.",
+  "evidence": "\u751f\u6210\u4e00\u676137\u4e2a\u8282\u70b9\u300110kV\u3001\u603b\u8d1f\u8377420kW\u7684\u57ce\u5e02\u9988\u7ebf\uff0c\u7528\u4e8e\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u7814\u7a76\u3002\u91c7\u7528\u4e0d\u5e73\u8861\u9010\u76f8\u8d1f\u8377\uff0c\u5305\u542b\u4e24\u6761\u5355\u76f8\u652f\u7ebf\uff1b\u8c03\u76f8\u7b97\u6cd5\u7531\u6211\u63d0\u4f9b\u3002\u968f\u673a\u79cd\u5b50\u4e3a6334\u3002",
+  "rationale": "The request specifies a static network model for phase balancing research. The system provides the unbalanced steady-state model (topology, phase assignments, loads) but does not execute the balancing algorithm itself. The model uses unbalanced mode to support phase-resolved analysis and includes the requested single-phase laterals to create inherent imbalance.",
+  "purposes": [
+    {
+      "family": "phase_balancing",
+      "evidence": "\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u7814\u7a76",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "max_vuf_percent",
+    "loss_kw"
+  ],
+  "downstream_work": [
+    "Execute user-provided phase balancing algorithm",
+    "Analyze VUF reduction and loss changes post-balancing"
+  ],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "phase_balancing",
+      "evidence": "\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u7814\u7a76",
+      "requested_delivery": "model_preparation",
+      "title": "Phase balancing and unbalance mitigation",
+      "domains": [
+        "distribution"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Use phase_design.mode=unbalanced or an explicitly phase-resolved MV-LV hierarchy.",
+        "Choose phase weights and eligible single-phase laterals; explain assumptions without inventing a VUF target."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "max_vuf_percent",
+        "loss_kw"
+      ],
+      "additional_inputs": [
+        "Phase reassignment algorithm and permitted switching actions"
+      ],
+      "boundary": "Representation capability does not guarantee a specified level of numerical imbalance.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "phase_balancing",
+        "evidence": "\u4e0d\u5e73\u8861\u6cbb\u7406",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "feeder",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "n_buses",
+      "value": 37,
+      "origin": "user",
+      "evidence": "37\u4e2a\u8282\u70b9",
+      "reason": "Exact total bus count including source."
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10kV",
+      "reason": "Specified medium voltage level."
+    },
+    {
+      "field": "total_kw_min",
+      "value": 420,
+      "origin": "user",
+      "evidence": "\u603b\u8d1f\u8377420kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "total_kw_max",
+      "value": 420,
+      "origin": "user",
+      "evidence": "\u603b\u8d1f\u8377420kW",
+      "reason": "Fixed total active power demand."
+    },
+    {
+      "field": "scenario.kind",
+      "value": "urban",
+      "origin": "user",
+      "evidence": "\u57ce\u5e02\u9988\u7ebf",
+      "reason": "Specified urban scenario."
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "unbalanced",
+      "origin": "user",
+      "evidence": "\u4e0d\u5e73\u8861\u9010\u76f8\u8d1f\u8377",
+      "reason": "Required for phase balancing research and single-phase laterals."
+    },
+    {
+      "field": "phase_design.single_phase_laterals",
+      "value": 2,
+      "origin": "user",
+      "evidence": "\u5305\u542b\u4e24\u6761\u5355\u76f8\u652f\u7ebf",
+      "reason": "Explicit requirement for two single-phase laterals."
+    },
+    {
+      "field": "seed",
+      "value": 6334,
+      "origin": "user",
+      "evidence": "\u968f\u673a\u79cd\u5b50\u4e3a6334",
+      "reason": "Specified random seed for reproducibility."
+    },
+    {
+      "field": "scenario.engineering_profile",
+      "value": "urban",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Inferred from 'urban' label to select appropriate equipment profiles (cable/overhead mix) for city scenarios."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [
+      {
+        "id": "phase_resolved",
+        "purposes": [
+          "phase_balancing"
+        ],
+        "condition": "Every model has consistent bus/phase P, Q and PV injections.",
+        "remedy": "Select a phase-resolved representation and preserve scalar/per-phase injection consistency.",
+        "evidence": [
+          "\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u7814\u7a76"
+        ],
+        "origin": "research_prerequisite",
+        "scope": "Static model or measured comparison; no downstream algorithm guarantee"
+      }
+    ],
+    "purposes": [
+      {
+        "family": "phase_balancing",
+        "check_ids": [
+          "phase_resolved"
+        ],
+        "scope": "Specific prerequisites"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "n_buses",
+      "value": 37,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "37\u4e2a\u8282\u70b9",
+      "reason": "Exact total bus count including source.",
+      "requested_value": 37,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10kV",
+      "reason": "Specified medium voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_min",
+      "value": 420.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u603b\u8d1f\u8377420kW",
+      "reason": "Fixed total active power demand.",
+      "requested_value": 420,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_max",
+      "value": 420.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u603b\u8d1f\u8377420kW",
+      "reason": "Fixed total active power demand.",
+      "requested_value": 420,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.kind",
+      "value": "urban",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u57ce\u5e02\u9988\u7ebf",
+      "reason": "Specified urban scenario.",
+      "requested_value": "urban",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "unbalanced",
+      "purposes": [
+        "phase_balancing"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u4e0d\u5e73\u8861\u9010\u76f8\u8d1f\u8377",
+      "reason": "Required for phase balancing research and single-phase laterals.",
+      "requested_value": "unbalanced",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.single_phase_laterals",
+      "value": 2,
+      "purposes": [
+        "phase_balancing"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u5305\u542b\u4e24\u6761\u5355\u76f8\u652f\u7ebf",
+      "reason": "Explicit requirement for two single-phase laterals.",
+      "requested_value": 2,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "seed",
+      "value": 6334,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "\u968f\u673a\u79cd\u5b50\u4e3a6334",
+      "reason": "Specified random seed for reproducibility.",
+      "requested_value": 6334,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.engineering_profile",
+      "value": "urban",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Inferred from 'urban' label to select appropriate equipment profiles (cable/overhead mix) for city scenarios.",
+      "requested_value": "urban",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "power_factor",
+      "value": 0.95,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "pv_ratio",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.layout",
+      "value": "spatial_mst",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.tie_count",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.load_shape",
+      "value": "heterogeneous",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.load_phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [
+        "phase_balancing"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.pv_phase_weights",
+      "value": null,
+      "purposes": [
+        "phase_balancing"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "equipment_design.mode",
+      "value": "auto",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_min",
+      "value": 0.05,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_max",
+      "value": 0.25,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "repair_policy.strategy",
+      "value": "fixed",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

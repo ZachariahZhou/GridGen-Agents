@@ -1,0 +1,387 @@
+{
+  "objective": "Prepare a static 10 kV rural feeder model with a comb topology and fixed size/load for topology benchmarking.",
+  "evidence": "Generate one 23-bus 10 kV rural feeder with total load 180 kW. Prepare it for topology benchmarking. Use a comb topology and retain all requested counts. Use random seed 6451.",
+  "rationale": "The request specifies exact structural (comb), electrical (10 kV, 180 kW), and dimensional (23 buses) constraints for a single benchmark case. A standard feeder generation task is selected to satisfy these fixed parameters without cross-case variation.",
+  "purposes": [
+    {
+      "family": "topology_analysis",
+      "evidence": "topology benchmarking",
+      "requested_delivery": "model_preparation"
+    }
+  ],
+  "factors": [],
+  "preserve": [],
+  "metrics": [
+    "min_voltage_pu",
+    "max_voltage_pu",
+    "loss_kw",
+    "max_loading_ratio"
+  ],
+  "downstream_work": [
+    "External topology benchmarking algorithms"
+  ],
+  "response_target": null,
+  "purpose_analysis": [
+    {
+      "family": "topology_analysis",
+      "evidence": "topology benchmarking",
+      "requested_delivery": "model_preparation",
+      "title": "Topology and structural benchmarking",
+      "domains": [
+        "distribution",
+        "transmission"
+      ],
+      "support": "model_preparation",
+      "design_considerations": [
+        "Choose a supported radial distribution or meshed transmission family matching the structural question.",
+        "Use separate ordinary designs for different families or sizes; the paired engine only varies PV/load levels.",
+        "Report actual degrees and connectivity from exported model objects; geographic layout is not electrical topology."
+      ],
+      "measurements": [
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "loss_kw"
+      ],
+      "additional_inputs": [
+        "External graph algorithm; matched-network experimental design for causal comparisons"
+      ],
+      "boundary": "A structural benchmark is not evidence of statistically realistic topology or N-1 security.",
+      "analysis_executed": false,
+      "scope": "Purpose guidance and planned model conditions; scientific suitability still needs study-specific evidence"
+    }
+  ],
+  "purpose_coverage": {
+    "source_cues": [
+      {
+        "family": "topology_analysis",
+        "evidence": "topology benchmark",
+        "requested_delivery": "model_preparation"
+      }
+    ],
+    "added_from_source": [],
+    "scope": "Current source-cue coverage supplements the LLM; not unrestricted semantic completeness."
+  },
+  "compiler_version": "research_intent_v4",
+  "execution": "feeder",
+  "assumptions": [],
+  "parameter_decisions": [
+    {
+      "field": "n_buses",
+      "value": 23,
+      "origin": "user",
+      "evidence": "23-bus",
+      "reason": "Exact total bus count requested."
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10,
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Explicit voltage level."
+    },
+    {
+      "field": "total_kw_min",
+      "value": 180,
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power."
+    },
+    {
+      "field": "total_kw_max",
+      "value": 180,
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power."
+    },
+    {
+      "field": "scenario.kind",
+      "value": "rural",
+      "origin": "user",
+      "evidence": "rural",
+      "reason": "Explicit scenario type."
+    },
+    {
+      "field": "scenario.layout",
+      "value": "structured_radial",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Required to support explicit topology family 'comb'."
+    },
+    {
+      "field": "scenario.topology",
+      "value": {
+        "family": "comb"
+      },
+      "origin": "user",
+      "evidence": "comb topology",
+      "reason": "Explicit structural family."
+    },
+    {
+      "field": "seed",
+      "value": 6451,
+      "origin": "user",
+      "evidence": "random seed 6451",
+      "reason": "Reproducibility requirement."
+    }
+  ],
+  "scope": "Explicit compiled design and measured artifacts; no general research-difficulty or algorithm-performance guarantee.",
+  "suitability_contract": {
+    "version": "research_suitability_v1",
+    "checks": [],
+    "purposes": [
+      {
+        "family": "topology_analysis",
+        "check_ids": [],
+        "scope": "Base model and declared measurements only"
+      }
+    ],
+    "scope": "A finite set of static prerequisites; not comprehensive scientific suitability or research difficulty."
+  },
+  "decision_trace": [
+    {
+      "field": "n_buses",
+      "value": 23,
+      "purposes": [
+        "topology_analysis"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "23-bus",
+      "reason": "Exact total bus count requested.",
+      "requested_value": 23,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "voltage_kv",
+      "value": 10.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "10 kV",
+      "reason": "Explicit voltage level.",
+      "requested_value": 10,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_min",
+      "value": 180.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power.",
+      "requested_value": 180,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "total_kw_max",
+      "value": 180.0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "total load 180 kW",
+      "reason": "Fixed total active power.",
+      "requested_value": 180,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.kind",
+      "value": "rural",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "rural",
+      "reason": "Explicit scenario type.",
+      "requested_value": "rural",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.layout",
+      "value": "structured_radial",
+      "purposes": [
+        "topology_analysis"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "inferred",
+      "evidence": "",
+      "reason": "Required to support explicit topology family 'comb'.",
+      "requested_value": "structured_radial",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.topology",
+      "value": {
+        "family": "comb",
+        "branch_count": null,
+        "branching_factor": null,
+        "trunk_fraction": null
+      },
+      "purposes": [
+        "topology_analysis"
+      ],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "comb topology",
+      "reason": "Explicit structural family.",
+      "requested_value": {
+        "family": "comb"
+      },
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": true
+    },
+    {
+      "field": "seed",
+      "value": 6451,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "user",
+      "evidence": "random seed 6451",
+      "reason": "Reproducibility requirement.",
+      "requested_value": 6451,
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "count",
+      "value": 1,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "power_factor",
+      "value": 0.95,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "pv_ratio",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.tie_count",
+      "value": 0,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "scenario.load_shape",
+      "value": "heterogeneous",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.mode",
+      "value": "balanced",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.load_phase_weights",
+      "value": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "phase_design.pv_phase_weights",
+      "value": null,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "equipment_design.mode",
+      "value": "auto",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_min",
+      "value": 0.05,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "segment_km_max",
+      "value": 0.25,
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    },
+    {
+      "field": "repair_policy.strategy",
+      "value": "fixed",
+      "purposes": [],
+      "association_basis": "Engineering field-to-purpose mapping, not an additional user requirement",
+      "origin": "default",
+      "evidence": "",
+      "reason": "Compiler-resolved default or derived value; no explicit assignment.",
+      "effective_value_observed_in_plan": true,
+      "compiler_adjusted": false
+    }
+  ]
+}

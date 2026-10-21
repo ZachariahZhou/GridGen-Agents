@@ -1,0 +1,12 @@
+{
+  "id": "line_construction_3",
+  "family": "line_construction",
+  "variant": 3,
+  "n_buses": 79,
+  "domain": "hierarchical",
+  "seed": 6558,
+  "request": "Generate one 79-bus rural MV-transformer-LV-customer feeder, including all voltage layers in that bus count, with total customer load 240 kW and 4 distribution transformers. Prepare it for line installation research with 10 kV MV and 0.4 kV LV. Use ducted underground cables on all LV lines, with documented conductor parameters and ratings. Deliver one physical case, not an equipment optimization. Use random seed 6558. Explain inferred model choices.",
+  "purposes": [
+    "line_construction"
+  ]
+}

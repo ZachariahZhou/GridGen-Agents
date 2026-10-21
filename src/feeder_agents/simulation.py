@@ -186,6 +186,11 @@ def _simulate_with_engine(master: Path, engine) -> dict:
     from .solver_accounting import record_ac_solve
     record_ac_solve('opendss')
     engine.Text.Command(f'Compile "{Path(master).resolve()}"')
+    return _extract_engine_result(engine)
+
+
+def _extract_engine_result(engine) -> dict:
+    """Read the current solved circuit without changing time or performing a solve."""
     converged = bool(engine.Solution.Converged())
     voltages = {}
     bus_bases = {}
@@ -210,11 +215,13 @@ def _simulate_with_engine(master: Path, engine) -> dict:
             if abs(positive) > 1e-9:
                 vuf[bus] = 100*abs(negative)/abs(positive)
     currents = {}
+    line_ratings = {}
     phase_currents, terminal_phase_currents = {}, {}
     line_terminal_mva = {}
     line_open_status = {}
     line_phase_open_status = {}
     for line in engine.Lines:
+        line_ratings[line.Name()] = line.NormAmps()
         line_phase_open_status[line.Name()] = {
             f'terminal_{terminal}': [bool(engine.CktElement.IsOpen(terminal, phase))
                                     for phase in range(1, engine.CktElement.NumConductors()+1)]
@@ -293,6 +300,7 @@ def _simulate_with_engine(master: Path, engine) -> dict:
         'load_element_kw': load_element_kw, 'generation_element_kw': generation_element_kw,
         'load_element_kvar': load_element_kvar, 'generation_element_kvar': generation_element_kvar,
         'bus_voltage_pu': voltages, 'line_current_a': currents, 'line_terminal_mva': line_terminal_mva,
+        'line_normamps': line_ratings,
         'line_open_status': line_open_status,
         'line_phase_open_status': line_phase_open_status,
         'min_voltage_pu': min(flat_v, default=0), 'max_voltage_pu': max(flat_v, default=0),

@@ -1,0 +1,12 @@
+{
+  "id": "pv_integration_2",
+  "family": "pv_integration",
+  "variant": 2,
+  "n_buses": 37,
+  "domain": "distribution",
+  "seed": 6272,
+  "request": "Generate one 37-bus 10 kV urban feeder with total load 420 kW. Compare PV integration effects on voltage and reverse flow. Choose three useful PV capacity levels including an export case. Freeze demand and the physical network. Use random seed 6272. Explain inferred model choices.",
+  "purposes": [
+    "pv_integration"
+  ]
+}

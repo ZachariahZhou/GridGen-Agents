@@ -14,6 +14,7 @@ from .generation import generate_feeder
 from .schemas import ExperimentSpec, Feeder, StudyPlan
 from .workflow import run_experiment, _runtime_fingerprint
 from .rules import data, load_rules
+from .research_metrics import research_measurements
 
 
 def build_study_plan(research_question, base_parameters, pv_ratios, load_scales):
@@ -106,6 +107,7 @@ def _execute_study(plan,root,workers,configuration_hash):
             if sample.get('model_hash'):
                 final=Feeder.model_validate_json((folder/'feeder.json').read_text())
                 metric=json.loads((folder/'simulation.json').read_text())
+                metric=research_measurements(metric)
                 consistent=network_fingerprint(final)==network_fingerprint(base) and final.loads==variants[pair].loads
                 if not consistent:
                     raise ValueError('Paired invariant violation: network or requested loads changed')
@@ -120,6 +122,8 @@ def _execute_study(plan,root,workers,configuration_hash):
                  'operational_pass':sample['operational_pass'],'solver_converged':sample['solver_converged'],
                  'min_voltage_pu':metric.get('min_voltage_pu'),'max_voltage_pu':metric.get('max_voltage_pu'),
                  'delta_min_voltage_from_base':delta,'loss_kw':metric.get('loss_kw'),
+                 'max_vuf_percent':metric.get('max_vuf_percent'),
+                 'max_loading_ratio':metric.get('max_loading_ratio'),
                  'load_kw':metric.get('load_kw'),'generation_kw':metric.get('generation_kw'),
                  'source_kw':metric.get('source_kw'),'error':sample.get('error'),
                  'relative_path':f'experiments/{experiment_id}/{sample["sample_id"]}'}
@@ -152,6 +156,58 @@ def _execute_study(plan,root,workers,configuration_hash):
     atomic_json(root/'progress.json',{'status':'completed','completed_combinations':len(combinations),
                 'total_combinations':len(combinations)})
     return result
+
+
+def read_verified_study(root):
+    """Rebuild paired evidence from hash-checked models, never summary text."""
+    from .workflow import read_verified_experiment
+    root=Path(root).resolve()
+    manifest=json.loads((root/'manifest.json').read_text())
+    checksum=manifest.pop('configuration_hash')
+    if digest(manifest)!=checksum:
+        raise ValueError('Study manifest hash mismatch')
+    plan=StudyPlan.model_validate(manifest['plan'])
+    if json.loads((root/'plan.json').read_text())!=plan.model_dump():
+        raise ValueError('Study plan does not match manifest')
+    baseline=read_verified_experiment(root/'experiments/base')
+    if baseline['specification']!=plan.base_spec.model_dump():
+        raise ValueError('Study baseline specification mismatch')
+    bases={s['sample_id']:Feeder.model_validate_json((root/'experiments/base'/s['sample_id']/'feeder.json').read_text())
+           for s in baseline['samples']}
+    rows=[]
+    for index,(pv,scale) in enumerate(itertools.product(plan.pv_ratios,plan.load_scales)):
+        name=f'variant_{index:03d}'
+        folder=root/'experiments'/name
+        verified=read_verified_experiment(folder)
+        expected=plan.base_spec.model_dump()
+        expected.update(total_kw_min=plan.base_spec.total_kw_min*scale,
+                        total_kw_max=plan.base_spec.total_kw_max*scale,pv_ratio=pv/scale)
+        if verified['specification']!=ExperimentSpec.model_validate(expected).model_dump():
+            raise ValueError('Study variant specification mismatch')
+        for sample in verified['samples']:
+            sid=sample['sample_id'];base=bases[sid]
+            consistent=False;metric={}
+            if sample.get('model_hash'):
+                final=Feeder.model_validate_json((folder/sid/'feeder.json').read_text())
+                expected_model=make_variant(base,pv,scale)
+                consistent=(network_fingerprint(final)==network_fingerprint(base)
+                    and final.loads==expected_model.loads and final.total_kw==expected_model.total_kw)
+                if not consistent:
+                    raise ValueError('Paired invariant violation in saved model')
+                metric=research_measurements(json.loads((folder/sid/'simulation.json').read_text()))
+            rows.append(dict(sample_id=sid,base_case_id=f'base/{sid}',experiment_id=name,
+                pv_capacity_ratio=pv,load_scale=scale,effective_pv_ratio=pv/scale,
+                paired_verified=consistent,accepted=bool(sample['accepted'] and consistent),
+                operational_pass=sample['operational_pass'],
+                **{key:metric.get(key) for key in ('min_voltage_pu','max_voltage_pu','loss_kw','max_vuf_percent','max_loading_ratio','source_kw')}))
+    accepted=sum(r['accepted'] for r in rows)
+    paired=sum(r['paired_verified'] for r in rows)
+    return dict(study_id=root.name,directory=str(root),configuration_hash=checksum,
+        attempted=len(rows),accepted=accepted,failed_or_unaccepted=len(rows)-accepted,
+        paired_verified=paired,base_cases=len(bases),variant_count=len(rows),samples=rows,
+        verified_report=f'Paired study: {accepted}/{len(rows)} accepted cases; {paired}/{len(rows)} verified factor transformations. '
+            'Topology, geometry, equipment and phase connections are frozen. PV ratios use original unscaled baseline demand. '
+            'Acceptance follows the declared operating mode; measurements do not establish controller performance.')
 
 
 def _render_index(root,result):

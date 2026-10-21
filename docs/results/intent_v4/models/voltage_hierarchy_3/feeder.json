@@ -1,0 +1,5989 @@
+{
+  "phase_mode": "unbalanced",
+  "seed": 3845569022,
+  "voltage_kv": 20.0,
+  "frequency_hz": 50,
+  "source_bus": "source",
+  "total_kw": 240.0,
+  "buses": [
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "source",
+      "x_km": 0.0,
+      "y_km": 0.0,
+      "voltage_kv": 20.0,
+      "role": "source",
+      "transformer_id": null,
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b1",
+      "x_km": 0.13649847577794114,
+      "y_km": -6.288133982669118e-05,
+      "voltage_kv": 20.0,
+      "role": "mv_tap",
+      "transformer_id": null,
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b2",
+      "x_km": 0.1374791925388927,
+      "y_km": -0.28054312765715445,
+      "voltage_kv": 20.0,
+      "role": "mv_tap",
+      "transformer_id": null,
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b3",
+      "x_km": 9.24253323023776e-06,
+      "y_km": -0.28200760507400857,
+      "voltage_kv": 20.0,
+      "role": "mv_tap",
+      "transformer_id": null,
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "b4",
+      "x_km": -0.2529544578068644,
+      "y_km": -0.2808070313798852,
+      "voltage_kv": 20.0,
+      "role": "mv_tap",
+      "transformer_id": null,
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_1",
+      "x_km": 0.13749847577794114,
+      "y_km": 0.0009371186601733088,
+      "voltage_kv": 0.4,
+      "role": "lv_bus",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_1_branch_1",
+      "x_km": 0.1306283052536671,
+      "y_km": -0.025398903602779507,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_1",
+      "x_km": 0.13718762596208114,
+      "y_km": -0.02697000839410069,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_2",
+      "x_km": 0.14245305631528957,
+      "y_km": -0.02849066068235443,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_3",
+      "x_km": 0.14872076397466416,
+      "y_km": -0.03020089437518859,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_4",
+      "x_km": 0.1544299331479325,
+      "y_km": -0.031358376115711815,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_5",
+      "x_km": 0.1641084371072577,
+      "y_km": -0.034297415274855185,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_6",
+      "x_km": 0.16991287874401997,
+      "y_km": -0.03582695723276281,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_7",
+      "x_km": 0.18434796831542397,
+      "y_km": -0.03777476906992973,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_8",
+      "x_km": 0.19320993146287294,
+      "y_km": -0.040241681198289615,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_9",
+      "x_km": 0.20257835888448023,
+      "y_km": -0.04293544372851119,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_10",
+      "x_km": 0.21041548261007684,
+      "y_km": -0.04488773516429012,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_11",
+      "x_km": 0.21698934579627271,
+      "y_km": -0.046835575540862755,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_12",
+      "x_km": 0.22648606802191018,
+      "y_km": -0.048620298667888404,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_13",
+      "x_km": 0.23966316236950214,
+      "y_km": -0.05203287579210587,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_1_branch_2",
+      "x_km": 0.12539683177951752,
+      "y_km": -0.04874737981891493,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_14",
+      "x_km": 0.11329639881998525,
+      "y_km": -0.04603696117986645,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_15",
+      "x_km": 0.09988783992767855,
+      "y_km": -0.043333143540643715,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_16",
+      "x_km": 0.0867116249538648,
+      "y_km": -0.039625784153038655,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_17",
+      "x_km": 0.07480269086682274,
+      "y_km": -0.03799873120437053,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_18",
+      "x_km": 0.06958502394505564,
+      "y_km": -0.03755576634130718,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_19",
+      "x_km": 0.06298778122250231,
+      "y_km": -0.0371140839429958,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_20",
+      "x_km": 0.050425471244161475,
+      "y_km": -0.03239793298727168,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_21",
+      "x_km": 0.04479551618591725,
+      "y_km": -0.03115968830042492,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_22",
+      "x_km": 0.03962765195998113,
+      "y_km": -0.030680844511889082,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_23",
+      "x_km": 0.030755963553046408,
+      "y_km": -0.028551821810903176,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_24",
+      "x_km": 0.01905416381808142,
+      "y_km": -0.02555120311620515,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_1",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_2",
+      "x_km": 0.1384791925388927,
+      "y_km": -0.27954312765715444,
+      "voltage_kv": 0.4,
+      "role": "lv_bus",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_2_branch_1",
+      "x_km": 0.12395743569585406,
+      "y_km": -0.25940187218894917,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_25",
+      "x_km": 0.11791192389942669,
+      "y_km": -0.26262982322818734,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_26",
+      "x_km": 0.1092758831740238,
+      "y_km": -0.26770885548659773,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_27",
+      "x_km": 0.10441409459217897,
+      "y_km": -0.2722592805829255,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_28",
+      "x_km": 0.09791009298050336,
+      "y_km": -0.27739961003862057,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_29",
+      "x_km": 0.09092131891556375,
+      "y_km": -0.28131704922111633,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_30",
+      "x_km": 0.08353206548306558,
+      "y_km": -0.28530870710928435,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_31",
+      "x_km": 0.07897805085080098,
+      "y_km": -0.2897756408447852,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_32",
+      "x_km": 0.06729006917193053,
+      "y_km": -0.29685280313260304,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_2_branch_2",
+      "x_km": 0.1094318278296627,
+      "y_km": -0.23380414428019236,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_33",
+      "x_km": 0.11992544035364532,
+      "y_km": -0.22705108631626986,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_34",
+      "x_km": 0.1286895010487491,
+      "y_km": -0.22151326879945704,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_35",
+      "x_km": 0.14075335718000964,
+      "y_km": -0.21463529002352352,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_36",
+      "x_km": 0.14551671887961018,
+      "y_km": -0.21284571389859722,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_2",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_3",
+      "x_km": 0.0010092425332302378,
+      "y_km": -0.28100760507400857,
+      "voltage_kv": 0.4,
+      "role": "lv_bus",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_3_branch_1",
+      "x_km": -0.019027690544502082,
+      "y_km": -0.3038234095651757,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_37",
+      "x_km": -0.012341650466619895,
+      "y_km": -0.3113183479556522,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_38",
+      "x_km": -0.0023623849588002115,
+      "y_km": -0.32165128476953153,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_39",
+      "x_km": 0.002683428814107567,
+      "y_km": -0.3260303700799579,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_40",
+      "x_km": 0.008059672103153212,
+      "y_km": -0.3314858851463408,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_41",
+      "x_km": 0.01497856685369896,
+      "y_km": -0.337358166594398,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_3_branch_2",
+      "x_km": -0.029131943994600347,
+      "y_km": -0.3340561976281722,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_42",
+      "x_km": -0.03832686188715262,
+      "y_km": -0.33137200183471477,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_43",
+      "x_km": -0.04943969339496763,
+      "y_km": -0.3256963314269986,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_44",
+      "x_km": -0.05987619152662425,
+      "y_km": -0.3204943136474774,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_45",
+      "x_km": -0.07230063497901675,
+      "y_km": -0.3151451752559194,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_46",
+      "x_km": -0.08565776527499615,
+      "y_km": -0.31199640143303037,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_47",
+      "x_km": -0.09192658386619776,
+      "y_km": -0.3097462044787848,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_48",
+      "x_km": -0.1027746214305787,
+      "y_km": -0.3043399953086041,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_49",
+      "x_km": -0.11076960980874022,
+      "y_km": -0.30023613044611225,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_50",
+      "x_km": -0.11741260925318955,
+      "y_km": -0.29709286841260907,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_51",
+      "x_km": -0.1293735293240503,
+      "y_km": -0.2922951998685764,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_52",
+      "x_km": -0.14306153427506352,
+      "y_km": -0.2869649408052931,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_53",
+      "x_km": -0.1557571437847802,
+      "y_km": -0.28092294264449974,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_3",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_4",
+      "x_km": -0.2519544578068644,
+      "y_km": -0.2798070313798852,
+      "voltage_kv": 0.4,
+      "role": "lv_bus",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_4_branch_1",
+      "x_km": -0.24120348190878396,
+      "y_km": -0.32047593962055715,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_54",
+      "x_km": -0.23483834735616999,
+      "y_km": -0.31880468270293616,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_55",
+      "x_km": -0.22488437880925366,
+      "y_km": -0.3170074353622231,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_56",
+      "x_km": -0.2160899965505307,
+      "y_km": -0.31529200317487,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_57",
+      "x_km": -0.204448556949333,
+      "y_km": -0.31099176307850035,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_58",
+      "x_km": -0.1906322041743034,
+      "y_km": -0.3077241618248525,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_4_branch_2",
+      "x_km": -0.23004241583855345,
+      "y_km": -0.34588282141361687,
+      "voltage_kv": 0.4,
+      "role": "lv_branch",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_59",
+      "x_km": -0.23779708300535363,
+      "y_km": -0.34902862961170245,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_60",
+      "x_km": -0.2502823089669711,
+      "y_km": -0.356119698405686,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_61",
+      "x_km": -0.2610739475590444,
+      "y_km": -0.361131634670678,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "user_62",
+      "x_km": -0.26616576289268573,
+      "y_km": -0.3636002892489145,
+      "voltage_kv": 0.4,
+      "role": "customer",
+      "transformer_id": "tx_4",
+      "region_id": null
+    }
+  ],
+  "lines": [
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l1",
+      "bus1": "source",
+      "bus2": "b1",
+      "length_km": 0.136498490261849,
+      "conductor": "epri_ckt5_359138f7eebe",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l2",
+      "bus1": "b1",
+      "bus2": "b2",
+      "length_km": 0.28048196088089883,
+      "conductor": "epri_j1_8a38905257cd",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l3",
+      "bus1": "b2",
+      "bus2": "b3",
+      "length_km": 0.13747775037679302,
+      "conductor": "epri_j1_0af43d561989",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "l4",
+      "bus1": "b3",
+      "bus2": "b4",
+      "length_km": 0.2529665493043462,
+      "conductor": "epri_ckt5_1bbc7ee84b8b",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_1_1",
+      "bus1": "lv_1",
+      "bus2": "lv_1_branch_1",
+      "length_km": 0.027217371505480658,
+      "conductor": "nexans_abc_4x120_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_1",
+      "bus1": "lv_1_branch_1",
+      "bus2": "user_1",
+      "length_km": 0.006744854217931029,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_2",
+      "bus1": "user_1",
+      "bus2": "user_2",
+      "length_km": 0.005480614945994638,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_3",
+      "bus1": "user_2",
+      "bus2": "user_3",
+      "length_km": 0.0064968498972569795,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_4",
+      "bus1": "user_3",
+      "bus2": "user_4",
+      "length_km": 0.005825322019308641,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_5",
+      "bus1": "user_4",
+      "bus2": "user_5",
+      "length_km": 0.010114909296165344,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_6",
+      "bus1": "user_5",
+      "bus2": "user_6",
+      "length_km": 0.006002586218920919,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_7",
+      "bus1": "user_6",
+      "bus2": "user_7",
+      "length_km": 0.014565911639422502,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_8",
+      "bus1": "user_7",
+      "bus2": "user_8",
+      "length_km": 0.009198915494545682,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_9",
+      "bus1": "user_8",
+      "bus2": "user_9",
+      "length_km": 0.009748014614430419,
+      "conductor": "nexans_abc_4x35_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_10",
+      "bus1": "user_9",
+      "bus2": "user_10",
+      "length_km": 0.00807662987517227,
+      "conductor": "nexans_abc_4x35_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_11",
+      "bus1": "user_10",
+      "bus2": "user_11",
+      "length_km": 0.006856366335270314,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_12",
+      "bus1": "user_11",
+      "bus2": "user_12",
+      "length_km": 0.009662968988414313,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_13",
+      "bus1": "user_12",
+      "bus2": "user_13",
+      "length_km": 0.013611814650298187,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_1_2",
+      "bus1": "lv_1_branch_1",
+      "bus2": "lv_1_branch_2",
+      "length_km": 0.023927382981140503,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_14",
+      "bus1": "lv_1_branch_2",
+      "bus2": "user_14",
+      "length_km": 0.012400276085919874,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_15",
+      "bus1": "user_14",
+      "bus2": "user_15",
+      "length_km": 0.013678453179896813,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_16",
+      "bus1": "user_15",
+      "bus2": "user_16",
+      "length_km": 0.013687846969666823,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_17",
+      "bus1": "user_16",
+      "bus2": "user_17",
+      "length_km": 0.012019567895198298,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_18",
+      "bus1": "user_17",
+      "bus2": "user_18",
+      "length_km": 0.005236436381396354,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_19",
+      "bus1": "user_18",
+      "bus2": "user_19",
+      "length_km": 0.006612011409643891,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_20",
+      "bus1": "user_19",
+      "bus2": "user_20",
+      "length_km": 0.013418409437377418,
+      "conductor": "nexans_abc_4x35_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_21",
+      "bus1": "user_20",
+      "bus2": "user_21",
+      "length_km": 0.005764515926108102,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_22",
+      "bus1": "user_21",
+      "bus2": "user_22",
+      "length_km": 0.005190001159106776,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_23",
+      "bus1": "user_22",
+      "bus2": "user_23",
+      "length_km": 0.00912357346937335,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_24",
+      "bus1": "user_23",
+      "bus2": "user_24",
+      "length_km": 0.012080390291219812,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_2_1",
+      "bus1": "lv_2",
+      "bus2": "lv_2_branch_1",
+      "length_km": 0.024830456976138157,
+      "conductor": "nexans_abc_4x35_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_25",
+      "bus1": "lv_2_branch_1",
+      "bus2": "user_25",
+      "length_km": 0.006853311666082423,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_26",
+      "bus1": "user_25",
+      "bus2": "user_26",
+      "length_km": 0.010018870599662954,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_27",
+      "bus1": "user_26",
+      "bus2": "user_27",
+      "length_km": 0.006659080775290704,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_28",
+      "bus1": "user_27",
+      "bus2": "user_28",
+      "length_km": 0.008290055722235255,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_29",
+      "bus1": "user_28",
+      "bus2": "user_29",
+      "length_km": 0.008011822057392797,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_30",
+      "bus1": "user_29",
+      "bus2": "user_30",
+      "length_km": 0.008398475991860681,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_31",
+      "bus1": "user_30",
+      "bus2": "user_31",
+      "length_km": 0.006379070956513619,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_32",
+      "bus1": "user_31",
+      "bus2": "user_32",
+      "length_km": 0.013663643063755827,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_2_2",
+      "bus1": "lv_2_branch_1",
+      "bus2": "lv_2_branch_2",
+      "length_km": 0.029431903743609704,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_33",
+      "bus1": "lv_2_branch_2",
+      "bus2": "user_33",
+      "length_km": 0.012478769797843936,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_34",
+      "bus1": "user_33",
+      "bus2": "user_34",
+      "length_km": 0.010367072041660631,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_35",
+      "bus1": "user_34",
+      "bus2": "user_35",
+      "length_km": 0.01388680009209985,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_36",
+      "bus1": "user_35",
+      "bus2": "user_36",
+      "length_km": 0.0050884376175922095,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_3_1",
+      "bus1": "lv_3",
+      "bus2": "lv_3_branch_1",
+      "length_km": 0.030365105330637084,
+      "conductor": "nexans_abc_4x95_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_37",
+      "bus1": "lv_3_branch_1",
+      "bus2": "user_37",
+      "length_km": 0.010043765897315902,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_38",
+      "bus1": "user_37",
+      "bus2": "user_38",
+      "length_km": 0.014365073034105412,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_39",
+      "bus1": "user_38",
+      "bus2": "user_39",
+      "length_km": 0.006681064644714754,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_40",
+      "bus1": "user_39",
+      "bus2": "user_40",
+      "length_km": 0.007659414895573887,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_41",
+      "bus1": "user_40",
+      "bus2": "user_41",
+      "length_km": 0.009074954213346,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_3_2",
+      "bus1": "lv_3_branch_1",
+      "bus2": "lv_3_branch_2",
+      "length_km": 0.03187659661641888,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_42",
+      "bus1": "lv_3_branch_2",
+      "bus2": "user_42",
+      "length_km": 0.009578696263500181,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_43",
+      "bus1": "user_42",
+      "bus2": "user_43",
+      "length_km": 0.012478311532339255,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_44",
+      "bus1": "user_43",
+      "bus2": "user_44",
+      "length_km": 0.011661109819846784,
+      "conductor": "nexans_abc_4x70_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_45",
+      "bus1": "user_44",
+      "bus2": "user_45",
+      "length_km": 0.013527012849618283,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_46",
+      "bus1": "user_45",
+      "bus2": "user_46",
+      "length_km": 0.013723254217986418,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_47",
+      "bus1": "user_46",
+      "bus2": "user_47",
+      "length_km": 0.0066604408909839465,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_48",
+      "bus1": "user_47",
+      "bus2": "user_48",
+      "length_km": 0.012120520475209215,
+      "conductor": "nexans_abc_4x50_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_49",
+      "bus1": "user_48",
+      "bus2": "user_49",
+      "length_km": 0.008986742790162247,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_50",
+      "bus1": "user_49",
+      "bus2": "user_50",
+      "length_km": 0.007349118166842658,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_51",
+      "bus1": "user_50",
+      "bus2": "user_51",
+      "length_km": 0.012887250769652935,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_52",
+      "bus1": "user_51",
+      "bus2": "user_52",
+      "length_km": 0.014689218536759384,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_53",
+      "bus1": "user_52",
+      "bus2": "user_53",
+      "length_km": 0.014060022851981394,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_4_1",
+      "bus1": "lv_4",
+      "bus2": "lv_4_branch_1",
+      "length_km": 0.042065943234988794,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_54",
+      "bus1": "lv_4_branch_1",
+      "bus2": "user_54",
+      "length_km": 0.00658088425347054,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_55",
+      "bus1": "user_54",
+      "bus2": "user_55",
+      "length_km": 0.010114919072177472,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_56",
+      "bus1": "user_55",
+      "bus2": "user_56",
+      "length_km": 0.008960126500331799,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_57",
+      "bus1": "user_56",
+      "bus2": "user_57",
+      "length_km": 0.012410285285792558,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_58",
+      "bus1": "user_57",
+      "bus2": "user_58",
+      "length_km": 0.014197493509662505,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "lv_main_4_2",
+      "bus1": "lv_4_branch_1",
+      "bus2": "lv_4_branch_2",
+      "length_km": 0.027750297985257008,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_59",
+      "bus1": "lv_4_branch_2",
+      "bus2": "user_59",
+      "length_km": 0.008368450996868601,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_60",
+      "bus1": "user_59",
+      "bus2": "user_60",
+      "length_km": 0.014358416484893295,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_61",
+      "bus1": "user_60",
+      "bus2": "user_61",
+      "length_km": 0.011898696089331254,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    },
+    {
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "id": "service_62",
+      "bus1": "user_61",
+      "bus2": "user_62",
+      "length_km": 0.005658695858460055,
+      "conductor": "nexans_abc_4x25_p123",
+      "construction": "overhead"
+    }
+  ],
+  "loads": [
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_1",
+      "bus": "user_1",
+      "kw": 2.5412556702762945,
+      "kvar": 0.8352703460154761,
+      "pv_kw": 0.7623767010828884,
+      "contract_kva": 2.675005968711889,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.5412556702762945,
+          "kvar": 0.8352703460154761,
+          "pv_kw": 0.7623767010828884
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_2",
+      "bus": "user_2",
+      "kw": 2.95392838057964,
+      "kvar": 0.9709093065332675,
+      "pv_kw": 0.886178514173892,
+      "contract_kva": 3.1093982953469896,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.95392838057964,
+          "kvar": 0.9709093065332675,
+          "pv_kw": 0.886178514173892
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_3",
+      "bus": "user_3",
+      "kw": 3.7791753704880495,
+      "kvar": 1.2421548749628635,
+      "pv_kw": 1.133752611146415,
+      "contract_kva": 3.9780793373558416,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.7791753704880495,
+          "kvar": 1.2421548749628635,
+          "pv_kw": 1.133752611146415
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_4",
+      "bus": "user_4",
+      "kw": 3.9911827473464574,
+      "kvar": 1.3118383299168872,
+      "pv_kw": 1.1973548242039371,
+      "contract_kva": 4.201244997206797,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.9911827473464574,
+          "kvar": 1.3118383299168872,
+          "pv_kw": 1.1973548242039371
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_5",
+      "bus": "user_5",
+      "kw": 4.406253124175392,
+      "kvar": 1.4482653653111592,
+      "pv_kw": 1.3218759372526176,
+      "contract_kva": 4.638161183342518,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 4.406253124175392,
+          "kvar": 1.4482653653111592,
+          "pv_kw": 1.3218759372526176
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_6",
+      "bus": "user_6",
+      "kw": 4.985886897498141,
+      "kvar": 1.638781773427195,
+      "pv_kw": 1.4957660692494423,
+      "contract_kva": 5.248301997366465,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 4.985886897498141,
+          "kvar": 1.638781773427195,
+          "pv_kw": 1.4957660692494423
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_7",
+      "bus": "user_7",
+      "kw": 6.568066002371011,
+      "kvar": 2.158818896745029,
+      "pv_kw": 1.9704198007113032,
+      "contract_kva": 6.913753686706327,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 6.568066002371011,
+          "kvar": 2.158818896745029,
+          "pv_kw": 1.9704198007113032
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_8",
+      "bus": "user_8",
+      "kw": 3.2508051598635515,
+      "kvar": 1.0684879850805828,
+      "pv_kw": 0.9752415479590654,
+      "contract_kva": 3.4219001682774226,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.2508051598635515,
+          "kvar": 1.0684879850805828,
+          "pv_kw": 0.9752415479590654
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_9",
+      "bus": "user_9",
+      "kw": 4.163968266456423,
+      "kvar": 1.3686301836534116,
+      "pv_kw": 1.249190479936927,
+      "contract_kva": 4.383124491006761,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.163968266456423,
+          "kvar": 1.3686301836534116,
+          "pv_kw": 1.249190479936927
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_10",
+      "bus": "user_10",
+      "kw": 3.426399479619938,
+      "kvar": 1.126203046944202,
+      "pv_kw": 1.0279198438859813,
+      "contract_kva": 3.606736294336777,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.426399479619938,
+          "kvar": 1.126203046944202,
+          "pv_kw": 1.0279198438859813
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_11",
+      "bus": "user_11",
+      "kw": 4.835274834912926,
+      "kvar": 1.5892779824072307,
+      "pv_kw": 1.4505824504738778,
+      "contract_kva": 5.08976298411887,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 4.835274834912926,
+          "kvar": 1.5892779824072307,
+          "pv_kw": 1.4505824504738778
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_12",
+      "bus": "user_12",
+      "kw": 3.7476444990969795,
+      "kvar": 1.2317911787141798,
+      "pv_kw": 1.124293349729094,
+      "contract_kva": 3.944888946417873,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.7476444990969795,
+          "kvar": 1.2317911787141798,
+          "pv_kw": 1.124293349729094
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_13",
+      "bus": "user_13",
+      "kw": 5.590393948081,
+      "kvar": 1.8374736324223357,
+      "pv_kw": 1.6771181844243,
+      "contract_kva": 5.884625208506316,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 5.590393948081,
+          "kvar": 1.8374736324223357,
+          "pv_kw": 1.6771181844243
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_14",
+      "bus": "user_14",
+      "kw": 4.37964920560026,
+      "kvar": 1.4395210801400407,
+      "pv_kw": 1.313894761680078,
+      "contract_kva": 4.61015705852659,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.37964920560026,
+          "kvar": 1.4395210801400407,
+          "pv_kw": 1.313894761680078
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_15",
+      "bus": "user_15",
+      "kw": 4.396251774279815,
+      "kvar": 1.4449780805701506,
+      "pv_kw": 1.3188755322839445,
+      "contract_kva": 4.627633446610331,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 4.396251774279815,
+          "kvar": 1.4449780805701506,
+          "pv_kw": 1.3188755322839445
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_16",
+      "bus": "user_16",
+      "kw": 3.972459901964922,
+      "kvar": 1.305684428236255,
+      "pv_kw": 1.1917379705894766,
+      "contract_kva": 4.181536738910444,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.972459901964922,
+          "kvar": 1.305684428236255,
+          "pv_kw": 1.1917379705894766
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_17",
+      "bus": "user_17",
+      "kw": 5.245395905090931,
+      "kvar": 1.724078259373686,
+      "pv_kw": 1.5736187715272794,
+      "contract_kva": 5.521469373779928,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 5.245395905090931,
+          "kvar": 1.724078259373686,
+          "pv_kw": 1.5736187715272794
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_18",
+      "bus": "user_18",
+      "kw": 3.7163340482418246,
+      "kvar": 1.2214999311921064,
+      "pv_kw": 1.1149002144725473,
+      "contract_kva": 3.9119305770966575,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.7163340482418246,
+          "kvar": 1.2214999311921064,
+          "pv_kw": 1.1149002144725473
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_19",
+      "bus": "user_19",
+      "kw": 4.060619825909283,
+      "kvar": 1.334661193950544,
+      "pv_kw": 1.218185947772785,
+      "contract_kva": 4.274336658851877,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 4.060619825909283,
+          "kvar": 1.334661193950544,
+          "pv_kw": 1.218185947772785
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_20",
+      "bus": "user_20",
+      "kw": 4.226112239808362,
+      "kvar": 1.3890559199268528,
+      "pv_kw": 1.2678336719425085,
+      "contract_kva": 4.448539199798276,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 4.226112239808362,
+          "kvar": 1.3890559199268528,
+          "pv_kw": 1.2678336719425085
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_21",
+      "bus": "user_21",
+      "kw": 5.158908064566891,
+      "kvar": 1.6956510809021896,
+      "pv_kw": 1.5476724193700673,
+      "contract_kva": 5.430429541649359,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 5.158908064566891,
+          "kvar": 1.6956510809021896,
+          "pv_kw": 1.5476724193700673
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_22",
+      "bus": "user_22",
+      "kw": 3.263101602775174,
+      "kvar": 1.0725296304158725,
+      "pv_kw": 0.9789304808325522,
+      "contract_kva": 3.43484379239492,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.263101602775174,
+          "kvar": 1.0725296304158725,
+          "pv_kw": 0.9789304808325522
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_23",
+      "bus": "user_23",
+      "kw": 4.812088808663291,
+      "kvar": 1.5816571041167158,
+      "pv_kw": 1.4436266425989872,
+      "contract_kva": 5.065356640698202,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 4.812088808663291,
+          "kvar": 1.5816571041167158,
+          "pv_kw": 1.4436266425989872
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_24",
+      "bus": "user_24",
+      "kw": 3.1259958846262053,
+      "kvar": 1.0274651601311733,
+      "pv_kw": 0.9377987653878616,
+      "contract_kva": 3.2905219838170585,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.1259958846262053,
+          "kvar": 1.0274651601311733,
+          "pv_kw": 0.9377987653878616
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_25",
+      "bus": "user_25",
+      "kw": 2.5184988987063117,
+      "kvar": 0.8277905569152365,
+      "pv_kw": 0.7555496696118935,
+      "contract_kva": 2.6510514723224334,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.5184988987063117,
+          "kvar": 0.8277905569152365,
+          "pv_kw": 0.7555496696118935
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_26",
+      "bus": "user_26",
+      "kw": 2.80948720204506,
+      "kvar": 0.9234337870156486,
+      "pv_kw": 0.842846160613518,
+      "contract_kva": 2.957354949521116,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.80948720204506,
+          "kvar": 0.9234337870156486,
+          "pv_kw": 0.842846160613518
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_27",
+      "bus": "user_27",
+      "kw": 7.725264794431004,
+      "kvar": 2.539171746227329,
+      "pv_kw": 2.317579438329301,
+      "contract_kva": 8.131857678348425,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 7.725264794431004,
+          "kvar": 2.539171746227329,
+          "pv_kw": 2.317579438329301
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_28",
+      "bus": "user_28",
+      "kw": 5.132624210655421,
+      "kvar": 1.687011995898646,
+      "pv_kw": 1.5397872631966263,
+      "contract_kva": 5.402762327005706,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 5.132624210655421,
+          "kvar": 1.687011995898646,
+          "pv_kw": 1.5397872631966263
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_29",
+      "bus": "user_29",
+      "kw": 3.354038107779546,
+      "kvar": 1.1024190141913275,
+      "pv_kw": 1.0062114323338638,
+      "contract_kva": 3.5305664292416274,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.354038107779546,
+          "kvar": 1.1024190141913275,
+          "pv_kw": 1.0062114323338638
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_30",
+      "bus": "user_30",
+      "kw": 3.3370785470860826,
+      "kvar": 1.09684467616057,
+      "pv_kw": 1.0011235641258247,
+      "contract_kva": 3.5127142600906134,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.3370785470860826,
+          "kvar": 1.09684467616057,
+          "pv_kw": 1.0011235641258247
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_31",
+      "bus": "user_31",
+      "kw": 3.1890008264437557,
+      "kvar": 1.048173883054321,
+      "pv_kw": 0.9567002479331267,
+      "contract_kva": 3.3568429752039535,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.1890008264437557,
+          "kvar": 1.048173883054321,
+          "pv_kw": 0.9567002479331267
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_32",
+      "bus": "user_32",
+      "kw": 2.2645711786915834,
+      "kvar": 0.7443285514820867,
+      "pv_kw": 0.679371353607475,
+      "contract_kva": 2.3837591354648247,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.2645711786915834,
+          "kvar": 0.7443285514820867,
+          "pv_kw": 0.679371353607475
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_33",
+      "bus": "user_33",
+      "kw": 3.7722001299848804,
+      "kvar": 1.239862224279672,
+      "pv_kw": 1.131660038995464,
+      "contract_kva": 3.9707369789314533,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.7722001299848804,
+          "kvar": 1.239862224279672,
+          "pv_kw": 1.131660038995464
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_34",
+      "bus": "user_34",
+      "kw": 2.583829246019356,
+      "kvar": 0.8492636036628489,
+      "pv_kw": 0.7751487738058068,
+      "contract_kva": 2.7198202589677436,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.583829246019356,
+          "kvar": 0.8492636036628489,
+          "pv_kw": 0.7751487738058068
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_35",
+      "bus": "user_35",
+      "kw": 5.529493365334479,
+      "kvar": 1.817456578877424,
+      "pv_kw": 1.6588480096003435,
+      "contract_kva": 5.82051933193103,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 5.529493365334479,
+          "kvar": 1.817456578877424,
+          "pv_kw": 1.6588480096003435
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_36",
+      "bus": "user_36",
+      "kw": 3.2804326290099,
+      "kvar": 1.0782260632656646,
+      "pv_kw": 0.98412978870297,
+      "contract_kva": 3.453086977905158,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.2804326290099,
+          "kvar": 1.0782260632656646,
+          "pv_kw": 0.98412978870297
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_37",
+      "bus": "user_37",
+      "kw": 4.355769617259417,
+      "kvar": 1.4316722390141912,
+      "pv_kw": 1.3067308851778252,
+      "contract_kva": 4.585020649746755,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 4.355769617259417,
+          "kvar": 1.4316722390141912,
+          "pv_kw": 1.3067308851778252
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_38",
+      "bus": "user_38",
+      "kw": 5.2660684145610634,
+      "kvar": 1.730872984650678,
+      "pv_kw": 1.579820524368319,
+      "contract_kva": 5.5432299100642775,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 5.2660684145610634,
+          "kvar": 1.730872984650678,
+          "pv_kw": 1.579820524368319
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_39",
+      "bus": "user_39",
+      "kw": 2.373503651965924,
+      "kvar": 0.7801329239851836,
+      "pv_kw": 0.7120510955897771,
+      "contract_kva": 2.498424896806236,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 2.373503651965924,
+          "kvar": 0.7801329239851836,
+          "pv_kw": 0.7120510955897771
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_40",
+      "bus": "user_40",
+      "kw": 2.9564459942084267,
+      "kvar": 0.9717368061160313,
+      "pv_kw": 0.8869337982625279,
+      "contract_kva": 3.112048414956239,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.9564459942084267,
+          "kvar": 0.9717368061160313,
+          "pv_kw": 0.8869337982625279
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_41",
+      "bus": "user_41",
+      "kw": 4.800770045367694,
+      "kvar": 1.577936806531171,
+      "pv_kw": 1.440231013610308,
+      "contract_kva": 5.053442153018625,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.800770045367694,
+          "kvar": 1.577936806531171,
+          "pv_kw": 1.440231013610308
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_42",
+      "bus": "user_42",
+      "kw": 3.874696317392551,
+      "kvar": 1.2735510919220072,
+      "pv_kw": 1.1624088952177654,
+      "contract_kva": 4.078627702518475,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.874696317392551,
+          "kvar": 1.2735510919220072,
+          "pv_kw": 1.1624088952177654
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_43",
+      "bus": "user_43",
+      "kw": 2.951956579990918,
+      "kvar": 0.9702612070211722,
+      "pv_kw": 0.8855869739972754,
+      "contract_kva": 3.107322715779914,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.951956579990918,
+          "kvar": 0.9702612070211722,
+          "pv_kw": 0.8855869739972754
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_44",
+      "bus": "user_44",
+      "kw": 6.450577848086904,
+      "kvar": 2.1202024078850408,
+      "pv_kw": 1.935173354426071,
+      "contract_kva": 6.790081945354636,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 6.450577848086904,
+          "kvar": 2.1202024078850408,
+          "pv_kw": 1.935173354426071
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_45",
+      "bus": "user_45",
+      "kw": 3.4446432586071833,
+      "kvar": 1.1321994871157055,
+      "pv_kw": 1.0333929775821549,
+      "contract_kva": 3.625940272218088,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 3.4446432586071833,
+          "kvar": 1.1321994871157055,
+          "pv_kw": 1.0333929775821549
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_46",
+      "bus": "user_46",
+      "kw": 2.761225323210014,
+      "kvar": 0.9075708745565008,
+      "pv_kw": 0.8283675969630041,
+      "contract_kva": 2.9065529718000147,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.761225323210014,
+          "kvar": 0.9075708745565008,
+          "pv_kw": 0.8283675969630041
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_47",
+      "bus": "user_47",
+      "kw": 4.69021633016974,
+      "kvar": 1.5415995575771326,
+      "pv_kw": 1.407064899050922,
+      "contract_kva": 4.937069821231305,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.69021633016974,
+          "kvar": 1.5415995575771326,
+          "pv_kw": 1.407064899050922
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_48",
+      "bus": "user_48",
+      "kw": 5.374555829967611,
+      "kvar": 1.7665310737067468,
+      "pv_kw": 1.6123667489902833,
+      "contract_kva": 5.65742718943959,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 5.374555829967611,
+          "kvar": 1.7665310737067468,
+          "pv_kw": 1.6123667489902833
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_49",
+      "bus": "user_49",
+      "kw": 3.1324202661250613,
+      "kvar": 1.0295767522154524,
+      "pv_kw": 0.9397260798375183,
+      "contract_kva": 3.2972844906579595,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.1324202661250613,
+          "kvar": 1.0295767522154524,
+          "pv_kw": 0.9397260798375183
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_50",
+      "bus": "user_50",
+      "kw": 3.770283744669677,
+      "kvar": 1.2392323388871664,
+      "pv_kw": 1.1310851234009032,
+      "contract_kva": 3.9687197312312392,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.770283744669677,
+          "kvar": 1.2392323388871664,
+          "pv_kw": 1.1310851234009032
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_51",
+      "bus": "user_51",
+      "kw": 3.0320427647995207,
+      "kvar": 0.9965842630121768,
+      "pv_kw": 0.9096128294398562,
+      "contract_kva": 3.191623962946864,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.0320427647995207,
+          "kvar": 0.9965842630121768,
+          "pv_kw": 0.9096128294398562
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_52",
+      "bus": "user_52",
+      "kw": 2.7489214275475753,
+      "kvar": 0.903526779620478,
+      "pv_kw": 0.8246764282642726,
+      "contract_kva": 2.8936015026816584,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 2.7489214275475753,
+          "kvar": 0.903526779620478,
+          "pv_kw": 0.8246764282642726
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_53",
+      "bus": "user_53",
+      "kw": 4.010023902256124,
+      "kvar": 1.3180311180589075,
+      "pv_kw": 1.2030071706768373,
+      "contract_kva": 4.221077791848552,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 4.010023902256124,
+          "kvar": 1.3180311180589075,
+          "pv_kw": 1.2030071706768373
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_54",
+      "bus": "user_54",
+      "kw": 3.8957804397987226,
+      "kvar": 1.2804811078285614,
+      "pv_kw": 1.1687341319396167,
+      "contract_kva": 4.100821515577603,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.8957804397987226,
+          "kvar": 1.2804811078285614,
+          "pv_kw": 1.1687341319396167
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_55",
+      "bus": "user_55",
+      "kw": 2.6382632727836923,
+      "kvar": 0.867155203041167,
+      "pv_kw": 0.7914789818351077,
+      "contract_kva": 2.7771192345091498,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.6382632727836923,
+          "kvar": 0.867155203041167,
+          "pv_kw": 0.7914789818351077
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_56",
+      "bus": "user_56",
+      "kw": 3.0122788242024505,
+      "kvar": 0.9900881698822206,
+      "pv_kw": 0.9036836472607351,
+      "contract_kva": 3.1708198149499482,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 3.0122788242024505,
+          "kvar": 0.9900881698822206,
+          "pv_kw": 0.9036836472607351
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_57",
+      "bus": "user_57",
+      "kw": 2.59459512140885,
+      "kvar": 0.8528021757817118,
+      "pv_kw": 0.778378536422655,
+      "contract_kva": 2.731152759377737,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 2.59459512140885,
+          "kvar": 0.8528021757817118,
+          "pv_kw": 0.778378536422655
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_58",
+      "bus": "user_58",
+      "kw": 2.7560233063279562,
+      "kvar": 0.9058610542924963,
+      "pv_kw": 0.8268069918983868,
+      "contract_kva": 2.9010771645557436,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.7560233063279562,
+          "kvar": 0.9058610542924963,
+          "pv_kw": 0.8268069918983868
+        }
+      ]
+    },
+    {
+      "phases": [
+        1
+      ],
+      "id": "load_59",
+      "bus": "user_59",
+      "kw": 2.466988558314527,
+      "kvar": 0.8108599267761041,
+      "pv_kw": 0.740096567494358,
+      "contract_kva": 2.5968300613837125,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 1,
+          "kw": 2.466988558314527,
+          "kvar": 0.8108599267761041,
+          "pv_kw": 0.740096567494358
+        }
+      ]
+    },
+    {
+      "phases": [
+        2
+      ],
+      "id": "load_60",
+      "bus": "user_60",
+      "kw": 4.3876675084368655,
+      "kvar": 1.4421565688329434,
+      "pv_kw": 1.3163002525310596,
+      "contract_kva": 4.618597377301964,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 2,
+          "kw": 4.3876675084368655,
+          "kvar": 1.4421565688329434,
+          "pv_kw": 1.3163002525310596
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_61",
+      "bus": "user_61",
+      "kw": 3.755080094486654,
+      "kvar": 1.234235140731307,
+      "pv_kw": 1.126524028345996,
+      "contract_kva": 3.9527158889333203,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 3.755080094486654,
+          "kvar": 1.234235140731307,
+          "pv_kw": 1.126524028345996
+        }
+      ]
+    },
+    {
+      "phases": [
+        3
+      ],
+      "id": "load_62",
+      "bus": "user_62",
+      "kw": 2.4055307795747485,
+      "kvar": 0.7906597317647395,
+      "pv_kw": 0.7216592338724245,
+      "contract_kva": 2.532137662710262,
+      "category": "residential",
+      "phase_powers": [
+        {
+          "phase": 3,
+          "kw": 2.4055307795747485,
+          "kvar": 0.7906597317647395,
+          "pv_kw": 0.7216592338724245
+        }
+      ]
+    }
+  ],
+  "tie_lines": [],
+  "assumptions": [
+    "Target winding voltages and delta/grounded-wye lag connection are design choices; X scales50/60; R/C and percent losses retained. No explicit neutral.",
+    "Synthetic spatial hierarchy; grounded return equivalent; no neutral displacement, time series or protection.",
+    "Normally-open MV ties are physical links; energized topology remains radial. No independent multi-source or restoration guarantee.",
+    "Delta/grounded-wye lag target connection is explicit; it is not claimed as the source transformer vector group.",
+    "Voltage and VUF limits are configurable research acceptance bounds.",
+    "LV equipment profile=nexans_abc; installation=aerial_bundle; sourced products with declared handbook mapping.",
+    "LV matrices are grounded diagonal equivalents of published R/X; two-core services use 2R/2X loop. No explicit neutral displacement or harmonic heating.",
+    "Ampacity uses the selected installation column and recorded environmental conditions; user derating is a multiplier, not a thermal recalculation."
+  ],
+  "design_evidence": {
+    "hierarchical": true,
+    "spec": {
+      "scene": "rural",
+      "voltage_kv": 20,
+      "lv_voltage_kv": 0.4,
+      "transformer_count": 4,
+      "mv_buses": 5,
+      "customer_allocation": "varied",
+      "customer_connection": "distributed_taps",
+      "mv_topology_policy": "branched_v4",
+      "mv_topology": {
+        "family": "branched_network",
+        "branch_count": null,
+        "branching_factor": null,
+        "trunk_fraction": null,
+        "ring_count": null,
+        "terminal_count": null,
+        "local_tie_count": null
+      },
+      "lv_topology": "auto",
+      "lv_branches": 2,
+      "users": 62,
+      "n_buses": 79,
+      "total_kw": 240.0,
+      "power_factor": 0.95,
+      "pv_ratio": 0.3,
+      "phase_weights": [
+        0.34,
+        0.33,
+        0.33
+      ],
+      "mv_segment_km_min": 0.1,
+      "mv_segment_km_max": 0.3,
+      "lv_segment_km_min": 0.02,
+      "lv_segment_km_max": 0.05,
+      "service_km_min": 0.005,
+      "service_km_max": 0.015,
+      "lv_equipment_profile": "auto",
+      "lv_installation": "auto",
+      "lv_installation_decision": {
+        "selected": "aerial_bundle",
+        "reason": "Rural area typically lacks underground conduit infrastructure; aerial bundle is cost-effective and standard for rural distribution.",
+        "factors": [
+          {
+            "criterion": "density",
+            "observation": "Rural scene implies lower building density and dispersed loads.",
+            "origin": "assumption",
+            "evidence": ""
+          },
+          {
+            "criterion": "corridor",
+            "observation": "No explicit underground corridor or duct bank mentioned for rural area.",
+            "origin": "assumption",
+            "evidence": ""
+          },
+          {
+            "criterion": "research_objective",
+            "observation": "MV-LV coordination research benefits from standard rural construction practices.",
+            "origin": "assumption",
+            "evidence": ""
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Standard for rural areas; lower installation cost and easier maintenance."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Not selected due to higher cost and lack of explicit requirement for underground in rural setting."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected due to highest cost and typical absence of duct infrastructure in rural areas."
+          }
+        ],
+        "unknowns": [
+          "Exact soil thermal resistivity for buried options",
+          "Local regulatory requirements for rural LV installation"
+        ]
+      },
+      "lv_regions": [],
+      "lv_ampacity_derating": 1.0,
+      "lv_drop_budget_pu": 0.05,
+      "loading_margin": 0.8,
+      "mv_voltage_min_pu": 0.93,
+      "mv_voltage_max_pu": 1.07,
+      "lv_voltage_min_pu": 0.9,
+      "lv_voltage_max_pu": 1.1,
+      "max_vuf_percent": 2.0,
+      "count": 1,
+      "seed": 6527
+    },
+    "actual_load_phase_kw": {
+      "3": 75.08714468066523,
+      "1": 75.25274178118175,
+      "2": 89.66011353815301
+    },
+    "node_count_formula": "MV+T*(1+B)+U",
+    "mv_initial_design": {
+      "topology_design": {
+        "family": "branched_network",
+        "parameters": {
+          "family": "branched_network",
+          "branch_count": null,
+          "branching_factor": null,
+          "trunk_fraction": null,
+          "ring_count": null,
+          "terminal_count": 1,
+          "local_tie_count": 0
+        },
+        "parent_seed": 3845569022,
+        "operating_topology": "single_source_radial",
+        "physical_cycle_rank": 0,
+        "selection": "explicit",
+        "policy_version": "branched_v4",
+        "construction": {
+          "joint_design": {
+            "terminal_selection": "joint_default",
+            "terminals": 1,
+            "transformers": 4,
+            "preferred_inline_reserve": 2,
+            "inline_transformers": 3,
+            "inline_reserve_met": true,
+            "reserve_override": null,
+            "degree4_target": 0,
+            "degree4_achieved": 0,
+            "degree4_target_met": true,
+            "constructor_edits": 0,
+            "is_llm_feedback": false,
+            "edits": [],
+            "tap_selection": "Terminal coverage followed by graph-distance spread; fixed transformer budget",
+            "basis": "Joint synthetic prior; one-third preferred inline reserve, sparse degree-4 soft target, explicit terminal/tie counts take precedence",
+            "limitations": [
+              "Not fitted to a utility population; scene density ceiling retained.",
+              "Degree-4 target is soft and constrained by existing geometry and open ties.",
+              "Transformer cap, lattice directions and single-source scope remain."
+            ]
+          },
+          "algorithm": "joint_corridor_v4",
+          "attempts": 1,
+          "terminal_count": 1,
+          "local_tie_cycle_sizes": [],
+          "spatial_basis": "Synthetic corridor lattice with bounded jitter; not actual street GIS"
+        },
+        "scope": "Synthetic structural prior; not GIS, population calibration or N-1 certification"
+      },
+      "trunk_buses": [
+        "source",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "scene_profile": {
+        "profile_id": "rural_research_v1",
+        "kind": "rural",
+        "construction": "overhead",
+        "category_mix": {
+          "residential": 0.7,
+          "agricultural": 0.3
+        },
+        "scope": "rural construction/category selection; equipment parameters assigned in the subsequent equipment selection stage. Category probabilities are illustrative peak-snapshot labels, not measured population shares or time-series curves; geography is synthetic.",
+        "engineering_profile": "rural",
+        "seed": 3845569022,
+        "category_assignment": "seeded_per_load_probability; peak_snapshot_only",
+        "category_counts": {
+          "residential": 3,
+          "agricultural": 1
+        }
+      },
+      "equipment_selection": {
+        "profile_id": "epri_joint_equipment_v2",
+        "settings": {
+          "mode": "auto",
+          "reference_feeders": [
+            "J1",
+            "K1",
+            "Ckt5",
+            "Ckt24"
+          ],
+          "source_weighting": "equal_feeder",
+          "loading_margin": 0.8,
+          "capacity_band": 2.0,
+          "conditioning": "length_voltage",
+          "length_bandwidth": 0.65,
+          "voltage_drop_budget_pu": 0.05,
+          "selection_reason": "Scenario construction, phase count, downstream endpoint capacity and observed usage frequency."
+        },
+        "verified_reference_analysis": {
+          "J1:overhead:1ph": {
+            "types": 12,
+            "segments": 762,
+            "normamps_range": [
+              142.0,
+              732.0
+            ],
+            "selectable": true,
+            "selectable_types": 12,
+            "selectable_segments": 762,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "J1:overhead:2ph": {
+            "types": 3,
+            "segments": 95,
+            "normamps_range": [
+              142.0,
+              732.0
+            ],
+            "selectable": true,
+            "selectable_types": 3,
+            "selectable_segments": 95,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "J1:overhead:3ph": {
+            "types": 17,
+            "segments": 334,
+            "normamps_range": [
+              142.0,
+              732.0
+            ],
+            "selectable": true,
+            "selectable_types": 17,
+            "selectable_segments": 334,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "J1:cable:1ph": {
+            "types": 2,
+            "segments": 22,
+            "normamps_range": [
+              170.0,
+              225.0
+            ],
+            "selectable": true,
+            "selectable_types": 2,
+            "selectable_segments": 22,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "J1:cable:3ph": {
+            "types": 1,
+            "segments": 6,
+            "normamps_range": [
+              175.0,
+              175.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 6,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "K1:overhead:1ph": {
+            "types": 3,
+            "segments": 386,
+            "normamps_range": [
+              175.0,
+              301.0
+            ],
+            "selectable": true,
+            "selectable_types": 3,
+            "selectable_segments": 386,
+            "observed_voltage_kv": [
+              13.2
+            ]
+          },
+          "K1:overhead:3ph": {
+            "types": 6,
+            "segments": 198,
+            "normamps_range": [
+              175.0,
+              900.0
+            ],
+            "selectable": true,
+            "selectable_types": 6,
+            "selectable_segments": 198,
+            "observed_voltage_kv": [
+              13.2
+            ]
+          },
+          "K1:cable:1ph": {
+            "types": 1,
+            "segments": 43,
+            "normamps_range": [
+              155.0,
+              155.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 43,
+            "observed_voltage_kv": [
+              13.2
+            ]
+          },
+          "K1:overhead:2ph": {
+            "types": 1,
+            "segments": 6,
+            "normamps_range": [
+              301.0,
+              301.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 6,
+            "observed_voltage_kv": [
+              13.2
+            ]
+          },
+          "K1:cable:3ph": {
+            "types": 1,
+            "segments": 5,
+            "normamps_range": [
+              155.0,
+              155.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 5,
+            "observed_voltage_kv": [
+              13.2
+            ]
+          },
+          "Ckt5:overhead:1ph": {
+            "types": 4,
+            "segments": 579,
+            "normamps_range": [
+              125.0,
+              271.0
+            ],
+            "selectable": true,
+            "selectable_types": 4,
+            "selectable_segments": 579,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt5:cable:1ph": {
+            "types": 1,
+            "segments": 37,
+            "normamps_range": [
+              150.0,
+              150.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 37,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt5:overhead:3ph": {
+            "types": 13,
+            "segments": 175,
+            "normamps_range": [
+              163.0,
+              619.0
+            ],
+            "selectable": true,
+            "selectable_types": 13,
+            "selectable_segments": 175,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt5:overhead:2ph": {
+            "types": 3,
+            "segments": 11,
+            "normamps_range": [
+              125.0,
+              218.0
+            ],
+            "selectable": true,
+            "selectable_types": 3,
+            "selectable_segments": 11,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt7:unknown:3ph": {
+            "types": 10,
+            "segments": 190,
+            "normamps_range": [
+              160.0,
+              637.0
+            ],
+            "selectable": false,
+            "selectable_types": 0,
+            "selectable_segments": 0,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt7:unknown:1ph": {
+            "types": 3,
+            "segments": 87,
+            "normamps_range": [
+              160.0,
+              500.0
+            ],
+            "selectable": false,
+            "selectable_types": 0,
+            "selectable_segments": 0,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt7:unknown:2ph": {
+            "types": 1,
+            "segments": 1,
+            "normamps_range": [
+              500.0,
+              500.0
+            ],
+            "selectable": false,
+            "selectable_types": 0,
+            "selectable_segments": 0,
+            "observed_voltage_kv": [
+              12.47
+            ]
+          },
+          "Ckt24:cable:1ph": {
+            "types": 1,
+            "segments": 642,
+            "normamps_range": [
+              200.0,
+              200.0
+            ],
+            "selectable": true,
+            "selectable_types": 1,
+            "selectable_segments": 642,
+            "observed_voltage_kv": [
+              13.2,
+              34.5
+            ]
+          },
+          "Ckt24:cable:3ph": {
+            "types": 4,
+            "segments": 121,
+            "normamps_range": [
+              200.0,
+              640.0
+            ],
+            "selectable": true,
+            "selectable_types": 3,
+            "selectable_segments": 114,
+            "observed_voltage_kv": [
+              13.2,
+              34.5
+            ]
+          },
+          "Ckt24:overhead:1ph": {
+            "types": 14,
+            "segments": 280,
+            "normamps_range": [
+              195.0,
+              650.0
+            ],
+            "selectable": true,
+            "selectable_types": 14,
+            "selectable_segments": 280,
+            "observed_voltage_kv": [
+              13.2,
+              34.5
+            ]
+          },
+          "Ckt24:overhead:3ph": {
+            "types": 10,
+            "segments": 196,
+            "normamps_range": [
+              195.0,
+              650.0
+            ],
+            "selectable": true,
+            "selectable_types": 10,
+            "selectable_segments": 196,
+            "observed_voltage_kv": [
+              34.5
+            ]
+          },
+          "Ckt24:cable:2ph": {
+            "types": 1,
+            "segments": 14,
+            "normamps_range": [
+              200.0,
+              200.0
+            ],
+            "selectable": false,
+            "selectable_types": 0,
+            "selectable_segments": 0,
+            "observed_voltage_kv": [
+              13.2,
+              34.5
+            ]
+          },
+          "Ckt24:overhead:2ph": {
+            "types": 3,
+            "segments": 13,
+            "normamps_range": [
+              195.0,
+              650.0
+            ],
+            "selectable": true,
+            "selectable_types": 3,
+            "selectable_segments": 13,
+            "observed_voltage_kv": [
+              13.2,
+              34.5
+            ]
+          }
+        },
+        "selection_reason_status": "Agent/user rationale proposes criteria; verified_reference_analysis is authoritative for numeric ranges",
+        "selection_seed": 3845569022,
+        "algorithm": "capacity-constrained conditional whole-tuple bootstrap",
+        "lines": [
+          {
+            "line_id": "l1",
+            "equipment_id": "epri_ckt5_359138f7eebe",
+            "source_feeder": "Ckt5",
+            "source_linecode": "3ph_vert_1c-cu_#2_7strcu_#2_7strcu_#2_7stracsr_1/0_6/1",
+            "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+            "estimated_current_a": 8.173466950551326,
+            "role": "backbone",
+            "role_fallback": false,
+            "phase_mapping": "observed phase count",
+            "projection_from": null,
+            "candidate_count": 16,
+            "selection_probability": 0.03783715185845504,
+            "normamps": 224.0,
+            "source_frequency_hz": 60.0,
+            "target_frequency_hz": 50,
+            "source_operating_voltage_kv": [
+              12.47
+            ],
+            "source_voltage_class_kv": null,
+            "source_weighting": "equal_feeder",
+            "target_voltage_kv": 20.0,
+            "length_likelihood": 0.6012329362926288,
+            "length_observations": 5,
+            "length_fallback": false,
+            "length_in_observed_range": false,
+            "estimated_drop_pu": 0.00015320722899692834,
+            "allocated_drop_budget_pu": 0.008452706591082791,
+            "voltage_weight": 0.9996715300902351,
+            "joint_weight": 0.6010354493642971,
+            "length_km": 0.136498490261849
+          },
+          {
+            "line_id": "l2",
+            "equipment_id": "epri_j1_8a38905257cd",
+            "source_feeder": "J1",
+            "source_linecode": "oh-3x_2cu_4cun",
+            "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+            "estimated_current_a": 5.108190817493357,
+            "role": "backbone",
+            "role_fallback": false,
+            "phase_mapping": "observed phase count",
+            "projection_from": null,
+            "candidate_count": 16,
+            "selection_probability": 0.06514811865587977,
+            "normamps": 188.0,
+            "source_frequency_hz": 60.0,
+            "target_frequency_hz": 50,
+            "source_operating_voltage_kv": [
+              12.47
+            ],
+            "source_voltage_class_kv": null,
+            "source_weighting": "equal_feeder",
+            "target_voltage_kv": 20.0,
+            "length_likelihood": 0.3361133968162122,
+            "length_observations": 26,
+            "length_fallback": false,
+            "length_in_observed_range": false,
+            "estimated_drop_pu": 0.00019890610143561321,
+            "allocated_drop_budget_pu": 0.017368922651596837,
+            "voltage_weight": 0.9998688639883644,
+            "joint_weight": 0.3360693202458964,
+            "length_km": 0.28048196088089883
+          },
+          {
+            "line_id": "l3",
+            "equipment_id": "epri_j1_0af43d561989",
+            "source_feeder": "J1",
+            "source_linecode": "oh-3x_1/0aaac_4cun",
+            "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+            "estimated_current_a": 3.718321518689944,
+            "role": "backbone",
+            "role_fallback": false,
+            "phase_mapping": "observed phase count",
+            "projection_from": null,
+            "candidate_count": 16,
+            "selection_probability": 0.019314087842757323,
+            "normamps": 264.0,
+            "source_frequency_hz": 60.0,
+            "target_frequency_hz": 50,
+            "source_operating_voltage_kv": [
+              12.47
+            ],
+            "source_voltage_class_kv": null,
+            "source_weighting": "equal_feeder",
+            "target_voltage_kv": 20.0,
+            "length_likelihood": 0.45124382055622125,
+            "length_observations": 13,
+            "length_fallback": false,
+            "length_in_observed_range": false,
+            "estimated_drop_pu": 7.239061492310761e-05,
+            "allocated_drop_budget_pu": 0.008513347543316717,
+            "voltage_weight": 0.9999276983672681,
+            "joint_weight": 0.4512111948912349,
+            "length_km": 0.13747775037679302
+          },
+          {
+            "line_id": "l4",
+            "equipment_id": "epri_ckt5_1bbc7ee84b8b",
+            "source_feeder": "Ckt5",
+            "source_linecode": "3ph_vert_1c-al_#2_7stral_#2_7stral_#2_7stracsr_1/0_6/1",
+            "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+            "estimated_current_a": 0.9912393642306646,
+            "role": "terminal",
+            "role_fallback": false,
+            "phase_mapping": "observed phase count",
+            "projection_from": null,
+            "candidate_count": 13,
+            "selection_probability": 0.014821599149868293,
+            "normamps": 163.0,
+            "source_frequency_hz": 60.0,
+            "target_frequency_hz": 50,
+            "source_operating_voltage_kv": [
+              12.47
+            ],
+            "source_voltage_class_kv": null,
+            "source_weighting": "equal_feeder",
+            "target_voltage_kv": 20.0,
+            "length_likelihood": 0.10082628588291169,
+            "length_observations": 1,
+            "length_fallback": false,
+            "length_in_observed_range": false,
+            "estimated_drop_pu": 4.0537320953387255e-05,
+            "allocated_drop_budget_pu": 0.01566502321400366,
+            "voltage_weight": 0.9999933035204449,
+            "joint_weight": 0.10082561070174965,
+            "length_km": 0.2529665493043462
+          }
+        ],
+        "conditioning": "length_voltage",
+        "operating_condition_count": 0,
+        "joint_profile_id": "epri_equipment_length_role_v1",
+        "physical_prior": "Length/role likelihood times soft impedance-current path-drop score; not AC voltage prediction. Bandwidth, smoothing and voltage budget are research assumptions.",
+        "scope": "Joint observed source parameters, model ratings retained; frequency and voltage transfer explicit; no independent R/X/C/rating noise."
+      },
+      "initial_conductor_sizing": [
+        {
+          "line_id": "l1",
+          "equipment_id": "epri_ckt5_359138f7eebe",
+          "source_feeder": "Ckt5",
+          "source_linecode": "3ph_vert_1c-cu_#2_7strcu_#2_7strcu_#2_7stracsr_1/0_6/1",
+          "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+          "estimated_current_a": 8.173466950551326,
+          "role": "backbone",
+          "role_fallback": false,
+          "phase_mapping": "observed phase count",
+          "projection_from": null,
+          "candidate_count": 16,
+          "selection_probability": 0.03783715185845504,
+          "normamps": 224.0,
+          "source_frequency_hz": 60.0,
+          "target_frequency_hz": 50,
+          "source_operating_voltage_kv": [
+            12.47
+          ],
+          "source_voltage_class_kv": null,
+          "source_weighting": "equal_feeder",
+          "target_voltage_kv": 20.0,
+          "length_likelihood": 0.6012329362926288,
+          "length_observations": 5,
+          "length_fallback": false,
+          "length_in_observed_range": false,
+          "estimated_drop_pu": 0.00015320722899692834,
+          "allocated_drop_budget_pu": 0.008452706591082791,
+          "voltage_weight": 0.9996715300902351,
+          "joint_weight": 0.6010354493642971,
+          "length_km": 0.136498490261849
+        },
+        {
+          "line_id": "l2",
+          "equipment_id": "epri_j1_8a38905257cd",
+          "source_feeder": "J1",
+          "source_linecode": "oh-3x_2cu_4cun",
+          "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+          "estimated_current_a": 5.108190817493357,
+          "role": "backbone",
+          "role_fallback": false,
+          "phase_mapping": "observed phase count",
+          "projection_from": null,
+          "candidate_count": 16,
+          "selection_probability": 0.06514811865587977,
+          "normamps": 188.0,
+          "source_frequency_hz": 60.0,
+          "target_frequency_hz": 50,
+          "source_operating_voltage_kv": [
+            12.47
+          ],
+          "source_voltage_class_kv": null,
+          "source_weighting": "equal_feeder",
+          "target_voltage_kv": 20.0,
+          "length_likelihood": 0.3361133968162122,
+          "length_observations": 26,
+          "length_fallback": false,
+          "length_in_observed_range": false,
+          "estimated_drop_pu": 0.00019890610143561321,
+          "allocated_drop_budget_pu": 0.017368922651596837,
+          "voltage_weight": 0.9998688639883644,
+          "joint_weight": 0.3360693202458964,
+          "length_km": 0.28048196088089883
+        },
+        {
+          "line_id": "l3",
+          "equipment_id": "epri_j1_0af43d561989",
+          "source_feeder": "J1",
+          "source_linecode": "oh-3x_1/0aaac_4cun",
+          "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+          "estimated_current_a": 3.718321518689944,
+          "role": "backbone",
+          "role_fallback": false,
+          "phase_mapping": "observed phase count",
+          "projection_from": null,
+          "candidate_count": 16,
+          "selection_probability": 0.019314087842757323,
+          "normamps": 264.0,
+          "source_frequency_hz": 60.0,
+          "target_frequency_hz": 50,
+          "source_operating_voltage_kv": [
+            12.47
+          ],
+          "source_voltage_class_kv": null,
+          "source_weighting": "equal_feeder",
+          "target_voltage_kv": 20.0,
+          "length_likelihood": 0.45124382055622125,
+          "length_observations": 13,
+          "length_fallback": false,
+          "length_in_observed_range": false,
+          "estimated_drop_pu": 7.239061492310761e-05,
+          "allocated_drop_budget_pu": 0.008513347543316717,
+          "voltage_weight": 0.9999276983672681,
+          "joint_weight": 0.4512111948912349,
+          "length_km": 0.13747775037679302
+        },
+        {
+          "line_id": "l4",
+          "equipment_id": "epri_ckt5_1bbc7ee84b8b",
+          "source_feeder": "Ckt5",
+          "source_linecode": "3ph_vert_1c-al_#2_7stral_#2_7stral_#2_7stracsr_1/0_6/1",
+          "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+          "estimated_current_a": 0.9912393642306646,
+          "role": "terminal",
+          "role_fallback": false,
+          "phase_mapping": "observed phase count",
+          "projection_from": null,
+          "candidate_count": 13,
+          "selection_probability": 0.014821599149868293,
+          "normamps": 163.0,
+          "source_frequency_hz": 60.0,
+          "target_frequency_hz": 50,
+          "source_operating_voltage_kv": [
+            12.47
+          ],
+          "source_voltage_class_kv": null,
+          "source_weighting": "equal_feeder",
+          "target_voltage_kv": 20.0,
+          "length_likelihood": 0.10082628588291169,
+          "length_observations": 1,
+          "length_fallback": false,
+          "length_in_observed_range": false,
+          "estimated_drop_pu": 4.0537320953387255e-05,
+          "allocated_drop_budget_pu": 0.01566502321400366,
+          "voltage_weight": 0.9999933035204449,
+          "joint_weight": 0.10082561070174965,
+          "length_km": 0.2529665493043462
+        }
+      ]
+    },
+    "structure_resolution": {
+      "mv_buses": 5,
+      "transformer_taps": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "customer_groups": [
+        [
+          13,
+          11
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "allocation": "varied",
+      "basis": "Seeded synthetic structural variation; not a fitted utility population"
+    },
+    "topology_policy_version": "branched_v4",
+    "resolved_mv_topology": {
+      "family": "branched_network",
+      "branch_count": null,
+      "branching_factor": null,
+      "trunk_fraction": null,
+      "ring_count": null,
+      "terminal_count": 1,
+      "local_tie_count": 0
+    },
+    "resolved_lv_topology": "radial_chain",
+    "customer_connection": {
+      "mode": "distributed_taps",
+      "bus_semantics": "Public LV connection point with a single-phase customer injection; three-phase through conductor; no separate meter drop"
+    },
+    "lv_equipment": {
+      "decision_source": "agent_analysis",
+      "installation_decision": {
+        "selected": "aerial_bundle",
+        "reason": "Rural area typically lacks underground conduit infrastructure; aerial bundle is cost-effective and standard for rural distribution.",
+        "factors": [
+          {
+            "criterion": "density",
+            "observation": "Rural scene implies lower building density and dispersed loads.",
+            "origin": "assumption",
+            "evidence": ""
+          },
+          {
+            "criterion": "corridor",
+            "observation": "No explicit underground corridor or duct bank mentioned for rural area.",
+            "origin": "assumption",
+            "evidence": ""
+          },
+          {
+            "criterion": "research_objective",
+            "observation": "MV-LV coordination research benefits from standard rural construction practices.",
+            "origin": "assumption",
+            "evidence": ""
+          }
+        ],
+        "alternatives": [
+          {
+            "installation": "aerial_bundle",
+            "reason": "Standard for rural areas; lower installation cost and easier maintenance."
+          },
+          {
+            "installation": "buried_direct",
+            "reason": "Not selected due to higher cost and lack of explicit requirement for underground in rural setting."
+          },
+          {
+            "installation": "buried_duct",
+            "reason": "Not selected due to highest cost and typical absence of duct infrastructure in rural areas."
+          }
+        ],
+        "unknowns": [
+          "Exact soil thermal resistivity for buried options",
+          "Local regulatory requirements for rural LV installation"
+        ]
+      },
+      "profile": "nexans_abc",
+      "requested_profile": "auto",
+      "installation": "aerial_bundle",
+      "lines": {
+        "lv_main_1_1": {
+          "product": "nexans_abc_4x120",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 219.18281591862612,
+          "estimated_drop_pu": 0.00842400697913595,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.008486533504099909,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.16035623669152865,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_1": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 126.08473959847129,
+          "estimated_drop_pu": 0.0020554994861887916,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002415724573113956,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_2": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 126.08473959847129,
+          "estimated_drop_pu": 0.001670221600274443,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0019629269622488746,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_3": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 126.08473959847129,
+          "estimated_drop_pu": 0.0019799199796128168,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002326899802061379,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_4": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 126.08473959847129,
+          "estimated_drop_pu": 0.001775271344744668,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0020863866132102065,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_5": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 107.89281512295445,
+          "estimated_drop_pu": 0.0026377692238587097,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0036227372975098566,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_6": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 107.89281512295445,
+          "estimated_drop_pu": 0.001565356319886192,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002149875232697095,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_7": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 107.89281512295445,
+          "estimated_drop_pu": 0.0037985030132183174,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.005216900104914817,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_8": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 77.95538348197447,
+          "estimated_drop_pu": 0.002488300876139728,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.003294666643364354,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_9": {
+          "product": "nexans_abc_4x35",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 63.138121107261995,
+          "estimated_drop_pu": 0.002890148156647048,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.003491330973551715,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_10": {
+          "product": "nexans_abc_4x35",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 63.138121107261995,
+          "estimated_drop_pu": 0.0023946062730655373,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.00289271089144235,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_11": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 47.520494829027015,
+          "estimated_drop_pu": 0.002107060993459622,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002455663547827499,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_12": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 25.48117461158384,
+          "estimated_drop_pu": 0.0015923266688516445,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0034608711886601764,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_13": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 25.48117461158384,
+          "estimated_drop_pu": 0.002243043054895707,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004875182483259734,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.13960312969861188,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_1_2": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.005384162855811037,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007460696096020489,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152865,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_14": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.0027903221157213774,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0038664776443256854,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152865,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_15": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.0030779387613847765,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004265020638458093,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152865,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_16": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.0030800525610424683,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0042679496763189904,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152865,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_17": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.002704654790506507,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0037477706334303335,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_18": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 93.09807632015483,
+          "estimated_drop_pu": 0.0011783079780916326,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0016327510826627506,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_19": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 76.1589200321207,
+          "estimated_drop_pu": 0.001747328345531241,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0020616633147743334,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_20": {
+          "product": "nexans_abc_4x35",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 57.650499377656594,
+          "estimated_drop_pu": 0.0036325900912629523,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004183937498854477,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_21": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 38.387759593875565,
+          "estimated_drop_pu": 0.0014310596908085277,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.001797409332197377,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_22": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 36.182015798847935,
+          "estimated_drop_pu": 0.0012144016622473758,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0016182723123799006,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_23": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 36.182015798847935,
+          "estimated_drop_pu": 0.0021348131623057133,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002844782858967946,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_24": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 14.248378148483699,
+          "estimated_drop_pu": 0.0011131367920333133,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0037667354075097215,
+          "longest_customer_path_edges": 13,
+          "longest_customer_path_km": 0.16035623669152868,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_2_1": {
+          "product": "nexans_abc_4x35",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 98.76251702109778,
+          "estimated_drop_pu": 0.011515668196200602,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.012921298876599296,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09608344026894448,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_25": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 58.60662377602876,
+          "estimated_drop_pu": 0.002597462731214841,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0036804292385836474,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_26": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 58.60662377602876,
+          "estimated_drop_pu": 0.00379723617711444,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.005380427169988003,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_27": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 58.60662377602876,
+          "estimated_drop_pu": 0.0025238475908763397,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0035761215572266396,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_28": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.8202798538093,
+          "estimated_drop_pu": 0.0021884446490141106,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004452002908404627,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_29": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.8202798538093,
+          "estimated_drop_pu": 0.0021149953266691593,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004302583275220219,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_30": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 25.532478766450488,
+          "estimated_drop_pu": 0.001386741791039952,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004510227771044303,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_31": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 14.535556465209797,
+          "estimated_drop_pu": 0.0005996408826386663,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0034257480773194,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_32": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 10.321979839078846,
+          "estimated_drop_pu": 0.0009120773148242955,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007337776813259085,
+          "longest_customer_path_edges": 9,
+          "longest_customer_path_km": 0.09310478780893242,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_2_2": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.15589324506902,
+          "estimated_drop_pu": 0.007643104274681051,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.015315804503475146,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.0960834402689445,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_33": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.15589324506902,
+          "estimated_drop_pu": 0.0032405834028106342,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0064937151307837004,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.0960834402689445,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_34": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.15589324506902,
+          "estimated_drop_pu": 0.002692201405923215,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.005394827668869083,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.0960834402689445,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_35": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 40.15589324506902,
+          "estimated_drop_pu": 0.0036062315937892553,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007226427391249571,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.0960834402689445,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_36": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 14.952305221715505,
+          "estimated_drop_pu": 0.0004920335848873905,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0026479264290232033,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.0960834402689445,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_3_1": {
+          "product": "nexans_abc_4x95",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 136.35410772296396,
+          "estimated_drop_pu": 0.007303262210730816,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007592665748278314,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_37": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 35.35761133114228,
+          "estimated_drop_pu": 0.002296580316529592,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.006422717607051474,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.07818937801569303,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_38": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 35.35761133114228,
+          "estimated_drop_pu": 0.0032846787064653615,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.009186077059739665,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.07818937801569303,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_39": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 35.35761133114228,
+          "estimated_drop_pu": 0.0015276741526417002,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004272360782415886,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.07818937801569303,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_40": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 35.35761133114228,
+          "estimated_drop_pu": 0.0017513810721145372,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004897989400834343,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.07818937801569305,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_41": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 21.882046405346284,
+          "estimated_drop_pu": 0.0012842054730644544,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.00580318864508975,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.07818937801569305,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_3_2": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 100.99649639182168,
+          "estimated_drop_pu": 0.00778145005425936,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007970607731005358,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.1999634011119387,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_42": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 100.99649639182168,
+          "estimated_drop_pu": 0.002338271787802955,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002395112358120491,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_43": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 83.33552037702188,
+          "estimated_drop_pu": 0.002513438452796754,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0031201488529778378,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.1999634011119387,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_44": {
+          "product": "nexans_abc_4x70",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 83.33552037702188,
+          "estimated_drop_pu": 0.0023488339546203184,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0029158110321695677,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_45": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 68.08831958062699,
+          "estimated_drop_pu": 0.0031959109477425465,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.003382372167706309,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_46": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 68.08831958062699,
+          "estimated_drop_pu": 0.0032422752075048486,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.003431441489211368,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_47": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 55.50257602550716,
+          "estimated_drop_pu": 0.0012827330061620419,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0016654149844289405,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_48": {
+          "product": "nexans_abc_4x50",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 55.50257602550716,
+          "estimated_drop_pu": 0.002334288663451659,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.003030684717255884,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193867,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_49": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 32.55546365752698,
+          "estimated_drop_pu": 0.0018920313847083307,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.002247096903780784,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.1999634011119387,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_50": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 31.005197694929752,
+          "estimated_drop_pu": 0.0014735737434741856,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0018376158151882632,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.1999634011119387,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_51": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 18.277802995455843,
+          "estimated_drop_pu": 0.0015233033974373015,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0032224023741321307,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.1999634011119387,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_52": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 18.277802995455843,
+          "estimated_drop_pu": 0.0017363002321205833,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0036729767685178597,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193872,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_53": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 18.277802995455843,
+          "estimated_drop_pu": 0.0016619278200827742,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0035156490572268895,
+          "longest_customer_path_edges": 14,
+          "longest_customer_path_km": 0.19996340111193872,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_4_1": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 49.56196821153323,
+          "estimated_drop_pu": 0.01348283797218525,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.019103429587840656,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.11010050064979901,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_54": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 38.31736419918624,
+          "estimated_drop_pu": 0.001630729840971465,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0034882373272654005,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.09432965185642367,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_55": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 38.31736419918624,
+          "estimated_drop_pu": 0.002506456539075649,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.005361473764142101,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.09432965185642367,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_56": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 26.292085167069647,
+          "estimated_drop_pu": 0.0015234959736012397,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.004749369007515123,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.09432965185642367,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_57": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 12.562032614221009,
+          "estimated_drop_pu": 0.0010081933324254209,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.006578146447885698,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.09432965185642367,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_58": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 12.562032614221009,
+          "estimated_drop_pu": 0.001153383501182004,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.007525466929143385,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.09432965185642367,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "lv_main_4_2": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 28.080239577725422,
+          "estimated_drop_pu": 0.0050393044727012806,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.01260225785599444,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.110100500649799,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_59": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 28.080239577725422,
+          "estimated_drop_pu": 0.0015196655747807054,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0038003691842812158,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.110100500649799,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_60": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 28.080239577725422,
+          "estimated_drop_pu": 0.0026074110069618573,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.006520595456038695,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.110100500649799,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_61": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 28.080239577725422,
+          "estimated_drop_pu": 0.002160739046987387,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.005403561300405848,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.110100500649799,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        },
+        "service_62": {
+          "product": "nexans_abc_4x25",
+          "installation": "aerial_bundle",
+          "region_id": null,
+          "design_current_a": 10.964477708932195,
+          "estimated_drop_pu": 0.00040124204985306856,
+          "selection": "smallest section satisfying phase/neutral fundamental current envelope and path-length allocated drop budget",
+          "allocated_drop_budget_pu": 0.0025697866154391485,
+          "longest_customer_path_edges": 6,
+          "longest_customer_path_km": 0.110100500649799,
+          "drop_allocation": "length_proportional",
+          "ampacity_derating": 1.0
+        }
+      },
+      "drop_budget_pu": 0.05,
+      "method": "load/PV envelope, fundamental neutral screening, depth-aware path voltage-drop budget; final OpenDSS acceptance required"
+    }
+  },
+  "transformers": [
+    {
+      "id": "tx_1",
+      "bus1": "b1",
+      "bus2": "lv_1",
+      "primary_kv": 20.0,
+      "secondary_kv": 0.4,
+      "kva": 300.0,
+      "xhl_percent": 2.9208333333333334,
+      "loadloss_percent": 0.818166666666667,
+      "noloadloss_percent": 0.1525,
+      "imag_percent": 0.5,
+      "connection": "delta_grounded_wye_lag",
+      "source": {
+        "id": "ckt24_tx_3",
+        "kva": 300.0,
+        "xhl_percent": 3.505,
+        "loadloss_percent": 0.818166666666667,
+        "noloadloss_percent": 0.1525,
+        "imag_percent": 0.5,
+        "source_primary_kv": 34.5,
+        "source_secondary_kv": 0.48,
+        "source_frequency_hz": 60,
+        "source_path": "reference_data/epri_large/ckt24/transformers_ckt24.dss",
+        "source_sha256": "52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913",
+        "source_line": 340,
+        "source_text": "New\tTransformer.05410_G2100FE2600\tphases=3\twdg=1\tbus=N292234.1.2.3\tkV=34.5\tkVA=300\twdg=2\tbus=G2100FE2600_N292234_sec.1.2.3\tkV=0.480\tkVA=300\t%imag=0.5\t%loadloss=0.818166666666667\t%noloadloss=0.1525\txhl=3.505",
+        "observations": 16,
+        "required_kva_worst_phase": 189.81788665853847,
+        "transfer": "Target winding voltages and delta/grounded-wye lag connection are design choices; X scales50/60; R/C and percent losses retained. No explicit neutral."
+      }
+    },
+    {
+      "id": "tx_2",
+      "bus1": "b2",
+      "bus2": "lv_2",
+      "primary_kv": 20.0,
+      "secondary_kv": 0.4,
+      "kva": 150.0,
+      "xhl_percent": 2.4166666666666665,
+      "loadloss_percent": 0.915666666666667,
+      "noloadloss_percent": 0.154666666666667,
+      "imag_percent": 0.5,
+      "connection": "delta_grounded_wye_lag",
+      "source": {
+        "id": "ckt24_tx_2",
+        "kva": 150.0,
+        "xhl_percent": 2.9,
+        "loadloss_percent": 0.915666666666667,
+        "noloadloss_percent": 0.154666666666667,
+        "imag_percent": 0.5,
+        "source_primary_kv": 34.5,
+        "source_secondary_kv": 0.48,
+        "source_frequency_hz": 60,
+        "source_path": "reference_data/epri_large/ckt24/transformers_ckt24.dss",
+        "source_sha256": "52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913",
+        "source_line": 319,
+        "source_text": "New\tTransformer.05410_G2100EF2800\tphases=3\twdg=1\tbus=N292264.1.2.3\tkV=34.5\tkVA=150\twdg=2\tbus=G2100EF2800_N292264_sec.1.2.3\tkV=0.480\tkVA=150\t%imag=0.5\t%loadloss=0.915666666666667\t%noloadloss=0.154666666666667\txhl=2.9",
+        "observations": 28,
+        "required_kva_worst_phase": 85.53084868196369,
+        "transfer": "Target winding voltages and delta/grounded-wye lag connection are design choices; X scales50/60; R/C and percent losses retained. No explicit neutral."
+      }
+    },
+    {
+      "id": "tx_3",
+      "bus1": "b3",
+      "bus2": "lv_3",
+      "primary_kv": 20.0,
+      "secondary_kv": 0.4,
+      "kva": 150.0,
+      "xhl_percent": 1.6375,
+      "loadloss_percent": 1.134,
+      "noloadloss_percent": 0.181,
+      "imag_percent": 0.5,
+      "connection": "delta_grounded_wye_lag",
+      "source": {
+        "id": "ckt24_tx_5",
+        "kva": 150.0,
+        "xhl_percent": 1.965,
+        "loadloss_percent": 1.134,
+        "noloadloss_percent": 0.181,
+        "imag_percent": 0.5,
+        "source_primary_kv": 34.5,
+        "source_secondary_kv": 0.48,
+        "source_frequency_hz": 60,
+        "source_path": "reference_data/epri_large/ckt24/transformers_ckt24.dss",
+        "source_sha256": "52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913",
+        "source_line": 364,
+        "source_text": "New\tTransformer.05410_G2100FO3000\tphases=3\twdg=1\tbus=N292507.1.2.3\tkV=34.5\tkVA=150\twdg=2\tbus=G2100FO3000_N292507_sec.1.2.3\tkV=0.480\tkVA=150\t%imag=0.5\t%loadloss=1.134\t%noloadloss=0.181\txhl=1.965",
+        "observations": 10,
+        "required_kva_worst_phase": 118.0861211984467,
+        "transfer": "Target winding voltages and delta/grounded-wye lag connection are design choices; X scales50/60; R/C and percent losses retained. No explicit neutral."
+      }
+    },
+    {
+      "id": "tx_4",
+      "bus1": "b4",
+      "bus2": "lv_4",
+      "primary_kv": 20.0,
+      "secondary_kv": 0.4,
+      "kva": 45.0,
+      "xhl_percent": 1.8166666666666669,
+      "loadloss_percent": 1.49333333333333,
+      "noloadloss_percent": 0.273333333333333,
+      "imag_percent": 0.5,
+      "connection": "delta_grounded_wye_lag",
+      "source": {
+        "id": "ckt24_tx_1",
+        "kva": 45.0,
+        "xhl_percent": 2.18,
+        "loadloss_percent": 1.49333333333333,
+        "noloadloss_percent": 0.273333333333333,
+        "imag_percent": 0.5,
+        "source_primary_kv": 34.5,
+        "source_secondary_kv": 0.48,
+        "source_frequency_hz": 60,
+        "source_path": "reference_data/epri_large/ckt24/transformers_ckt24.dss",
+        "source_sha256": "52f9e9ae30f61372217fb96eedbf2b308b7a74129c90bca83047d04dbd3d5913",
+        "source_line": 280,
+        "source_text": "New\tTransformer.05410_G2100CI6400\tphases=3\twdg=1\tbus=N283690.1.2.3\tkV=34.5\tkVA=45\twdg=2\tbus=G2100CI6400_N283690_sec.1.2.3\tkV=0.480\tkVA=45\t%imag=0.5\t%loadloss=1.49333333333333\t%noloadloss=0.273333333333333\txhl=2.18",
+        "observations": 2,
+        "required_kva_worst_phase": 42.921923532744586,
+        "transfer": "Target winding voltages and delta/grounded-wye lag connection are design choices; X scales50/60; R/C and percent losses retained. No explicit neutral."
+      }
+    }
+  ],
+  "equipment_catalog": {
+    "epri_ckt5_359138f7eebe": {
+      "r1": 0.588388305,
+      "r0": 0.9376092419999998,
+      "x1": 0.4915016933333332,
+      "x0": 1.4488305013333334,
+      "c1": 9.068843593666667,
+      "c0": 4.527188105666666,
+      "rmatrix": [
+        0.721865151,
+        0.123607395,
+        0.117069179,
+        0.123607395,
+        0.701686081,
+        0.108544363,
+        0.117069179,
+        0.108544363,
+        0.69083462
+      ],
+      "xmatrix": [
+        0.779714416,
+        0.326066888,
+        0.282769592,
+        0.326066888,
+        0.816013398,
+        0.348492328,
+        0.282769592,
+        0.348492328,
+        0.836106074
+      ],
+      "cmatrix": [
+        7.80121737,
+        -1.719625283,
+        -0.954389651,
+        -1.719625283,
+        7.685473943,
+        -1.867640554,
+        -0.954389651,
+        -1.867640554,
+        7.17818398
+      ],
+      "normamps": 224.0,
+      "basefreq": 60.0,
+      "nphases": 3,
+      "construction": "overhead",
+      "source_feeder": "Ckt5",
+      "source_linecode": "3ph_vert_1c-cu_#2_7strcu_#2_7strcu_#2_7stracsr_1/0_6/1",
+      "source_frequency_hz": 60.0,
+      "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+      "source_file": "reference_data/epri_large/ckt5/LineGeometry_ckt5.dss",
+      "source_locator": "line 119",
+      "source_commit": "5005c668a72d20775f4c2d060feebb2866ba1d38",
+      "source_kind": "utility_derived_published_model",
+      "source_url": "https://github.com/tshort/OpenDSS/tree/5005c668a72d20775f4c2d060feebb2866ba1d38/Distrib/EPRITestCircuits/ckt5",
+      "observation_count": 8,
+      "role_counts": {
+        "terminal": 3,
+        "backbone": 5
+      },
+      "observed_voltage_kv": [
+        12.47
+      ],
+      "source_aliases": [
+        "3ph_vert_1c-cu_#2_7strcu_#2_7strcu_#2_7stracsr_1/0_6/1"
+      ],
+      "rating_basis": "explicit phase WireData.normamps; engine rating equals phase minimum",
+      "phase_wire_names": [
+        "cu_#2_7str",
+        "cu_#2_7str",
+        "cu_#2_7str"
+      ],
+      "source_voltage_class_kv": null,
+      "voltage_class_basis": "unknown",
+      "source_declared_phases": null,
+      "selectable": true,
+      "selection_blocker": null,
+      "sequence_values_basis": "phase-matrix averaged diagonal/mutual proxies for ranking; full matrices used in DSS",
+      "matrix_basis": "compiled source snapshot at source frequency; normalized from line units to per km",
+      "units": "ohm/km; nF/km; A",
+      "frequency_transfer": "R/C retained; X scales target/source; no explicit skin/ground reconstruction"
+    },
+    "epri_j1_8a38905257cd": {
+      "r1": 0.54419673,
+      "x1": 0.47441863,
+      "r0": 0.92063567,
+      "x0": 1.5365511,
+      "c1": 9.3084,
+      "c0": 4.365,
+      "normamps": 188.0,
+      "basefreq": 60.0,
+      "rmatrix": [
+        0.6696763766666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.6696763766666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.6696763766666667
+      ],
+      "xmatrix": [
+        0.8284627866666665,
+        0.3540441566666667,
+        0.3540441566666667,
+        0.3540441566666667,
+        0.8284627866666665,
+        0.3540441566666667,
+        0.3540441566666667,
+        0.3540441566666667,
+        0.8284627866666665
+      ],
+      "cmatrix": [
+        7.6606000000000005,
+        -1.6478000000000004,
+        -1.6478000000000004,
+        -1.6478000000000004,
+        7.6606000000000005,
+        -1.6478000000000004,
+        -1.6478000000000004,
+        -1.6478000000000004,
+        7.6606000000000005
+      ],
+      "nphases": 3,
+      "construction": "overhead",
+      "source_feeder": "J1",
+      "source_linecode": "oh-3x_2cu_4cun",
+      "source_frequency_hz": 60.0,
+      "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+      "source_file": "reference_data/epri_dpv/J1/LineCodes.dss",
+      "source_commit": "eaa0c3dcbc607e01c3f98092e3dea18929ae4d60",
+      "observation_count": 27,
+      "role_counts": {
+        "backbone": 26,
+        "terminal": 1
+      },
+      "observed_voltage_kv": [
+        12.47
+      ],
+      "source_kind": "utility_derived_published_model",
+      "units": "ohm/km; nF/km; A",
+      "frequency_transfer": "R and C fixed; X multiplied by target/source frequency; ground/skin corrections not reconstructed"
+    },
+    "epri_j1_0af43d561989": {
+      "r1": 0.54556375,
+      "x1": 0.52589424,
+      "r0": 0.92200269,
+      "x0": 1.5880255,
+      "c1": 9.8297,
+      "c0": 4.4764,
+      "normamps": 264.0,
+      "basefreq": 60.0,
+      "rmatrix": [
+        0.6710433966666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.6710433966666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.12547964666666667,
+        0.6710433966666667
+      ],
+      "xmatrix": [
+        0.8799379933333333,
+        0.3540437533333334,
+        0.3540437533333334,
+        0.3540437533333334,
+        0.8799379933333333,
+        0.3540437533333334,
+        0.3540437533333334,
+        0.3540437533333334,
+        0.8799379933333333
+      ],
+      "cmatrix": [
+        8.045266666666667,
+        -1.7844333333333335,
+        -1.7844333333333335,
+        -1.7844333333333335,
+        8.045266666666667,
+        -1.7844333333333335,
+        -1.7844333333333335,
+        -1.7844333333333335,
+        8.045266666666667
+      ],
+      "nphases": 3,
+      "construction": "overhead",
+      "source_feeder": "J1",
+      "source_linecode": "oh-3x_1/0aaac_4cun",
+      "source_frequency_hz": 60.0,
+      "source_sha256": "a1882df5b67298919ea3c14ecd2166a63533ea6509385fc44176d1572a297533",
+      "source_file": "reference_data/epri_dpv/J1/LineCodes.dss",
+      "source_commit": "eaa0c3dcbc607e01c3f98092e3dea18929ae4d60",
+      "observation_count": 13,
+      "role_counts": {
+        "backbone": 13
+      },
+      "observed_voltage_kv": [
+        12.47
+      ],
+      "source_kind": "utility_derived_published_model",
+      "units": "ohm/km; nF/km; A",
+      "frequency_transfer": "R and C fixed; X multiplied by target/source frequency; ground/skin corrections not reconstructed"
+    },
+    "epri_ckt5_1bbc7ee84b8b": {
+      "r1": 0.9452954339999998,
+      "r0": 1.294516371,
+      "x1": 0.4915016933333332,
+      "x0": 1.4488305013333334,
+      "c1": 9.068843593666667,
+      "c0": 4.527188105666666,
+      "rmatrix": [
+        1.07877228,
+        0.123607395,
+        0.117069179,
+        0.123607395,
+        1.05859321,
+        0.108544363,
+        0.117069179,
+        0.108544363,
+        1.047741749
+      ],
+      "xmatrix": [
+        0.779714416,
+        0.326066888,
+        0.282769592,
+        0.326066888,
+        0.816013398,
+        0.348492328,
+        0.282769592,
+        0.348492328,
+        0.836106074
+      ],
+      "cmatrix": [
+        7.80121737,
+        -1.719625283,
+        -0.954389651,
+        -1.719625283,
+        7.685473943,
+        -1.867640554,
+        -0.954389651,
+        -1.867640554,
+        7.17818398
+      ],
+      "normamps": 163.0,
+      "basefreq": 60.0,
+      "nphases": 3,
+      "construction": "overhead",
+      "source_feeder": "Ckt5",
+      "source_linecode": "3ph_vert_1c-al_#2_7stral_#2_7stral_#2_7stracsr_1/0_6/1",
+      "source_frequency_hz": 60.0,
+      "source_sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+      "source_file": "reference_data/epri_large/ckt5/LineGeometry_ckt5.dss",
+      "source_locator": "line 162",
+      "source_commit": "5005c668a72d20775f4c2d060feebb2866ba1d38",
+      "source_kind": "utility_derived_published_model",
+      "source_url": "https://github.com/tshort/OpenDSS/tree/5005c668a72d20775f4c2d060feebb2866ba1d38/Distrib/EPRITestCircuits/ckt5",
+      "observation_count": 1,
+      "role_counts": {
+        "terminal": 1
+      },
+      "observed_voltage_kv": [
+        12.47
+      ],
+      "source_aliases": [
+        "3ph_vert_1c-al_#2_7stral_#2_7stral_#2_7stracsr_1/0_6/1"
+      ],
+      "rating_basis": "explicit phase WireData.normamps; engine rating equals phase minimum",
+      "phase_wire_names": [
+        "al_#2_7str",
+        "al_#2_7str",
+        "al_#2_7str"
+      ],
+      "source_voltage_class_kv": null,
+      "voltage_class_basis": "unknown",
+      "source_declared_phases": null,
+      "selectable": true,
+      "selection_blocker": null,
+      "sequence_values_basis": "phase-matrix averaged diagonal/mutual proxies for ranking; full matrices used in DSS",
+      "matrix_basis": "compiled source snapshot at source frequency; normalized from line units to per km",
+      "units": "ohm/km; nF/km; A",
+      "frequency_transfer": "R/C retained; X scales target/source; no explicit skin/ground reconstruction"
+    },
+    "nexans_abc_4x120_p123": {
+      "id": "nexans_abc_4x120",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 120,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 0.253,
+      "rac80_ohm_km": 0.315,
+      "x1_50hz_ohm_km": 0.0844,
+      "normamps": 280.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 280,
+      "rmatrix": [
+        0.315,
+        0.0,
+        0.0,
+        0.0,
+        0.315,
+        0.0,
+        0.0,
+        0.0,
+        0.315
+      ],
+      "xmatrix": [
+        0.0844,
+        0.0,
+        0.0,
+        0.0,
+        0.0844,
+        0.0,
+        0.0,
+        0.0,
+        0.0844
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    },
+    "nexans_abc_4x70_p123": {
+      "id": "nexans_abc_4x70",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 70,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 0.443,
+      "rac80_ohm_km": 0.551,
+      "x1_50hz_ohm_km": 0.0893,
+      "normamps": 196.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 196,
+      "rmatrix": [
+        0.551,
+        0.0,
+        0.0,
+        0.0,
+        0.551,
+        0.0,
+        0.0,
+        0.0,
+        0.551
+      ],
+      "xmatrix": [
+        0.0893,
+        0.0,
+        0.0,
+        0.0,
+        0.0893,
+        0.0,
+        0.0,
+        0.0,
+        0.0893
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    },
+    "nexans_abc_4x50_p123": {
+      "id": "nexans_abc_4x50",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 50,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 0.641,
+      "rac80_ohm_km": 0.796,
+      "x1_50hz_ohm_km": 0.0924,
+      "normamps": 157.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 157,
+      "rmatrix": [
+        0.796,
+        0.0,
+        0.0,
+        0.0,
+        0.796,
+        0.0,
+        0.0,
+        0.0,
+        0.796
+      ],
+      "xmatrix": [
+        0.0924,
+        0.0,
+        0.0,
+        0.0,
+        0.0924,
+        0.0,
+        0.0,
+        0.0,
+        0.0924
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    },
+    "nexans_abc_4x35_p123": {
+      "id": "nexans_abc_4x35",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 35,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 0.868,
+      "rac80_ohm_km": 1.08,
+      "x1_50hz_ohm_km": 0.0982,
+      "normamps": 134.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 134,
+      "rmatrix": [
+        1.08,
+        0.0,
+        0.0,
+        0.0,
+        1.08,
+        0.0,
+        0.0,
+        0.0,
+        1.08
+      ],
+      "xmatrix": [
+        0.0982,
+        0.0,
+        0.0,
+        0.0,
+        0.0982,
+        0.0,
+        0.0,
+        0.0,
+        0.0982
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    },
+    "nexans_abc_4x25_p123": {
+      "id": "nexans_abc_4x25",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 25,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 1.2,
+      "rac80_ohm_km": 1.49,
+      "x1_50hz_ohm_km": 0.102,
+      "normamps": 109.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 109,
+      "rmatrix": [
+        1.49,
+        0.0,
+        0.0,
+        0.0,
+        1.49,
+        0.0,
+        0.0,
+        0.0,
+        1.49
+      ],
+      "xmatrix": [
+        0.102,
+        0.0,
+        0.0,
+        0.0,
+        0.102,
+        0.0,
+        0.0,
+        0.0,
+        0.102
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    },
+    "nexans_abc_4x95_p123": {
+      "id": "nexans_abc_4x95",
+      "manufacturer": "Nexans",
+      "family": "Al XLPE ABC",
+      "cores": 4,
+      "section_mm2": 95,
+      "role": "lv_main",
+      "construction": "overhead",
+      "material": "aluminium",
+      "voltage_u0_kv": 0.6,
+      "voltage_u_kv": 1.0,
+      "rdc20_ohm_km": 0.32,
+      "rac80_ohm_km": 0.398,
+      "x1_50hz_ohm_km": 0.0868,
+      "normamps": 241.0,
+      "source_frequency_hz": 50,
+      "source_definition": "Nexans Section 5 page 21, sheet 330-05 B, June 2019",
+      "source_url": "https://www.nexans.co.nz/en/dam/jcr:10f499b6-e750-4142-b95f-2e6a87b6d334/Section%20Five.pdf",
+      "source_path": "reference_data/lv_manufacturer/nexans_aerial.pdf",
+      "source_sha256": "56ba1f561a43557e827301d7c6eee287ad38cadf663d88ec4fb82c875c21e3e9",
+      "source_page": 21,
+      "source_accessed": "2026-09-24",
+      "evidence_class": "manufacturer_catalogue_not_feeder_distribution",
+      "rating_conditions": {
+        "ambient_c": 30,
+        "conductor_c": 80,
+        "wind_m_s": 1,
+        "solar_w_m2": 1000,
+        "installation": "aerial_bundle"
+      },
+      "nphases": 3,
+      "projection_phases": [
+        1,
+        2,
+        3
+      ],
+      "ampacity_derating": 1.0,
+      "installation": "aerial_bundle",
+      "resistance_temperature_c": 80,
+      "published_normamps": 241,
+      "rmatrix": [
+        0.398,
+        0.0,
+        0.0,
+        0.0,
+        0.398,
+        0.0,
+        0.0,
+        0.0,
+        0.398
+      ],
+      "xmatrix": [
+        0.0868,
+        0.0,
+        0.0,
+        0.0,
+        0.0868,
+        0.0,
+        0.0,
+        0.0,
+        0.0868
+      ],
+      "cmatrix": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model_conversion": "Diagonal grounded per-phase equivalent; two-working-core service uses 2R/2X loop; PE excluded from normal current; no mutual/neutral displacement; short-line shunt C neglected."
+    }
+  }
+}

@@ -358,6 +358,37 @@ class DesignAssignment(StrictModel):
     reason: str = Field(min_length=1,max_length=600)
 
 
+class ResearchFactor(StrictModel):
+    axis: Literal['pv_ratio', 'load_scale']
+    origin: Literal['user', 'inferred']
+    evidence: str = Field(default='', max_length=1200)
+    reason: str = Field(min_length=1, max_length=800)
+
+
+from .research_catalog import ResearchFamily
+
+
+class ResearchPurpose(StrictModel):
+    family: ResearchFamily
+    evidence: str = Field(min_length=1,max_length=1200)
+    requested_delivery: Literal['model_preparation','execute_analysis'] = 'model_preparation'
+
+
+class ResearchDesign(StrictModel):
+    objective: str = Field(min_length=1, max_length=1600)
+    evidence: str = Field(min_length=1, max_length=12000)
+    rationale: str = Field(min_length=1, max_length=2000)
+    purposes: list[ResearchPurpose] = Field(default_factory=list,max_length=8,
+        description='Recognized scientific purposes and exact source quotes; distinguish preparing a model from executing the analysis')
+    factors: list[ResearchFactor] = Field(default_factory=list, max_length=2)
+    preserve: list[Literal['topology', 'geometry', 'equipment', 'phase_connections',
+                          'load_power', 'pv_capacity']] = Field(default_factory=list)
+    metrics: list[Literal['min_voltage_pu', 'max_voltage_pu', 'loss_kw',
+                         'max_vuf_percent','max_loading_ratio','source_kw']] = Field(default_factory=lambda: ['min_voltage_pu', 'max_voltage_pu'], min_length=1, max_length=6)
+    downstream_work: list[str] = Field(default_factory=list, max_length=12)
+    response_target: None = None
+
+
 class DesignIntent(StrictModel):
     summary: str = Field(min_length=1,max_length=1000)
     task: Literal['feeder','paired_study','inverse_design','hierarchical','hierarchical_inverse','transmission'] = 'feeder'
@@ -366,12 +397,14 @@ class DesignIntent(StrictModel):
     inverse_evidence: str = Field(default='',max_length=12000,
         description='Exact request quote grounding inverse conditions, goals and permitted search range.')
     assignments: list[DesignAssignment] = Field(default_factory=list,max_length=40)
-    pv_ratios: list[float] | None = None
-    load_scales: list[float] | None = None
+    pv_ratios: list[float] | None = Field(default=None, description='Required for paired_study, including a one-value fixed PV axis; otherwise omit. Levels must be unique.')
+    load_scales: list[float] | None = Field(default=None, description='Required for paired_study. Use [1.0] when original demand is fixed; otherwise unique positive multipliers. Omit for other tasks.')
     rule_ids: list[str] = Field(default_factory=list,max_length=32)
     blocking_questions: list[str] = Field(default_factory=list,max_length=5)
-    unsupported: list[str] = Field(default_factory=list,max_length=12)
+    unsupported: list[str] = Field(default_factory=list,max_length=12,
+        description='Blocking deliverables explicitly required in this request. Do not put future research inputs or explicitly excluded execution here; record those in research_design.downstream_work.')
     assumptions: list[str] = Field(default_factory=list,max_length=12)
+    research_design: ResearchDesign | None = None
 
     @field_validator('inverse',mode='before')
     @classmethod
@@ -383,6 +416,16 @@ class DesignIntent(StrictModel):
             import json
             return json.loads(value)
         return value
+
+
+class ResearchPlanningIntent(DesignIntent):
+    research_design: ResearchDesign | None = Field(description='Required purpose-to-design explanation for every executable research proposal; null only for unsupported or clarification results.')
+
+    @model_validator(mode='after')
+    def research_explanation(self):
+        if not self.unsupported and not self.blocking_questions and self.research_design is None:
+            raise ValueError('Provide research_design for an executable research proposal')
+        return self
 
 
 class PhaseBearing(StrictModel):
