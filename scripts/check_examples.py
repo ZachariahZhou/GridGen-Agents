@@ -1,4 +1,4 @@
-"""Run seven base examples and validate additional response/task specifications."""
+"""Run seven base examples and a revision; validate response/task specifications."""
 import argparse
 import json
 import tempfile
@@ -14,6 +14,7 @@ def check_all(directory):
     from feeder_agents.transmission import run_transmission
     from feeder_agents.response_schema import ResponseDesignPlan
     from feeder_agents.research_schema import ResearchTaskPlan
+    from feeder_agents.revisions import RevisionPlan, revise_case
 
     root = Path(__file__).resolve().parents[1]
     records = []
@@ -26,6 +27,10 @@ def check_all(directory):
             result = run_hierarchy(config, directory, path.stem)
         elif path.stem.startswith('transmission_'):
             result = run_transmission(config, directory, path.stem)
+        elif path.stem.startswith('revision_'):
+            RevisionPlan.model_validate(config)
+            revised = revise_case(directory, 'distribution_radial', path.stem, plan=config)
+            result = revised['outcome']
         elif path.stem.startswith(('response_', 'research_')):
             schema = ResearchTaskPlan if path.stem.startswith('research_') else ResponseDesignPlan
             schema.model_validate(config)
@@ -40,7 +45,7 @@ def check_all(directory):
         records.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
         assert result['accepted'] == expected, f'Example did not pass: {row}'
-    assert len(records) == 7, 'Review the example registry after changing the selection'
+    assert len(records) == 8, 'Review the example registry after changing the selection'
     return dict(examples=records, all_accepted=True, protocol_specs=protocols, external_llm_calls=0)
 
 

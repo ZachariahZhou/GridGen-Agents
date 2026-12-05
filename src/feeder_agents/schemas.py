@@ -9,21 +9,47 @@ class StrictModel(BaseModel):
 
 class PhaseDesign(StrictModel):
     mode: Literal['balanced','unbalanced'] = 'balanced'
-    load_phase_weights: list[float] = Field(default_factory=lambda:[.5,.3,.2],min_length=3,max_length=3)
+    load_phase_weights: list[float] = Field(default_factory=lambda:[1/3]*3,min_length=3,max_length=3,
+        description='Positive fractions summing to one. Balanced mode uses equal shares; unbalanced defaults to 0.5/0.3/0.2.')
     pv_phase_weights: list[float] | None = Field(default=None,min_length=3,max_length=3)
     single_phase_laterals: int | None = Field(default=None,ge=0,le=2000)
     two_phase_laterals: int | None = Field(default=None,ge=0,le=2000)
     max_vuf_percent: float = Field(default=2,gt=0,le=20,description='Research negative/positive-sequence voltage ratio limit, not regulatory certification.')
 
+    @model_validator(mode='before')
+    @classmethod
+    def mode_defaults(cls, value):
+        if isinstance(value, dict) and value.get('load_phase_weights') is None:
+            value = dict(value)
+            value['load_phase_weights'] = [.5,.3,.2] if value.get('mode')=='unbalanced' else [1/3]*3
+        return value
+
     @model_validator(mode='after')
     def weights(self):
         import math
+        if self.mode=='balanced':
+            for field in ('load_phase_weights','pv_phase_weights'):
+                vector=getattr(self,field)
+                if (vector is not None and all(math.isfinite(x) and x>0 for x in vector)
+                        and max(vector)-min(vector)<=1.000001e-4
+                        and abs(sum(vector)-1)<=1.000001e-4):
+                    setattr(self,field,[1/3]*3)
         for weights in (self.load_phase_weights,self.pv_phase_weights):
             if weights is not None and (any(not math.isfinite(x) or x<=0 for x in weights) or not math.isclose(sum(weights),1,abs_tol=1e-9)):
                 raise ValueError('Phase weights must be three positive fractions summing to1')
-        if self.mode=='balanced' and (self.pv_phase_weights is not None or self.load_phase_weights!=[.5,.3,.2]
-                or self.single_phase_laterals not in (None,0) or self.two_phase_laterals not in (None,0)):
-            raise ValueError('Explicit unequal phase weights or reduced-phase laterals require unbalanced mode')
+        if self.mode=='balanced':
+            for field in ('load_phase_weights','pv_phase_weights'):
+                vector=getattr(self,field)
+                if vector is None:continue
+                # Preserve the ignored default sentinel in legacy saved specs.
+                if field=='load_phase_weights' and vector==[.5,.3,.2]:continue
+                if max(vector)-min(vector)>1.000001e-4:
+                    raise ValueError('Explicit unequal phase weights require unbalanced mode')
+                # Four-decimal thirds are representation rounding. Any explicit
+                # source vector remains independently checked by the ledger.
+                setattr(self,field,[1/3]*3)
+            if self.single_phase_laterals not in (None,0) or self.two_phase_laterals not in (None,0):
+                raise ValueError('Reduced-phase laterals require unbalanced mode')
         return self
 
 
@@ -156,6 +182,12 @@ class ExperimentSpec(StrictModel):
     total_kw_min: float = Field(default=1000, gt=0, le=50000)
     total_kw_max: float = Field(default=2000, gt=0, le=50000)
     voltage_kv: float = 10
+    voltage_min_pu: float | None = Field(default=None, gt=0,
+        description='Optional lower AC bus-voltage bound; intersected with the native research voltage band.')
+    voltage_max_pu: float | None = Field(default=None, gt=0,
+        description='Optional upper AC bus-voltage bound; intersected with the native research voltage band.')
+    max_loading_ratio: float | None = Field(default=None, gt=0, le=1,
+        description='Optional maximum line-current/catalogue-ampacity ratio; cannot relax the native thermal limit.')
     frequency_hz: Literal[50] = 50
     power_factor: float = Field(default=0.95, ge=0.5, le=1)
     pv_ratio: float = Field(default=0, ge=0, le=3,
@@ -203,6 +235,13 @@ class ExperimentSpec(StrictModel):
     def ordered_ranges(self):
         from .voltage import voltage_profile
         profile = voltage_profile(self.voltage_kv)
+        lower, upper = profile['research_voltage']
+        if self.voltage_min_pu is not None:
+            lower = max(lower, self.voltage_min_pu)
+        if self.voltage_max_pu is not None:
+            upper = min(upper, self.voltage_max_pu)
+        if lower > upper:
+            raise ValueError('Requested voltage bounds have no overlap with the native research voltage band')
         if profile['tier'] == 'lv' and self.load_semantics == 'high_voltage_users':
             raise ValueError('Low-voltage cases cannot use high_voltage_users semantics')
         if profile['tier'] != 'mv' and self.scenario.layout in {'empirical_tree', 'rural_villages'}:

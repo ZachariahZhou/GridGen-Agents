@@ -1,0 +1,15 @@
+include README.md CHANGELOG.md LICENSE THIRD_PARTY.md app.py requirements-tested.txt .env.example
+include streamlit_app.py requirements.txt packages.txt
+include .streamlit/config.toml .streamlit/secrets.toml.example
+recursive-include docs *.md
+recursive-include examples *.yaml
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include third_party *.txt
+recursive-include src/feeder_agents/data *.json
+global-exclude *.py[cod]
+prune workspace
+prune experiments
+prune deliverables
+prune reference_data
+prune build

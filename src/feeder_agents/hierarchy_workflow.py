@@ -77,7 +77,7 @@ def visualization(feeder,result,checks):
             x,y=xy[b.id]
             svg.append(f'<text x="{x+9}" y="{y-9}" font-family="Arial, sans-serif" font-size="11" fill="#45566b">{html.escape(b.id)}</text>')
     body=''.join(svg)
-    state='Passed' if checks['accepted'] else 'Failed'
+    state='\u901a\u8fc7' if checks['accepted'] else '\u672a\u901a\u8fc7'
     analysis=feeder.design_evidence.get('lv_equipment',{})
     decision=analysis.get('installation_decision')
     analysis_text=(decision['reason'] if decision else analysis.get('decision_notice',analysis.get('decision_source','\u65e7\u6a21\u578b')))
@@ -85,10 +85,10 @@ def visualization(feeder,result,checks):
         analysis_text='；'.join(r['name']+'：'+r['decision']['selected']+' — '+r['decision']['reason'] for r in analysis['regions'])
     analysis_html=html.escape(str(analysis.get('installation',''))+'：'+analysis_text)
     topology=feeder.design_evidence.get('resolved_mv_topology',{}).get('family','legacy balanced_tree')
-    return svg_page('MV-LV distribution feeder','MV-transformer-LV-customer network · Synthetic spatial coordinates',body,
-        [('MV','#356a93'),('Transformer (square)','#ba8545'),('LV','#318579'),('Customers','#84719a'),('Normally-open tie (NO)','#bd7628'),('Line limit violation','#b64b4b')],
-        [('Buses',len(feeder.buses)),('Transformers',len(feeder.transformers)),('Customers',len(feeder.loads)),('Acceptance',state)],
-        notes='MV topology: '+topology+'; normally-open ties: '+str(len(feeder.tie_lines))+'LV installation: '+str(analysis.get('installation',''))+' · '+analysis_text)
+    return svg_page('\u591a\u7535\u538b\u914d\u7535\u7f51\u7edc · MV–LV feeder','\u4e2d\u538b—\u914d\u53d8—\u4f4e\u538b—\u7528\u6237 · \u5408\u6210\u7a7a\u95f4\u5750\u6807',body,
+        [('\u4e2d\u538b','#356a93'),('\u914d\u53d8（\u65b9\u5f62）','#ba8545'),('\u4f4e\u538b','#318579'),('\u7528\u6237','#84719a'),('\u5e38\u5f00\u8054\u7edc NO','#bd7628'),('\u7ebf\u8def\u8d8a\u9650','#b64b4b')],
+        [('\u6bcd\u7ebf',len(feeder.buses)),('\u914d\u53d8',len(feeder.transformers)),('\u7528\u6237',len(feeder.loads)),('\u9a8c\u6536',state)],
+        notes='\u4e2d\u538b\u62d3\u6251：'+topology+'；\u5e38\u5f00\u8054\u7edc\u7ebf '+str(len(feeder.tie_lines))+' \u6761（\u6a59\u8272\u70b9\u5212\u7ebf，\u7a7a\u5fc3\u5706 NO）；\u5b9e\u9645\u8fd0\u884c\u5f84\u5411。\u5b9e\u7ebf：\u67b6\u7a7a；\u865a\u7ebf：\u7535\u7f06。\u7b49\u6bd4\u4f8b\u5408\u6210\u5750\u6807，\u4ea4\u53c9\u4e0d\u4ee3\u8868\u8fde\u63a5，\u975eGIS；\u7b49\u6548\u63a5\u5730，\u65e0\u663e\u5f0f\u4e2d\u6027\u7ebf。\u4f4e\u538b\u6577\u8bbe：'+str(analysis.get('installation',''))+' · '+analysis_text)
 
 
 def _solve(master,connection):
@@ -113,7 +113,7 @@ def solve_isolated(master,timeout=45):
         if process.is_alive():process.kill();process.join(timeout=1)
 
 
-def run_hierarchy(spec,workspace,run_id,*,agent_feedback=False,feedback_model=None,feedback_rounds=3,request="",local_topology=False,use_memory=True,protect_customer_allocation=None):
+def run_hierarchy(spec,workspace,run_id,*,agent_feedback=False,feedback_model=None,feedback_rounds=3,request="",local_topology=False,use_memory=True,protect_customer_allocation=None,electrical_memory=False):
     from .rules import data
     if protect_customer_allocation is None:
         protect_customer_allocation='customer_allocation' in (spec.model_fields_set if isinstance(spec,HierarchicalSpec) else spec)
@@ -157,7 +157,10 @@ def run_hierarchy(spec,workspace,run_id,*,agent_feedback=False,feedback_model=No
                 if agent_feedback:
                     from .hierarchy_feedback import run_feedback
                     from .verified_memory import VerifiedMemory
-                    revised=run_feedback(feeder,spec,result,folder/'feedback',model=feedback_model,max_rounds=feedback_rounds,request=request,local_topology=local_topology,protect_customer_allocation=protect_customer_allocation,experience_store=VerifiedMemory(Path(workspace)/'feedback_experiences.sqlite') if use_memory else None)
+                    from .electrical_memory import ElectricalRepairMemory
+                    store=(ElectricalRepairMemory(Path(workspace)/'electrical_repair_experiences.sqlite') if electrical_memory
+                           else VerifiedMemory(Path(workspace)/'feedback_experiences.sqlite')) if use_memory else None
+                    revised=run_feedback(feeder,spec,result,folder/'feedback',model=feedback_model,max_rounds=feedback_rounds,request=request,local_topology=local_topology,protect_customer_allocation=protect_customer_allocation,experience_store=store)
                     feeder=revised['feeder'];result=revised['simulation'];checks=revised['checks']
                     feedback={k:v for k,v in revised['report'].items() if k not in ('trace','model_calls')}
                     atomic_json(folder/'feeder.json',feeder.model_dump())
@@ -185,19 +188,19 @@ def run_hierarchy(spec,workspace,run_id,*,agent_feedback=False,feedback_model=No
         accepted=sum(s['accepted'] for s in samples)
         from .lv_equipment import resolve_installation
         lv_profile,lv_installation=resolve_installation(spec)
-        report=f'MV/LV research feeder: {spec.voltage_kv}/{spec.lv_voltage_kv}kV；{spec.transformer_count} transformers; {spec.users} single-phase customers; {spec.n_buses} total buses. Attempted {spec.count} cases; accepted {accepted}.\n\nLV catalog: {lv_profile}; installation: {lv_installation}. Product data and impedance-equivalent conversions are recorded separately. Transformer parameters are selected jointly with transfer assumptions recorded. Equivalent grounding excludes neutral displacement, time series and protection validation.'
+        report=f'\u591a\u7535\u538b\u79d1\u7814\u9988\u7ebf：{spec.voltage_kv}/{spec.lv_voltage_kv}kV；{spec.transformer_count}\u53f0\u914d\u53d8；{spec.users}\u4e2a\u5355\u76f8\u7528\u6237；{spec.n_buses}\u4e2a\u603b\u6bcd\u7ebf。\u5c1d\u8bd5{spec.count}\u4f8b，\u901a\u8fc7{accepted}\u4f8b。\n\n\u4f4e\u538b\u76ee\u5f55：{lv_profile}；\u6577\u8bbe：{lv_installation}。\u4ea7\u54c1\u548c\u963b\u6297\u7b49\u503c\u8f6c\u6362\u5206\u522b\u8bb0\u5f55，\u914d\u53d8\u53c2\u6570\u6210\u5957\u9009\u53d6\u5e76\u8bb0\u5f55\u8fc1\u79fb。\u7b49\u6548\u63a5\u5730\u6a21\u578b，\u4e0d\u542b\u4e2d\u6027\u7ebf\u4f4d\u79fb、\u65f6\u5e8f\u548c\u4fdd\u62a4\u9a8c\u8bc1。'
         from .hierarchy_topology_design import resolve_mv_topology,resolve_lv_topology
-        report+='\n\nMV topology: '+resolve_mv_topology(spec).family+'; LV topology: '+resolve_lv_topology(spec)+'. Ring configurations retain normally-open ties. Energized connectivity is radial with one equivalent source; multi-source operation and N-1 security are not guaranteed.'
-        report+='\n\nEach structure_diagnostic.json records graph structure and modeling simplifications. Electrical acceptance does not establish statistical similarity to the population of real feeders.'
+        report+='\n\n\u4e2d\u538b\u62d3\u6251：'+resolve_mv_topology(spec).family+'；\u4f4e\u538b\u62d3\u6251：'+resolve_lv_topology(spec)+'。\u73af\u7f51\u4fdd\u7559\u5e38\u5f00\u8054\u7edc\u7ebf，\u5e26\u7535\u8fde\u63a5\u4e3a\u5355\u7b49\u6548\u7535\u6e90\u5f84\u5411\u56fe；\u4e0d\u4ee3\u8868\u591a\u7535\u6e90\u6216N-1\u4fdd\u8bc1。'
+        report+='\n\n\u5404\u6837\u672c structure_diagnostic.json \u5355\u72ec\u8bb0\u5f55\u56fe\u7ed3\u6784\u4e0e\u5efa\u6a21\u7b80\u5316。\u7535\u6c14\u901a\u8fc7\u4e0d\u7b49\u4e8e\u771f\u5b9e\u9988\u7ebf\u603b\u4f53\u7684\u7edf\u8ba1\u76f8\u4f3c\u6027\u5df2\u9a8c\u8bc1。'
         from .installation_planning import decision_summary
         report+='\n\n'+decision_summary(spec)
         if spec.structure_targets is not None:
-            report+='\n\nExplicit structure targets: '+json.dumps(spec.structure_targets.model_dump(exclude_none=True),ensure_ascii=False)+'. Depth counts energized MV hops from the source; transformer-distance statistics exclude the source. Unmet targets prevent acceptance. Absence of a permitted local action does not prove global infeasibility.'
+            report+='\n\n\u663e\u5f0f\u7ed3\u6784\u76ee\u6807：'+json.dumps(spec.structure_targets.model_dump(exclude_none=True),ensure_ascii=False)+'。\u6df1\u5ea6\u4ece\u7535\u6e90\u6309\u4e2d\u538b\u5e26\u7535\u8fb9\u8ba1\u8df3\u6570；\u914d\u53d8\u8ddd\u79bb\u7edf\u8ba1\u975e\u6e90\u4e2d\u538b\u8282\u70b9。\u672a\u6ee1\u8db3\u76ee\u6807\u4e0d\u9a8c\u6536；\u65e0\u5408\u6cd5\u5c40\u90e8\u52a8\u4f5c\u4e0d\u7b49\u540c\u4e8e\u5168\u5c40\u4e0d\u53ef\u884c。'
         if agent_feedback:
-            report+='\n\nFeedback loop: the agent selects equipment or permitted local topology repairs from measured evidence. The executor checks invariants and recalculates, with at most '+str(feedback_rounds)+' rounds per case.\n'+ '\n'.join(s['sample_id']+'：'+s.get('feedback',{}).get('stop_reason',s.get('error','Incomplete')) for s in samples)
+            report+='\n\n\u8bc4\u4f30\u53cd\u9988\u5faa\u73af：Agent\u4f9d\u636e\u91cf\u6d4b\u9009\u62e9\u8bbe\u5907\u6216\u83b7\u51c6\u7684\u5c40\u90e8\u62d3\u6251\u4fee\u590d\u5de5\u5177，\u7a0b\u5e8f\u6821\u9a8c\u56fa\u5b9a\u6761\u4ef6\u5e76\u91cd\u65b0\u8ba1\u7b97；\u6bcf\u4f8b\u6700\u591a'+str(feedback_rounds)+'\u8f6e。\n'+ '\n'.join(s['sample_id']+'：'+s.get('feedback',{}).get('stop_reason',s.get('error','\u672a\u5b8c\u6210')) for s in samples)
         (root/'report.md').write_text(report)
-        rows=''.join(f'<li><a href="{s["sample_id"]}/visualization.html">{s["sample_id"]}</a>：'+('Passed' if s['accepted'] else 'Failed')+'</li>' for s in samples)
-        (root/'index.html').write_text('<meta charset="utf-8"><h1>MV/LV research cases</h1><p>'+html.escape(report)+'</p><ul>'+rows+'</ul><a href="dataset.zip">Download OpenDSS models and validation evidence</a>')
+        rows=''.join(f'<li><a href="{s["sample_id"]}/visualization.html">{s["sample_id"]}</a>：'+('\u901a\u8fc7' if s['accepted'] else '\u672a\u901a\u8fc7')+'</li>' for s in samples)
+        (root/'index.html').write_text('<meta charset="utf-8"><h1>\u4e2d\u4f4e\u538b\u5206\u5c42\u79d1\u7814\u6848\u4f8b</h1><p>'+html.escape(report)+'</p><ul>'+rows+'</ul><a href="dataset.zip">\u4e0b\u8f7dOpenDSS、\u6a21\u578b\u4e0e\u9a8c\u8bc1\u7ed3\u679c</a>')
         with zipfile.ZipFile(root/'dataset.zip','w',zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(root.rglob('*')):
                 if path.is_file() and path.name not in ('.lock','dataset.zip','result.json'):archive.write(path,path.relative_to(root))

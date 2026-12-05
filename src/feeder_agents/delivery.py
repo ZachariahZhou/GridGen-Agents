@@ -3,11 +3,14 @@ from .delivery_recovery import generate,recover_delivery
 
 
 def execute_delivery(brief,root,run_id,request,model,*,feedback=True,recovery=True,
-                     rounds=None,recovery_rounds=2,memory=True,local_topology=False,workers=1):
+                     rounds=None,recovery_rounds=2,memory=True,local_topology=False,workers=1,
+                     planning_experience=None):
     from .planning_memory import PlanningMemory
-    store=None;memory_report=None
+    # An explicit planning store/policy is independent of physical repair
+    # memory. Preserve its advice/retrieval behavior through recovery.
+    store=planning_experience;memory_report=None
     metadata=brief.get('planning_memory')
-    if memory and metadata:
+    if store is None and memory and metadata:
         try:store=PlanningMemory(metadata['path'],mode=metadata['mode'])
         except Exception as exc:memory_report=dict(error=str(exc),promoted_episodes=0)
     options=dict(feedback=feedback,rounds=rounds,memory=memory)

@@ -255,10 +255,10 @@ def visualization(case,metadata,checks):
     metrics=checks.get('metrics',{})
     voltage=metrics.get('min_voltage_pu');voltage_text=f'{voltage:.4f} pu' if voltage is not None else '—'
     voltage_label='/'.join(f'{v:g}' for v in sorted(set(case['bus'][:,9]),reverse=True))
-    return svg_page('Transmission network',f"{voltage_label} kV · Balanced positive-sequence model · Synthetic spatial coordinates",''.join(body),
-        [('Slack bus (square)','#ba8545'),('PV bus (triangle)','#318579'),('PQ bus (circle)','#536a81'),('Lines','#8295a7'),('Transformer (dashed)','#ba8545')],
-        [('Buses',len(points)),('Generators',len(case['gen'])),('Minimum voltage',voltage_text),('Acceptance','Passed' if checks['accepted'] else 'Failed')],
-        notes='Symbols indicate bus type, not voltage level. Synthetic coordinates are shown at equal scale, not as GIS data. Metrics come from AC power-flow validation.')
+    return svg_page('\u8f93\u7535\u7f51\u7edc · Transmission network',f"{voltage_label} kV · \u5e73\u8861\u6b63\u5e8f\u6a21\u578b · \u5408\u6210\u7a7a\u95f4\u5750\u6807",''.join(body),
+        [('\u5e73\u8861\u6bcd\u7ebf（\u65b9\u5f62）','#ba8545'),('PV\u6bcd\u7ebf（\u4e09\u89d2）','#318579'),('PQ\u6bcd\u7ebf（\u5706\u5f62）','#536a81'),('\u7ebf\u8def','#8295a7'),('\u53d8\u538b\u5668（\u865a\u7ebf）','#ba8545')],
+        [('\u6bcd\u7ebf',len(points)),('\u53d1\u7535\u673a',len(case['gen'])),('\u6700\u4f4e\u7535\u538b',voltage_text),('\u9a8c\u6536','\u901a\u8fc7' if checks['accepted'] else '\u672a\u901a\u8fc7')],
+        notes='\u7b26\u53f7\u8868\u793a\u6bcd\u7ebf\u7c7b\u578b，\u4e0d\u8868\u793a\u7535\u538b\u9ad8\u4f4e。\u5750\u6807\u7b49\u6bd4\u4f8b\u663e\u793a，\u975eGIS；\u6307\u6807\u6765\u81ea\u4ea4\u6d41\u6f6e\u6d41\u6821\u9a8c。')
 
 
 def read_transmission_result(root):
@@ -311,11 +311,11 @@ def run_transmission(spec,workspace,run_id,*,agent_feedback=False,feedback_model
                 row=dict(sample_id=path.name,seed=seed,accepted=False,error=f'{type(exc).__name__}: {exc}');rows.append(row);atomic_json(path/'error.json',row)
         accepted=sum(r['accepted'] for r in rows)
         voltage_label='/'.join(str(v.kv) for v in spec.voltage_layers) if spec.voltage_layers else str(spec.voltage_kv)
-        report=f'Transmission research model: {voltage_label}kV，{spec.n_buses} buses; {spec.n_generators} static generators; {spec.total_mw}MW；{spec.topology}. Generated {spec.count} cases; {accepted} passed AC power flow and constraint checks.\n\nMATPOWER v2 models include per-case parameter provenance and assumptions. Voltage-dependent engineering parameters are converted using length and base quantities and then checked. The objective is plausible research cases, not exact replication of real-network distributions. Time series, dynamics, OPF and N-1 validation are not included.'
-        report+=f'\n\nTarget constraints: {len(spec.targets)}; internal validation conditions: {len(spec.validation_conditions)}; applicable document rules: {len(spec.document_rules)}; agent feedback '+('enabled' if agent_feedback else 'disabled')+'。'
+        report=f'\u8f93\u7535\u7f51\u79d1\u7814\u6a21\u578b：{voltage_label}kV，{spec.n_buses}\u6bcd\u7ebf，{spec.n_generators}\u53f0\u9759\u6001\u53d1\u7535\u673a，\u603b\u8d1f\u8377{spec.total_mw}MW；{spec.topology}。\u751f\u6210{spec.count}\u4f8b，\u4ea4\u6d41\u6f6e\u6d41\u4e0e\u7ea6\u675f\u68c0\u67e5\u901a\u8fc7{accepted}\u4f8b。\n\nMATPOWER v2\u6a21\u578b\u53ca\u9010\u4f8b\u53c2\u6570\u6765\u6e90/\u5047\u8bbe\u968f\u6587\u4ef6\u4ea4\u4ed8。\u53c2\u6570\u6309\u7535\u538b\u5206\u7ea7\u7684\u5de5\u7a0b\u5178\u578b\u503c\u751f\u6210，\u6309\u957f\u5ea6\u4e0e\u57fa\u51c6\u91cf\u6362\u7b97\u5e76\u6838\u5bf9；\u4ee5\u5de5\u7a0b\u5408\u7406\u6027\u4e3a\u76ee\u6807，\u4e0d\u8981\u6c42\u590d\u523b\u771f\u5b9e\u7f51\u7edc\u5206\u5e03；\u4e0d\u5305\u542b\u65f6\u5e8f、\u52a8\u6001、OPF\u6216N-1\u9a8c\u8bc1。'
+        report+=f'\n\n\u76ee\u6807\u7ea6\u675f{len(spec.targets)}\u9879，\u5185\u90e8\u6821\u9a8c\u6761\u4ef6{len(spec.validation_conditions)}\u7ec4，\u9002\u7528\u6587\u6863\u89c4\u5219{len(spec.document_rules)}\u6761；Agent\u53cd\u9988'+('\u5df2\u5f00\u542f' if agent_feedback else '\u672a\u5f00\u542f')+'。'
         (root/'report.md').write_text(report)
         links=''.join(f'<li><a href="{r["sample_id"]}/visualization.html">{r["sample_id"]}</a>: {r["accepted"]} · <a href="{r["sample_id"]}/case_generated.m">MATPOWER</a></li>' for r in rows if 'error' not in r)
-        (root/'index.html').write_text('<meta charset="utf-8"><h1>Transmission research models</h1><p>'+html.escape(report)+'</p><ul>'+links+'</ul>')
+        (root/'index.html').write_text('<meta charset="utf-8"><h1>\u8f93\u7535\u7f51\u79d1\u7814\u6a21\u578b</h1><p>'+html.escape(report)+'</p><ul>'+links+'</ul>')
         with zipfile.ZipFile(root/'dataset.zip','w',zipfile.ZIP_DEFLATED) as z:
             for p in sorted(root.rglob('*')):
                 if p.is_file() and p.name not in ('.lock','dataset.zip','result.json'):z.write(p,p.relative_to(root))

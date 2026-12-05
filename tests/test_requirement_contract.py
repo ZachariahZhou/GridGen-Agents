@@ -52,7 +52,7 @@ def test_capability_mapping_does_not_erase_real_unsupported_requirement():
     from feeder_agents.requirements import validate_ledger
     r=ledger('phase_design.mode','unbalanced');r.model_family='hierarchical'
     r.requirements[0].disposition='unsupported';r.requirements[0].reason='\u6ca1\u6709phase_design\u5b57\u6bb5'
-    with pytest.raises(ValueError,match='built-in'):validate_ledger('\u4e09\u76f8\u4e0d\u5e73\u8861',r)
+    with pytest.raises(ValueError,match='\u5185\u5efa'):validate_ledger('\u4e09\u76f8\u4e0d\u5e73\u8861',r)
     r.requirements[0].target_field='neutral_displacement';r.requirements[0].reason='\u4e0d\u652f\u6301\u4e2d\u6027\u7ebf\u4f4d\u79fb'
     validate_ledger('\u4e09\u76f8\u4e0d\u5e73\u8861',r)
 

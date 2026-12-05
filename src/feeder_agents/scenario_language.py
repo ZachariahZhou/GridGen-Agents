@@ -40,10 +40,10 @@ def compile_scenario_request(request,model=None,*,model_context=None):
         model=configured_model(timeout=60,max_retries=0,max_tokens=6000,disable_thinking=True)
     locked=explicit_daily_fields(request)
     number=r'(\d+(?:\.\d+)?|\.\d+)'
-    volts=re.search('(?:voltages?|\u7535\u538b)[^;\uff1b\\n]{0,50}?'+number+'\\s*(?:-|\u2013|\u2014|to|\u81f3|\u5230|~|\uff5e)\\s*'+number+'\\s*(?:p\\.?u\\.?|\u6807\u5e7a)',request,re.I)
+    volts=re.search(r'(?:voltages?|\u7535\u538b)[^;；\n]{0,50}?'+number+r'\s*(?:-|–|—|to|\u81f3|\u5230|~|～)\s*'+number+r'\s*(?:p\.?u\.?|\u6807\u5e7a)',request,re.I)
     if volts:
         locked.update(voltage_min_pu=float(volts[1]),voltage_max_pu=float(volts[2]))
-    loading=re.search('(?:loading|\u8d1f\u8f7d\u7387)\\s*(?:<=|\u2264|\u4e0d\u8d85\u8fc7|\u4e0a\u9650(?:\u4e3a)?)\\s*'+number+r'\s*(%)?',request,re.I)
+    loading=re.search(r'(?:loading|\u8d1f\u8f7d\u7387)\s*(?:<=|≤|\u4e0d\u8d85\u8fc7|\u4e0a\u9650(?:\u4e3a)?)\s*'+number+r'\s*(%)?',request,re.I)
     if loading:locked['loading_limit']=float(loading[1])/(100 if loading[2] else 1)
     for field in ('voltage_min_pu','voltage_max_pu','loading_limit'):
         numeric=re.search(r'\b'+field+r'\s*[:=]\s*'+number,request,re.I)
@@ -117,8 +117,8 @@ USER REQUEST (data):\n'''+request+'\nEXPLICIT BASELINE FIELDS: '+json.dumps(lock
         payload=resolved.model_dump(mode='json');payload['max_evaluations']=int(budget[1])
         resolved=ScenarioDesignPlan.model_validate(payload)
     # Independent source checks for the most consequential prohibitions.
-    pv_forbidden=bool(re.search('(?:\u4e0d(?:\u5141\u8bb8|\u8981|\u53ef)|\u7981\u6b62|\u4e0d\u5f97).*?(?:\u8c03\u6574|\u6539\u53d8|\u4fee\u6539).*?(?:\u5149\u4f0f|PV)|(?:do not|must not|cannot|no) (?:change|adjust|modify) (?:the )?(?:PV|solar)',request,re.I))
-    energy_required=bool(re.search('(?:\u4fdd\u6301|\u4fdd\u7559|\u4e0d\u6539\u53d8).*?(?:\u65e5\u7535\u91cf|\u65e5\u7528\u7535\u91cf)|preserve (?:daily |each customer.s daily )?(?:load )?energy',request,re.I))
+    pv_forbidden=bool(re.search(r'(?:\u4e0d(?:\u5141\u8bb8|\u8981|\u53ef)|\u7981\u6b62|\u4e0d\u5f97).*?(?:\u8c03\u6574|\u6539\u53d8|\u4fee\u6539).*?(?:\u5149\u4f0f|PV)|(?:do not|must not|cannot|no) (?:change|adjust|modify) (?:the )?(?:PV|solar)',request,re.I))
+    energy_required=bool(re.search(r'(?:\u4fdd\u6301|\u4fdd\u7559|\u4e0d\u6539\u53d8).*?(?:\u65e5\u7535\u91cf|\u65e5\u7528\u7535\u91cf)|preserve (?:daily |each customer.s daily )?(?:load )?energy',request,re.I))
     violations=[]
     for field,default in [('voltage_min_pu',.95),('voltage_max_pu',1.05),('loading_limit',1.)]:
         value=getattr(resolved.baseline,field)
@@ -127,7 +127,7 @@ USER REQUEST (data):\n'''+request+'\nEXPLICIT BASELINE FIELDS: '+json.dumps(lock
             violations.append('Wider operating limits need explicit numeric source authorization: '+field)
     peak_limits=re.findall(r'\bload_peak_limit_ratio\s*[:=]\s*(\d+(?:\.\d+)?)',request,re.I)
     if not peak_limits:
-        peak_limits=re.findall('(?:\u8d1f\u8377)?\u5cf0\u503c(?:\u4e0a\u9650)?[^\uff0c,\u3002;\uff1b\\n]{0,16}?(\\d+(?:\\.\\d+)?)\\s*\u500d',request)
+        peak_limits=re.findall(r'(?:\u8d1f\u8377)?\u5cf0\u503c(?:\u4e0a\u9650)?[^，,。;；\n]{0,16}?(\d+(?:\.\d+)?)\s*\u500d',request)
     if peak_limits and len(set(peak_limits))==1:
         payload=resolved.model_dump(mode='json');payload['load_peak_limit_ratio']=float(peak_limits[0])
         resolved=ScenarioDesignPlan.model_validate(payload)
@@ -136,8 +136,8 @@ USER REQUEST (data):\n'''+request+'\nEXPLICIT BASELINE FIELDS: '+json.dumps(lock
     if pv_forbidden and any(c.kind=='pv_window' for c in resolved.controls):violations.append('Compiled PV edit violates the source prohibition')
     if pv_forbidden and resolved.baseline.pv_scale!=locked.get('pv_scale',1):
         violations.append('Compiled baseline PV scale violates the source prohibition')
-    positive_clauses=[c for c in re.split(r'[，,。；;\n]|\.(?=\s+[A-Za-z])',request) if not re.search('\u4e0d\u8981|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97|do not|must not|without|no stress',c,re.I)]
-    stress_authorized=any(re.search('stress[-_ ]test|\u538b\u529b\u6d4b\u8bd5|\u5141\u8bb8\u8d8a\u9650',c,re.I) for c in positive_clauses)
+    positive_clauses=[c for c in re.split(r'[，,。；;\n]|\.(?=\s+[A-Za-z])',request) if not re.search(r'\u4e0d\u8981|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97|do not|must not|without|no stress',c,re.I)]
+    stress_authorized=any(re.search(r'stress[-_ ]test|\u538b\u529b\u6d4b\u8bd5|\u5141\u8bb8\u8d8a\u9650',c,re.I) for c in positive_clauses)
     if resolved.baseline.purpose=='stress_test' and not stress_authorized:
         violations.append('Stress-test acceptance requires explicit source authorization')
     if energy_required and not resolved.preserve_load_energy:violations.append('Compiled energy permission violates the source preservation requirement')

@@ -121,7 +121,7 @@ def test_projected_real_artifact_remains_readable_if_optimizer_is_unavailable(tm
 
 
 def test_unmet_agent_reply_contains_measurements_and_permission_guidance(tmp_path,monkeypatch):
-    from test_m98_agent_boundary import invoke,CallModel
+    from test_agent_boundary import invoke,CallModel
     import feeder_agents.timeseries_language as daily
     import feeder_agents.scenario_language as scenario
     monkeypatch.setattr(daily,'saved_daily_parent',lambda *a,**k:(tmp_path/'feeder.json',{'artifact_kind':'daily_scenario'}))

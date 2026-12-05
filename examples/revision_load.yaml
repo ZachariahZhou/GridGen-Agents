@@ -1,0 +1,6 @@
+feedback: Increase total load by 10 percent while preserving topology, voltage and geometry.
+actions:
+  - kind: load_scale
+    value: 1.1
+    evidence: Increase total load by 10 percent
+preserve: [topology, voltage, geometry]

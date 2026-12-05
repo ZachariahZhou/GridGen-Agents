@@ -477,10 +477,10 @@ def _batch_index(root, summary):
         rows.append(f'<tr><td><a href="{name}/visualization.html">{name}</a></td>'
                     f'<td>{s["accepted"]}</td><td>{s["operational_pass"]}</td>'
                     f'<td>{s.get("load_count", "—")}</td><td>{s.get("min_voltage_pu", "—")}</td></tr>')
-    (root / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Feeder experiment</title>'
+    (root / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>\u9988\u7ebf\u5b9e\u9a8c</title>'
         '<style>body{font:16px system-ui;max-width:1100px;margin:40px auto}td,th{padding:10px;border-bottom:1px solid #ddd}</style>'
-        f'<h1>Experiment {html.escape(root.name)}</h1><p>Accepted {summary["accepted"]} / attempted {summary["attempted"]}; research checks do not constitute complete planning certification.</p>'
-        '<a href="dataset.zip">Download dataset ZIP</a><table><tr><th>Sample</th><th>Accepted</th><th>Operating checks passed</th><th>Load points</th><th>Minimum voltage (pu)</th></tr>'
+        f'<h1>\u5b9e\u9a8c {html.escape(root.name)}</h1><p>\u63a5\u53d7 {summary["accepted"]} / \u5c1d\u8bd5 {summary["attempted"]}；\u7814\u7a76\u68c0\u67e5，\u4e0d\u4ee3\u8868\u5b8c\u6574\u89c4\u8303\u8ba4\u8bc1。</p>'
+        '<a href="dataset.zip">\u4e0b\u8f7d\u6570\u636e\u96c6 ZIP</a><table><tr><th>\u6837\u672c</th><th>\u63a5\u53d7</th><th>\u8fd0\u884c\u5408\u683c</th><th>\u8d1f\u8377\u70b9</th><th>\u6700\u4f4e\u7535\u538b pu</th></tr>'
         + ''.join(rows) + '</table>', encoding='utf-8')
 
 

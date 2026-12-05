@@ -24,6 +24,13 @@ def load_rules(spec=None) -> dict:
         profile = voltage_profile(spec.voltage_kv)
         result['research.unbalance']['parameters']={'max_vuf_percent':spec.phase_design.max_vuf_percent}
         low, high = profile['research_voltage']
+        if spec.voltage_min_pu is not None:
+            low = max(low, spec.voltage_min_pu)
+        if spec.voltage_max_pu is not None:
+            high = min(high, spec.voltage_max_pu)
+        if spec.max_loading_ratio is not None:
+            params = result['research.ampacity']['parameters']
+            params['max_loading_ratio'] = min(params['max_loading_ratio'], spec.max_loading_ratio)
         result['research.voltage']['parameters'] = {'min_pu': low, 'max_pu': high}
         result['research.voltage']['version'] = profile['id']
         result['research.voltage']['scope'] = f"Selected {spec.voltage_kv} kV research profile; not regulatory certification"

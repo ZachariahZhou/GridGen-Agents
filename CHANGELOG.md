@@ -1,16 +1,17 @@
 # Changelog
 
-## 0.2.0 — 2026-10-21
+## 0.3.0 — source release preparation
 
-- Add the `research_intent_v4` catalog for twelve common model-study purposes, including compatible combined requests and controlled load/PV comparisons.
-- Keep research purpose optional. Purpose-only requests infer supported model conditions; explicit electrical-response requests retain their specialized design and verification workflow.
-- Check model suitability using actual phase, topology, equipment, injection and electrical evidence. Preserve explicit counts, prohibitions and unchanged fields through generation and revision.
-- Include optional daily-scenario utilities separately from the core static-model workflow and paper claims.
-- Update English method, case studies, architecture and usage documentation. Publish compact records for 39 final accepted requests and 59 model variants, twelve representative native models, and five figure groups. Retain the existing task-matched baseline results with their original scope.
-- Refresh the seven-example gallery, installation checks and curated regression suite. See [verification](docs/verification.md) for measured checks and [publication scope](docs/snapshot-scope.md) for included files.
+- Add a Streamlit Community Cloud entry point with isolated visitor workspaces, quick solver-backed examples, request-local model settings, and downloadable model exports.
+- Update the core requirement compiler, backbone compatibility handling, protected delivery/revision logic, solver lifecycle, and project memory implementation.
+- Retain the LangChain agent, LangGraph generation workflow, distribution/transmission construction tools, and response-design interfaces.
+- Move hierarchical model observation into the core package so acceptance no longer depends on the comparison framework.
+- Add exported-model audit utilities with JSON/CSV output and publication-content checks.
+- Replace manuscript drafts and historical result reports with user-facing installation, architecture, evaluation, and reproducibility documentation.
+- Exclude baseline implementations, paper experiment campaigns, generated model collections, and private memory from the source release.
 
-The twelve-purpose matrix is a development coverage cohort. Its accepted final artifacts do not imply a universal success guarantee or a rerun of all historical experiments. Older response and independent-reuse evidence remain separate cohorts.
+This version is prepared locally; this entry does not create a Git tag or assert that a remote release has been published.
 
-## 0.1.0 — M102 publication
+## Earlier versions
 
-The previous public snapshot provided natural-language grid generation and revision, three explicit response-task workflows, isolated OpenDSS execution, callable exports, documentation and compact verified evidence. Its committed files remain available in Git history.
+Earlier source snapshots remain in Git history. This branch documents the software interfaces and local reproduction workflow rather than historical manuscript results.

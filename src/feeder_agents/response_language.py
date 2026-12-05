@@ -32,8 +32,8 @@ def is_response_request(request):
         if atom['scope'] in ('negative','reference'):
             continue
         clause=atom['text']
-        if re.search('(?:\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u8981\u6c42|\u4e0d\u8981|without|do not need)\\s*(?:\u5206\u6790|\u8ba1\u7b97|\u8003\u8651|\u63a7\u5236)?\\s*(?:\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u654f\u611f\u5ea6|sensitivity|electrical response)', clause, re.I): continue
-        if re.search('\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u7535\u538b\u654f\u611f|\u7535\u538b.{0,10}\u654f\u611f|\u529f\u7387\u8f6c\u79fb\u54cd\u5e94|sensitivity|electrical[ -]response|voltage[ -]sensitive', clause, re.I): return True
+        if re.search(r'(?:\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u8981\u6c42|\u4e0d\u8981|without|do not need)\s*(?:\u5206\u6790|\u8ba1\u7b97|\u8003\u8651|\u63a7\u5236)?\s*(?:\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u654f\u611f\u5ea6|sensitivity|electrical response)', clause, re.I): continue
+        if re.search(r'\u7535\u6c14\u54cd\u5e94|\u7075\u654f\u5ea6|\u7535\u538b\u654f\u611f|\u7535\u538b.{0,10}\u654f\u611f|\u529f\u7387\u8f6c\u79fb\u54cd\u5e94|sensitivity|electrical[ -]response|voltage[ -]sensitive', clause, re.I): return True
     return False
 
 
@@ -82,10 +82,10 @@ Distribution exports OpenDSS, transmission exports MATPOWER. count must be 1; as
 def _layout_permission(request):
     """Require a clear, numeric grant; ambiguous grants are clarified, not guessed."""
     if re.search(r'(?:do not|don[\x27’]t|cannot|can[\x27’]t|never)\s+(?:allow|authorize)[^.;\n]{0,35}(?:spatial|layout|coordinate|geometry)',request,re.I):return None
-    if re.search('\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|\u4e0d(?:\u5141\u8bb8|\u6539\u53d8|\u8c03\u6574).{0,8}(?:\u5750\u6807|\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)|fixed coordinates|preserve coordinates|do not.{0,10}(?:layout|coordinates)',request,re.I):
+    if re.search(r'\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|\u4e0d(?:\u5141\u8bb8|\u6539\u53d8|\u8c03\u6574).{0,8}(?:\u5750\u6807|\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)|fixed coordinates|preserve coordinates|do not.{0,10}(?:layout|coordinates)',request,re.I):
         return None
     patterns = (
-        '\u5141\u8bb8\\s*(?:\u6574\u4f53|\u7edf\u4e00)\\s*(?:\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)\\s*(?:\u5c3a\u5ea6)?\\s*(?:\u7f29\u653e|\u8c03\u6574)[^\u3002\uff1b;\\n%\uff05]{0,20}?(\\d+(?:\\.\\d+)?)\\s*[%\uff05]',
+        r'\u5141\u8bb8\s*(?:\u6574\u4f53|\u7edf\u4e00)\s*(?:\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)\s*(?:\u5c3a\u5ea6)?\s*(?:\u7f29\u653e|\u8c03\u6574)[^。；;\n%％]{0,20}?(\d+(?:\.\d+)?)\s*[%％]',
         r'(?:allow|authorize)\s+(?:uniform\s+)?(?:layout|spatial|geometry)\s+scaling[^.;\n%]{0,24}?(\d+(?:\.\d+)?)\s*%',
     )
     values = [float(m.group(1))/100 for pattern in patterns for m in re.finditer(pattern,request,re.I)]
@@ -100,8 +100,8 @@ def _layout_permission(request):
 def _affirmative_permission_clauses(request):
     from .research_source import source_sentences
     for clause in source_sentences(request):
-        if not re.search('\\b(?:allow(?:ed)?|authorize(?:d)?)\\b|\u5141\u8bb8',clause,re.I):continue
-        if re.search('(?:do not|don[\\x27\u2019]t|cannot|can[\\x27\u2019]t|never)\\s+(?:allow|authorize)|\\b(?:not|never)\\s+(?:allowed|authorized)\\b|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97',clause,re.I):continue
+        if not re.search(r'\b(?:allow(?:ed)?|authorize(?:d)?)\b|\u5141\u8bb8',clause,re.I):continue
+        if re.search(r'(?:do not|don[\x27’]t|cannot|can[\x27’]t|never)\s+(?:allow|authorize)|\b(?:not|never)\s+(?:allowed|authorized)\b|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97',clause,re.I):continue
         yield clause
 
 
@@ -110,7 +110,7 @@ def _exclusive_layout_permission(request):
     bound=_layout_permission(request)
     if bound is None:return None
     for clause in _affirmative_permission_clauses(request):
-        if re.search('(?:\u4ec5|\u53ea)\u5141\u8bb8\\s*(?:\u6574\u4f53|\u7edf\u4e00)\\s*(?:\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)\\s*(?:\u5c3a\u5ea6)?\\s*(?:\u7f29\u653e|\u8c03\u6574)'
+        if re.search(r'(?:\u4ec5|\u53ea)\u5141\u8bb8\s*(?:\u6574\u4f53|\u7edf\u4e00)\s*(?:\u7a7a\u95f4|\u5e03\u5c40|\u51e0\u4f55)\s*(?:\u5c3a\u5ea6)?\s*(?:\u7f29\u653e|\u8c03\u6574)'
                      r'|\bonly\s+(?:(?:allow|authorize)\s+)?(?:uniform\s+)?(?:layout|spatial|geometry)\s+scaling',clause,re.I):
             return bound,clause.strip()
     return None
@@ -119,7 +119,7 @@ def _exclusive_layout_permission(request):
 def _conductor_limits(request):
     words=dict(zip(('zero','one','two','three','four','five','six','seven','eight','nine','ten'),range(11)))
     number=r'(?:\d+|'+'|'.join(words)+r')'
-    pattern=r'(?:up to|at most|no more than)\s+('+number+')\\s+(?:line\\s+)?conductors?(?:\\s+replacements)?|(?:\u6700\u591a\u66f4\u6362|\u5141\u8bb8\u66f4\u6362\u6700\u591a)\\s*(\\d+)\\s*[\u6761\u6839](?:\u7ebf\u8def)?\u5bfc\u7ebf'
+    pattern=r'(?:up to|at most|no more than)\s+('+number+r')\s+(?:line\s+)?conductors?(?:\s+replacements)?|(?:\u6700\u591a\u66f4\u6362|\u5141\u8bb8\u66f4\u6362\u6700\u591a)\s*(\d+)\s*[\u6761\u6839](?:\u7ebf\u8def)?\u5bfc\u7ebf'
     limits=[]
     for match in re.finditer(pattern,request,re.I):
         value=(match[1] or match[2]).lower()
@@ -130,18 +130,18 @@ def _conductor_limits(request):
 def protected_permission_issues(request, search):
     """Never let a compiled action override an explicit source prohibition."""
     subjects={
-        'geometry':'geometry|coordinates?|node positions|\u7a7a\u95f4|\u5750\u6807|\u5e03\u5c40',
-        'equipment':'equipment|conductors?|\u8bbe\u5907|\u5bfc\u7ebf',
-        'topology':'topology|connections?|\u62d3\u6251|\u8fde\u63a5',
-        'loads':'(?:nodal )?loads?|demand|\u8d1f\u8377',
+        'geometry':r'geometry|coordinates?|node positions|\u7a7a\u95f4|\u5750\u6807|\u5e03\u5c40',
+        'equipment':r'equipment|conductors?|\u8bbe\u5907|\u5bfc\u7ebf',
+        'topology':r'topology|connections?|\u62d3\u6251|\u8fde\u63a5',
+        'loads':r'(?:nodal )?loads?|demand|\u8d1f\u8377',
     }
     actions={'geometry':{'scale_layout','scale_subtree'},'equipment':{'replace_conductor','parallel_line'},
              'topology':{'rewire_branch'},'loads':{'redistribute_load'}}
     issues=[]
     from .research_source import source_sentences
     for kind,subject in subjects.items():
-        frozen=any(re.search('(?:preserve|fixed|unchanged|do not change|do not move|do not replace|no changes? to|\u4e0d\u6539\u53d8|\u56fa\u5b9a|\u4fdd\u6301)[^.;\\n]{0,60}(?:'+subject+r')',clause,re.I)
-                   or re.search(r'(?:'+subject+')[^.;\\n]{0,30}(?:forbidden|unchanged|\u4e0d\u53d8)',clause,re.I)
+        frozen=any(re.search(r'(?:preserve|fixed|unchanged|do not change|do not move|do not replace|no changes? to|\u4e0d\u6539\u53d8|\u56fa\u5b9a|\u4fdd\u6301)[^.;\n]{0,60}(?:'+subject+r')',clause,re.I)
+                   or re.search(r'(?:'+subject+r')[^.;\n]{0,30}(?:forbidden|unchanged|\u4e0d\u53d8)',clause,re.I)
                    for clause in source_sentences(request))
         if kind=='equipment':frozen=frozen or bool(re.search(r'no conductor replacement|do not[^.;\n]{0,55}replace (?:any )?conductors?',request,re.I))
         if frozen and set(search.allowed_actions)&actions[kind]:issues.append('Input freezes '+kind+' but the compiled search permits changes.')
@@ -188,21 +188,21 @@ def _local_permission_issues(request, search):
                 return ['The conductor-change cap is missing or exceeds the explicitly requested limit.']
         elif any(re.search(r'(?:conductors?|conductor replacements|\u5bfc\u7ebf)',clause,re.I) and re.search(r'(?:at most|up to|no more than|maximum(?: conductor)? (?:changes|replacements)|conductor(?: changes| replacements)? limit|\u6700\u591a|\u4e0d\u8d85\u8fc7|\u4e0a\u9650)',clause,re.I) for clause in re.split(r'[.;\n\u3002\uff1b]',request)):
             return ['An explicit conductor limit could not be verified; use an unambiguous numeric conductor-change cap.']
-    negative=lambda subject:bool(re.search('(?:\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97|do not allow|don[\\x27\u2019]t allow|never allow|forbid)\\s*'+subject,request,re.I))
+    negative=lambda subject:bool(re.search(r'(?:\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97|do not allow|don[\x27’]t allow|never allow|forbid)\s*'+subject,request,re.I))
     if 'scale_subtree' in search.allowed_actions:
-        limits['max_branch_length_change']=number('(?:\u5141\u8bb8\u5b50\u6811\u7f29\u653e|allow subtree scaling)[^\u3002\uff1b;\\n%\uff05]{0,24}?(\\d+(?:\\.\\d+)?)\\s*[%\uff05]',.01)
+        limits['max_branch_length_change']=number(r'(?:\u5141\u8bb8\u5b50\u6811\u7f29\u653e|allow subtree scaling)[^。；;\n%％]{0,24}?(\d+(?:\.\d+)?)\s*[%％]',.01)
         branch_bounds=[float(m[1])/100 for clause in _affirmative_permission_clauses(request)
             for m in re.finditer(r'per[- ]branch length change[^。；;\n%％]{0,24}?(\d+(?:\.\d+)?)\s*[%％]',clause,re.I)]
         if branch_bounds:
             if limits['max_branch_length_change'] is not None:branch_bounds.append(limits['max_branch_length_change'])
             limits['max_branch_length_change']=min(branch_bounds)
-        limits['max_node_displacement_km']=number('(?:\u8282\u70b9\u4f4d\u79fb|node displacement)[^\u3002\uff1b;\\n]{0,12}?(\\d+(?:\\.\\d+)?)\\s*(?:km|\u5343\u7c73|\u516c\u91cc)')
-        if negative('(?:\u5b50\u6811\u7f29\u653e|subtree scaling)') or re.search('\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|fixed coordinates|preserve coordinates',request,re.I):
+        limits['max_node_displacement_km']=number(r'(?:\u8282\u70b9\u4f4d\u79fb|node displacement)[^。；;\n]{0,12}?(\d+(?:\.\d+)?)\s*(?:km|\u5343\u7c73|\u516c\u91cc)')
+        if negative(r'(?:\u5b50\u6811\u7f29\u653e|subtree scaling)') or re.search(r'\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|fixed coordinates|preserve coordinates',request,re.I):
             limits['max_branch_length_change']=None
     if 'rewire_branch' in search.allowed_actions:
-        limits['max_rewired_lines']=number('(?:\u5141\u8bb8\u91cd\u63a5|allow reconnecting)[^\u3002\uff1b;\\n\\d]{0,12}(\\d+)\\s*(?:\u6761|branches)')
-        limits['max_rewire_length_ratio']=number('(?:\u65b0\u7ebf\u957f|new line length)[^\u3002\uff1b;\\n\\d]{0,20}(\\d+(?:\\.\\d+)?)\\s*(?:\u500d|times)')
-        limits['max_node_degree']=number('(?:\u6700\u5927\u5ea6\u6570|maximum degree)[^\u3002\uff1b;\\n\\d]{0,12}(\\d+)')
+        limits['max_rewired_lines']=number(r'(?:\u5141\u8bb8\u91cd\u63a5|allow reconnecting)[^。；;\n\d]{0,12}(\d+)\s*(?:\u6761|branches)')
+        limits['max_rewire_length_ratio']=number(r'(?:\u65b0\u7ebf\u957f|new line length)[^。；;\n\d]{0,20}(\d+(?:\.\d+)?)\s*(?:\u500d|times)')
+        limits['max_node_degree']=number(r'(?:\u6700\u5927\u5ea6\u6570|maximum degree)[^。；;\n\d]{0,12}(\d+)')
         words=dict(zip(('zero','one','two','three','four','five','six','seven','eight','nine','ten'),range(11)))
         numeric=r'(\d+(?:\.\d+)?|'+ '|'.join(words)+r')\b'
         patterns={
@@ -219,14 +219,14 @@ def _local_permission_issues(request, search):
             if values:
                 if limits[field] is not None:values.append(limits[field])
                 limits[field]=min(values)
-        if negative('(?:\u91cd\u63a5|reconnecting)') or re.search('\u62d3\u6251\u4e0d\u53d8|\u8fde\u63a5\u4e0d\u53d8|\u4e0d\u6539\u53d8\u62d3\u6251|fixed topology',request,re.I):limits['max_rewired_lines']=None
+        if negative(r'(?:\u91cd\u63a5|reconnecting)') or re.search(r'\u62d3\u6251\u4e0d\u53d8|\u8fde\u63a5\u4e0d\u53d8|\u4e0d\u6539\u53d8\u62d3\u6251|fixed topology',request,re.I):limits['max_rewired_lines']=None
         if re.search(r'\bno\s+(?:branch\s+)?reconnections?\b|\breconnections?\b[^.;\n]{0,24}\bforbidden\b',request,re.I):
             limits['max_rewired_lines']=None
     if 'redistribute_load' in search.allowed_actions:
-        limits['max_load_redistribution_fraction']=number('(?:\u5141\u8bb8\u8d1f\u8377\u91cd\u5206\u914d|allow load redistribution)[^\u3002\uff1b;\\n%\uff05]{0,30}?(\\d+(?:\\.\\d+)?)\\s*[%\uff05]',.01)
-        limits['max_load_bus_change']=number('(?:\u5355\u8282\u70b9\u8d1f\u8377\u53d8\u5316|per-bus load change)[^\u3002\uff1b;\\n%\uff05]{0,20}?(\\d+(?:\\.\\d+)?)\\s*[%\uff05]',.01)
-        if negative('(?:\u8d1f\u8377\u91cd\u5206\u914d|load redistribution)') or re.search('\u8d1f\u8377\u5206\u5e03\u4e0d\u53d8|\u5404\u8282\u70b9\u8d1f\u8377\u4e0d\u53d8|fixed nodal loads',request,re.I):limits['max_load_redistribution_fraction']=None
-    return ['The input does not authorize this edit bound, or the plan exceeds it: '+field for field,bound in limits.items()
+        limits['max_load_redistribution_fraction']=number(r'(?:\u5141\u8bb8\u8d1f\u8377\u91cd\u5206\u914d|allow load redistribution)[^。；;\n%％]{0,30}?(\d+(?:\.\d+)?)\s*[%％]',.01)
+        limits['max_load_bus_change']=number(r'(?:\u5355\u8282\u70b9\u8d1f\u8377\u53d8\u5316|per-bus load change)[^。；;\n%％]{0,20}?(\d+(?:\.\d+)?)\s*[%％]',.01)
+        if negative(r'(?:\u8d1f\u8377\u91cd\u5206\u914d|load redistribution)') or re.search(r'\u8d1f\u8377\u5206\u5e03\u4e0d\u53d8|\u5404\u8282\u70b9\u8d1f\u8377\u4e0d\u53d8|fixed nodal loads',request,re.I):limits['max_load_redistribution_fraction']=None
+    return ['\u8f93\u5165\u672a\u660e\u786e\u6388\u6743\u8be5\u8c03\u6574\u4e0a\u9650，\u6216\u8ba1\u5212\u8d85\u51fa\u8f93\u5165\u4e0a\u9650：'+field for field,bound in limits.items()
             if bound is None or getattr(search,field)>bound+1e-9]
 
 
@@ -299,9 +299,9 @@ def design_response_from_request(request, workspace, design_id, *, execute=True,
         output = dict(status=brief.status, plan_type='electrical_response', request=request,
                       interpreter_model=interpreter, directory=str(root), **{'plan': brief.plan.model_dump() if brief.plan else None})
         if brief.status != 'ready':
-            output.update(issues=brief.issues, verified_report='Design not executed: '+'；'.join(brief.issues))
+            output.update(issues=brief.issues, verified_report='\u8bbe\u8ba1\u672a\u6267\u884c：'+'；'.join(brief.issues))
         elif not execute:
-            output.update(status='draft', verified_report='Electrical-response design drafted; power-flow measurements and target search have not run.')
+            output.update(status='draft', verified_report='\u7535\u6c14\u54cd\u5e94\u8bbe\u8ba1\u8349\u6848\u5df2\u751f\u6210，\u5c1a\u672a\u6267\u884c\u6f6e\u6d41\u6d4b\u91cf\u548c\u76ee\u6807\u641c\u7d22。')
         else:
             from .response_design import run_response_design
             result = run_response_design(brief.plan, workspace, design_id, model=model)

@@ -88,19 +88,19 @@ def research_route(request, force=False):
     names = research_task_names(request)
     affirmative='\n'.join(a['text'] for a in source_atoms(request) if a['scope'] not in ('negative','reference'))
     response = bool(response_constraints(affirmative)) or is_response_request(request)
-    if names and (response or re.search('(?:default|\u9ed8\u8ba4).{0,16}(?:response|\u54cd\u5e94)', affirmative, re.I)):
+    if names and (response or re.search(r'(?:default|\u9ed8\u8ba4).{0,16}(?:response|\u54cd\u5e94)', affirmative, re.I)):
         return 'response_task'
     if response:
         return 'response'
     current = ' '.join(atom['text'] for atom in source_atoms(request) if atom['scope'] in ('current', 'bounded'))
     purpose = re.search(
-        '(?:\u7528\u4e8e|\u7528\u6765|\u65e8\u5728).{0,65}(?:\u7814\u7a76|\u6d4b\u8bd5|\u8bc4\u4f30)|(?:for|to)\\s+(?:research|benchmark|investigate|evaluate)|'
+        r'(?:\u7528\u4e8e|\u7528\u6765|\u65e8\u5728).{0,65}(?:\u7814\u7a76|\u6d4b\u8bd5|\u8bc4\u4f30)|(?:for|to)\s+(?:research|benchmark|investigate|evaluate)|'
         r'\bfor\b.{0,65}\bresearch\b|'
-        '(?:\u7814\u7a76|\u6bd4\u8f83|\u8bc4\u4f30|\u5206\u6790).{0,50}(?:\u5f71\u54cd|\u5dee\u5f02|\u7b97\u6cd5|\u4e0d\u5e73\u8861|\u63a5\u5165|\u6e17\u900f|\u7535\u538b|\u7f51\u635f|\u8d1f\u8377|\u91cd\u6784)|'
+        r'(?:\u7814\u7a76|\u6bd4\u8f83|\u8bc4\u4f30|\u5206\u6790).{0,50}(?:\u5f71\u54cd|\u5dee\u5f02|\u7b97\u6cd5|\u4e0d\u5e73\u8861|\u63a5\u5165|\u6e17\u900f|\u7535\u538b|\u7f51\u635f|\u8d1f\u8377|\u91cd\u6784)|'
         r'(?:study|studying|compare|comparing|investigate|evaluate|benchmark).{0,70}'
         r'(?:voltage|PV|penetration|load|loss|algorithm|unbalance|topolog|control)', current, re.I)
     from .research_catalog import planning_catalog
-    scientific_context=re.search('\u7814\u7a76|\u5206\u6790|\u6bd4\u8f83|\u8bc4\u4f30|\u6cbb\u7406|\u6d4b\u8bd5|\u7b5b\u67e5|\u7528\u4e8e|\u8fd0\u884c|\u6267\u884c|\u6c42\u89e3|\u4e3a.{0,40}\u51c6\u5907|\\b(?:for|study|studies|research|analysis|benchmark(?:ing)?|compare|comparison|screening|evaluate|run|execute|solve)\\b',current,re.I)
+    scientific_context=re.search(r'\u7814\u7a76|\u5206\u6790|\u6bd4\u8f83|\u8bc4\u4f30|\u6cbb\u7406|\u6d4b\u8bd5|\u7b5b\u67e5|\u7528\u4e8e|\u8fd0\u884c|\u6267\u884c|\u6c42\u89e3|\u4e3a.{0,40}\u51c6\u5907|\b(?:for|study|studies|research|analysis|benchmark(?:ing)?|compare|comparison|screening|evaluate|run|execute|solve)\b',current,re.I)
     catalog=planning_catalog(request)
     # Retired purposes still reach the boundary guard; removing their design
     # recipes must not turn an unsupported solver request into an ordinary case.
@@ -116,8 +116,8 @@ def research_request_guard(request):
     if blocked:return blocked
     clauses=[a['text'] for a in source_atoms(request) if a['scope'] in ('current','bounded')]
     for clause in clauses:
-        placement=re.search('(?:PV|photovoltaic).{0,20}(?:placement|location|siting)|\u5149\u4f0f.{0,12}(?:\u4f4d\u7f6e|\u9009\u5740|\u63a5\u5165\u70b9)',clause,re.I)
-        comparison=re.search('^\\s*(?:please\\s+)?(?:compare|execute|run)\\b|^(?:\u8bf7)?(?:\u6267\u884c|\u5b8c\u6210|\u6bd4\u8f83|\u5bf9\u6bd4)',clause,re.I)
+        placement=re.search(r'(?:PV|photovoltaic).{0,20}(?:placement|location|siting)|\u5149\u4f0f.{0,12}(?:\u4f4d\u7f6e|\u9009\u5740|\u63a5\u5165\u70b9)',clause,re.I)
+        comparison=re.search(r'^\s*(?:please\s+)?(?:compare|execute|run)\b|^(?:\u8bf7)?(?:\u6267\u884c|\u5b8c\u6210|\u6bd4\u8f83|\u5bf9\u6bd4)',clause,re.I)
         if placement and comparison:
             return dict(status='unsupported',issues=[
                 'Executing a PV-location comparison is not implemented by the paired capacity/load-level engine. '
@@ -189,10 +189,10 @@ def bind_research_design(request, intent, brief):
         atoms = source_atoms(request)
         current = ' '.join(a['text'] for a in atoms if a['scope'] in ('current', 'bounded'))
         explicit_pv = any(explicit_pv_values(a) for a in atoms) or re.search(
-            '(?:PV|photovoltaic|\u5149\u4f0f)[^.;\u3002\uff1b\\n]{0,48}\\d+(?:\\.\\d+)?\\s*(?:[%\uff05]|kW|MW)', current, re.I)
+            r'(?:PV|photovoltaic|\u5149\u4f0f)[^.;。；\n]{0,48}\d+(?:\.\d+)?\s*(?:[%％]|kW|MW)', current, re.I)
         pv_factor = factors.get('pv_ratio')
         if (pv_factor and pv_factor.origin == 'inferred' and not explicit_pv
-                and re.search('reverse[ -]flow|\u53cd\u5411\u6f6e\u6d41|\u53cd\u9001\u7535', current, re.I)
+                and re.search(r'reverse[ -]flow|\u53cd\u5411\u6f6e\u6d41|\u53cd\u9001\u7535', current, re.I)
                 and max(axes['pv_ratio']) <= min(axes['load_scale'])):
             raise ValueError('The inferred PV/load levels have no possible export point: PV capacity '
                 'does not exceed demand at any comparison point. Choose a justified higher PV level '

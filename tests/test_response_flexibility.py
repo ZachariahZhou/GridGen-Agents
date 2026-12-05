@@ -104,19 +104,19 @@ def test_language_local_permissions_are_checked_against_user_numbers(tmp_path):
         def with_structured_output(self,*args,**kwargs):return self
         def invoke(self,messages):return dict(status='ready',plan=payload(['scale_subtree'],
             max_branch_length_change=.6,max_node_displacement_km=.5),issues=[])
-    base='\u751f\u621013\u8282\u70b9\u57ce\u5e02\u9988\u7ebf\uff0c\u63a7\u5236\u7535\u538b\u7075\u654f\u5ea6\u3002'
+    base='\u751f\u621013\u8282\u70b9\u57ce\u5e02\u9988\u7ebf，\u63a7\u5236\u7535\u538b\u7075\u654f\u5ea6。'
     denied=design_response_from_request(base,tmp_path,'denied',execute=False,model=Model())
     assert denied['status']=='planning_failed' and denied['failure_origin']=='compiler'
-    granted=design_response_from_request(base+'\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc760%\uff0c\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km\u3002',tmp_path,'granted',execute=False,model=Model())
+    granted=design_response_from_request(base+'\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc760%，\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km。',tmp_path,'granted',execute=False,model=Model())
     assert granted['status']=='draft'
-    excessive=design_response_from_request(base+'\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc730%\uff0c\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km\u3002',tmp_path,'excessive',execute=False,model=Model())
+    excessive=design_response_from_request(base+'\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc730%，\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km。',tmp_path,'excessive',execute=False,model=Model())
     assert excessive['status']=='planning_failed' and excessive['failure_origin']=='compiler'
 
 
 @pytest.mark.parametrize('action,bounds,text',[
-    ('scale_subtree',dict(max_branch_length_change=.6,max_node_displacement_km=.5),'\u4e0d\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc760%\uff0c\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km\u3002'),
-    ('rewire_branch',dict(max_rewired_lines=2,max_rewire_length_ratio=2,max_node_degree=4),'\u4e0d\u5141\u8bb8\u91cd\u63a5\u6700\u591a2\u6761\u652f\u8def\uff0c\u65b0\u7ebf\u957f\u4e0d\u8d85\u8fc7\u539f\u6765\u76842\u500d\uff0c\u6700\u5927\u5ea6\u65704\u3002'),
-    ('redistribute_load',dict(max_load_redistribution_fraction=.2,max_load_bus_change=.5),'\u4e0d\u5141\u8bb8\u8d1f\u8377\u91cd\u5206\u914d\u8d85\u8fc7\u603b\u8d1f\u837720%\uff0c\u5355\u8282\u70b9\u8d1f\u8377\u53d8\u5316\u4e0d\u8d85\u8fc750%\u3002')])
+    ('scale_subtree',dict(max_branch_length_change=.6,max_node_displacement_km=.5),'\u4e0d\u5141\u8bb8\u5b50\u6811\u7f29\u653e\u4e0d\u8d85\u8fc760%，\u8282\u70b9\u4f4d\u79fb\u4e0d\u8d85\u8fc70.5km。'),
+    ('rewire_branch',dict(max_rewired_lines=2,max_rewire_length_ratio=2,max_node_degree=4),'\u4e0d\u5141\u8bb8\u91cd\u63a5\u6700\u591a2\u6761\u652f\u8def，\u65b0\u7ebf\u957f\u4e0d\u8d85\u8fc7\u539f\u6765\u76842\u500d，\u6700\u5927\u5ea6\u65704。'),
+    ('redistribute_load',dict(max_load_redistribution_fraction=.2,max_load_bus_change=.5),'\u4e0d\u5141\u8bb8\u8d1f\u8377\u91cd\u5206\u914d\u8d85\u8fc7\u603b\u8d1f\u837720%，\u5355\u8282\u70b9\u8d1f\u8377\u53d8\u5316\u4e0d\u8d85\u8fc750%。')])
 def test_negated_permissions_never_grant_actions(action,bounds,text):
     from feeder_agents.response_language import _local_permission_issues
     from feeder_agents.response_schema import ResponseSearch

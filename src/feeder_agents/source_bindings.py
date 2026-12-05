@@ -21,6 +21,15 @@ def source_catalog(request):
             a=start+atom.start()+len(text)-len(text.lstrip())
             b=start+atom.end()-len(text)+len(text.rstrip())
             if a<b and (a,b)!=(start,end):add(f's{segment_id}a{index}',a,b)
+        # Add finer English sentence references without renumbering legacy s/a
+        # references. Decimal points and within-sentence p.u. remain intact.
+        boundaries=[start,*[start+m.end() for m in re.finditer(r'[.!?](?=\s+[A-Z]|\s*$)',request[start:end])]]
+        if boundaries[-1]!=end:boundaries.append(end)
+        if len(boundaries)>2:
+            for index,(a,b) in enumerate(zip(boundaries,boundaries[1:])):
+                while a<b and request[a].isspace():a+=1
+                while b>a and request[b-1].isspace():b-=1
+                if a<b:add(f's{segment_id}e{index}',a,b)
     return rows
 
 

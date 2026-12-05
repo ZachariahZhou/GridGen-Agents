@@ -71,7 +71,7 @@ def test_real_search_changes_curves_and_replay_is_verified(tmp_path):
 
 def test_clock_hour_is_not_a_point_count():
     from feeder_agents.timeseries_language import daily_scope_issues
-    assert daily_scope_issues('\u4e00\u592996\u70b9\uff0c\u6bcf15\u5206\u949f\uff0c19\u70b9\u523021\u70b9\u51fa\u73b0\u665a\u9ad8\u5cf0')==[]
+    assert daily_scope_issues('\u4e00\u592996\u70b9，\u6bcf15\u5206\u949f，19\u70b9\u523021\u70b9\u51fa\u73b0\u665a\u9ad8\u5cf0')==[]
 
 
 def test_energy_conflict_stops_before_any_ac_and_pv_never_appears_at_night(tmp_path):
@@ -114,7 +114,7 @@ def test_compiler_cannot_invent_wider_peak_permission():
 
 
 def test_new_scenario_tool_keeps_original_request(tmp_path,monkeypatch):
-    from test_m98_agent_boundary import invoke,CallModel
+    from test_agent_boundary import invoke,CallModel
     import feeder_agents.timeseries_language as daily
     import feeder_agents.scenario_language as scenario
     seen=[]
@@ -201,7 +201,7 @@ def test_language_schema_error_gets_one_bounded_repair_not_an_outer_loop():
 
 
 def test_failed_research_compilation_returns_without_repeating_outer_model(tmp_path,monkeypatch):
-    from test_m98_agent_boundary import invoke,CallModel
+    from test_agent_boundary import invoke,CallModel
     import feeder_agents.timeseries_language as daily
     import feeder_agents.scenario_language as scenario
     monkeypatch.setattr(daily,'saved_daily_parent',lambda *a,**k:(tmp_path/'feeder.json',{'artifact_kind':'daily_scenario'}))

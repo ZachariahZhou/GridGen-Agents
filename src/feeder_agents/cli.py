@@ -45,10 +45,6 @@ def main():
     response_input.add_argument('--request')
     response.add_argument('--id', required=True)
     response.add_argument('--draft', action='store_true')
-    benchmark=sub.add_parser('benchmark',help='Run independent requirements against shared-generation baselines')
-    benchmark.add_argument('--suite',type=Path,required=True)
-    benchmark.add_argument('--id',required=True)
-    benchmark.add_argument('--allow-llm',action='store_true',help='Enable configured .env model adapters')
     hierarchy = sub.add_parser('hierarchy', help='Generate MV-transformer-LV-customer research cases')
     hierarchy.add_argument('--spec', type=Path, required=True)
     hierarchy.add_argument('--id', required=True)
@@ -155,14 +151,6 @@ def main():
                 plan=ResponseDesignPlan.model_validate(yaml.safe_load(args.plan.read_text(encoding='utf-8')))
                 output=dict(status='draft',plan=plan.model_dump()) if args.draft else run_response_design(plan,args.workspace,args.id)
                 if not args.draft:output={k:v for k,v in output.items() if k not in ('artifacts','baseline','selected','verification')}
-        elif args.command=='benchmark':
-            from .benchmark.runner import run_benchmark
-            suite_payload=yaml.safe_load(args.suite.read_text())
-            if suite_payload.get('split')=='heldout' or args.suite.with_suffix('.freeze.json').exists():
-                from .benchmark.freeze import verify_freeze
-                verify_freeze(args.suite)
-            result=run_benchmark(suite_payload,args.workspace,args.id,allow_llm=args.allow_llm)
-            output={k:v for k,v in result.items() if k!='rows'}
         elif args.command=='transmission':
             from .transmission import run_transmission
             output=run_transmission(yaml.safe_load(args.spec.read_text()),args.workspace,args.id,agent_feedback=args.agent_feedback,feedback_rounds=args.feedback_rounds)

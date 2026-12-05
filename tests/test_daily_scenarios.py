@@ -140,7 +140,7 @@ def test_public_profile_library_preserves_source_and_distinct_conditions():
 
 
 def test_daily_outer_tool_preserves_complete_source(tmp_path,monkeypatch):
-    from test_m98_agent_boundary import CallModel,invoke
+    from test_agent_boundary import CallModel,invoke
     import feeder_agents.timeseries_language as language
     captured=[]
     monkeypatch.setattr(language,'saved_daily_parent',lambda *a,**k:(tmp_path/'feeder.json',{'artifact_kind':'experiment'}))

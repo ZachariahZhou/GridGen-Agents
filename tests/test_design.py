@@ -5,7 +5,7 @@ from feeder_agents.schemas import DesignIntent
 
 
 def test_compile_preserves_explicit_values_and_documents_inferences(tmp_path):
-    request='\u8bbe\u8ba1\u519c\u6751\u9988\u7ebf\uff0c\u603b\u8d1f\u83772MW\uff0c12\u4e2a\u8d1f\u8377\u70b9\u3002'
+    request='\u8bbe\u8ba1\u519c\u6751\u9988\u7ebf，\u603b\u8d1f\u83772MW，12\u4e2a\u8d1f\u8377\u70b9。'
     intent=DesignIntent(summary='\u519c\u6751\u7814\u7a76\u9988\u7ebf',assignments=[
         {'field':'scenario.kind','value':'rural','origin':'user','evidence':'\u519c\u6751','reason':'\u573a\u666f'},
         {'field':'total_kw_min','value':2000,'origin':'user','evidence':'\u603b\u8d1f\u83772MW','reason':'MW\u8f6ckW'},
@@ -68,7 +68,7 @@ def test_conflicting_explicit_node_counts_do_not_generate(tmp_path):
         def invoke(self,*args,**kwargs):
             return DesignIntent(summary='\u7814\u7a76\u9988\u7ebf',assignments=[{'field':'n_loads_min','value':8,
                 'origin':'user','evidence':'8\u4e2a\u8d1f\u8377\u70b9','reason':'\u7528\u6237\u8981\u6c42'}])
-    with pytest.raises(ValueError,match='Node-count conflict'):
+    with pytest.raises(ValueError,match='\u8282\u70b9\u6570\u91cf\u51b2\u7a81'):
         design_from_request('8\u4e2a\u8d1f\u8377\u70b9',tmp_path,'conflict',model=Model(),node_count=13)
     assert not (tmp_path/'experiments'/'conflict').exists()
 
@@ -109,7 +109,7 @@ def test_structural_correction_is_bounded_and_transport_is_not_retried(tmp_path)
             if self.error:raise TimeoutError('unavailable')
             return dict(raw={'content':'bad'},parsed=None,parsing_error=ValueError('invalid schema'))
     model=Model()
-    with pytest.raises(ValueError,match='validation still failed'):interpret_request('\u79d1\u7814\u9988\u7ebf',tmp_path/'invalid',model=model)
+    with pytest.raises(ValueError,match='\u4ecd\u672a\u901a\u8fc7'):interpret_request('\u79d1\u7814\u9988\u7ebf',tmp_path/'invalid',model=model)
     assert model.calls==2
     model=Model();model.error=True
     with pytest.raises(TimeoutError):interpret_request('\u79d1\u7814\u9988\u7ebf',tmp_path/'timeout',model=model)

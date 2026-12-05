@@ -29,8 +29,10 @@ def configured_model(*, timeout=90, max_retries=2, max_tokens=3000, disable_thin
     # Read on each invocation so edits take effect in the running UI. Explicit
     # process environment wins; do not persist dotenv values into os.environ.
     settings = dotenv_values(Path.cwd() / '.env')
+    from .model_settings import current_model_settings
+    overrides = current_model_settings()
     def setting(name):
-        return os.environ.get(name, settings.get(name))
+        return overrides[name] if name in overrides else os.environ.get(name, settings.get(name))
 
     model = setting('FEEDER_MODEL')
     if not model:
@@ -41,9 +43,21 @@ def configured_model(*, timeout=90, max_retries=2, max_tokens=3000, disable_thin
                       extra_body={'enable_thinking': False} if disable_thinking and model.lower().startswith('qwen') else None)
 
 
-def make_tools(project_root: Path, project_id: str, workers: int = 1):
+def make_tools(project_root: Path, project_id: str, workers: int = 1, *, planning_experience=None):
     memory = MemoryStore(project_root / 'memory.sqlite')
     documents = DocumentStore(project_root)
+
+    @tool
+    def describe_native_distribution_capabilities() -> dict:
+        """Inspect aggregate-spec native distribution generation: 4.16/24.9 kV and 50/60 Hz, phase laterals, regulators, capacitors, one secondary transformer, mixed wye/delta PQ/Z/I loads."""
+        from .native_distribution import native_capabilities
+        return native_capabilities()
+
+    @tool
+    def design_native_distribution(request: str, design_id: str, execute: bool = True) -> dict:
+        """Specialized native phase-explicit feeder construction for explicit 60 Hz, regulator/capacitor, secondary-transformer or native-only voltage requirements. For ordinary balanced aggregate feeders at 12.47 kV or other standard voltages, use design_from_language instead. Supports native 4.16/6/10/12.47/20/24.9/35 kV and 50/60 Hz, compiled bus counts, aggregate P/Q and line lengths. No PV in base model and no generator P/Q-limit verification on this route. Unsupported requirements remain explicit."""
+        from .native_language import design_native_from_request
+        return design_native_from_request(request, project_root, design_id, execute)
 
     @tool
     def describe_scenario_design() -> dict:
@@ -98,7 +112,8 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
         from .design import design_from_request
         from .agent_results import design_output
         return design_output(project_root, design_from_request(request,project_root,design_id,
-            execute=execute, normalize_requirements=True, planning_mode='adaptive',research_intent=True))
+            execute=execute, normalize_requirements=True, planning_mode='adaptive',research_intent=True,
+            planning_experience=planning_experience))
 
     @tool
     def describe_electrical_response_capabilities() -> dict:
@@ -112,7 +127,8 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
         from .design import design_from_request
         from .agent_results import design_output
         return design_output(project_root, design_from_request(request, project_root, design_id,
-            execute=execute, normalize_requirements=True, planning_mode='adaptive'))
+            execute=execute, normalize_requirements=True, planning_mode='adaptive',
+            planning_experience=planning_experience))
 
     @tool
     def revise_electrical_response_permissions(permissions: ResponsePermissionGrant, design_id: str, plan: dict | None = None,
@@ -243,10 +259,10 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
 
     @tool
     def design_from_language(request: str, design_id: str, execute: bool = True, node_count: int | None = None) -> dict:
-        """Design feeders directly from a complete natural-language request. Preserves user evidence, exposes assumptions, blocks unsupported/ambiguous requirements, then executes feeder or paired-study plans. execute=false creates a draft. node_count is optional total buses including one source; omit when unspecified. Pass all current requirements, never silently omit unsupported ones."""
+        """Primary constructor for NEW distribution feeders AND transmission grids from natural language, including balanced 12.47 kV feeders. No parent model or prerequisite capability call is needed for ordinary supported specifications. Builds the requirement ledger internally, validates AC results and exports runnable models. execute=false creates a draft. node_count is optional total buses including one source; omit when unspecified. Pass the complete original request, including constraints and export alternatives."""
         from .design import design_from_request
         try:
-            result=design_from_request(request,project_root,design_id,execute,workers,node_count=node_count,normalize_requirements=True,planning_mode='adaptive')
+            result=design_from_request(request,project_root,design_id,execute,workers,node_count=node_count,normalize_requirements=True,planning_mode='adaptive',planning_experience=planning_experience)
             from .agent_results import design_output
             return design_output(project_root, result)
         except ValueError as exc:
@@ -418,20 +434,20 @@ def make_tools(project_root: Path, project_id: str, workers: int = 1):
     @tool
     def read_grid_result(result_id: str, family: str | None = None) -> dict:
         """Read verified model/response/task evidence. Optional family: experiment, electrical_response,
-        research_task, study, transmission, hierarchical, hierarchical_inverse, daily_scenario, scenario_design. Use exact returned result_id;
+        research_task, study, transmission, hierarchical, hierarchical_inverse, daily_scenario, scenario_design, native_distribution. Use exact returned result_id;
         no need to read again after a tool has returned delivery.ready=true.
         """
         from .agent_results import read_grid_result as read, summarize_result
         return summarize_result(read(project_root, result_id, family))
 
-    return [describe_scenario_design,design_research_scenario,describe_daily_scenarios,design_daily_scenario,describe_research_tasks,design_research_grid,describe_electrical_response_capabilities,design_electrical_response,revise_electrical_response_permissions,inspect_planning_memory,describe_transmission_capabilities,revise_existing_transmission,read_transmission_result,describe_hierarchy_capabilities,read_hierarchical_result,read_hierarchical_inverse_result,describe_taxonomy_references,describe_equipment_profiles,describe_topology_styles, revise_existing_case, list_reference_feeders, generate_reference_case, design_from_language, describe_calibration_profile, import_design_document, search_project_documents, extract_document_rules, recall_repair_experience,
+    return [describe_native_distribution_capabilities,design_native_distribution,describe_scenario_design,design_research_scenario,describe_daily_scenarios,design_daily_scenario,describe_research_tasks,design_research_grid,describe_electrical_response_capabilities,design_electrical_response,revise_electrical_response_permissions,inspect_planning_memory,describe_transmission_capabilities,revise_existing_transmission,read_transmission_result,describe_hierarchy_capabilities,read_hierarchical_result,read_hierarchical_inverse_result,describe_taxonomy_references,describe_equipment_profiles,describe_topology_styles, revise_existing_case, list_reference_feeders, generate_reference_case, design_from_language, describe_calibration_profile, import_design_document, search_project_documents, extract_document_rules, recall_repair_experience,
             list_project_rules, plan_paired_study, execute_paired_study,
             lookup_design_rules, read_project_memory, remember_project_fact,
             plan_experiment, execute_plan, generate_cases, read_experiment_result, read_grid_result]
 
 
 @contextmanager
-def agent_session(workspace: Path, project_id: str = 'default', model=None, workers: int = 1):
+def agent_session(workspace: Path, project_id: str = 'default', model=None, workers: int = 1, *, planning_experience=None):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', project_id):
         raise ValueError('Invalid project_id')
     root = Path(workspace).resolve() / 'projects' / project_id
@@ -441,7 +457,7 @@ def agent_session(workspace: Path, project_id: str = 'default', model=None, work
         checkpointer = SqliteSaver(db)
         from .agent_boundary import OriginalRequestMiddleware
         agent = create_agent(
-            model=llm, tools=make_tools(root, project_id, workers),
+            model=llm, tools=make_tools(root, project_id, workers, planning_experience=planning_experience),
             system_prompt=SYSTEM_PROMPT, checkpointer=checkpointer,
             middleware=[OriginalRequestMiddleware(root), ModelCallLimitMiddleware(run_limit=8, exit_behavior='error'),
                         ToolCallLimitMiddleware(run_limit=12, exit_behavior='error')])

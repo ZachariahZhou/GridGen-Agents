@@ -13,9 +13,9 @@ from .schemas import StrictModel
 
 
 PATTERNS={
-    'voltage_control':'\u7535\u538b\u63a7\u5236|\u65e0\u529f(?:\u7535\u538b)?\u63a7\u5236|\u65e0\u529f\u652f\u6491|voltage[ -]control|reactive[ -]power[ -]support|finite\\s+(?:external\\s+)?Q[ -]support',
-    'static_pv_impact':'(?:\u5149\u4f0f|PV|photovoltaic).{0,20}(?:\u63a5\u5165\u5f71\u54cd|\u7535\u538b\u5f71\u54cd|\u63a5\u5165\u7814\u7a76|integration impact|voltage impact|impact research|off\\s*[/ -]\\s*on)|static\\s+PV[ -]impact|(?:\u7814\u7a76|\u5206\u6790).{0,8}\u5149\u4f0f\u63a5\u5165',
-    'transmission_transfer':'\u8f93\u7535\u529f\u7387\u8f6c\u79fb|\u533a\u57df\u95f4\u529f\u7387\u8f6c\u79fb|\u8f93\u7535.{0,8}(?:\u4f20\u8f93|\u8f6c\u79fb|\u62e5\u585e)|(?:transmission|interarea|inter-area)[ -](?:power[ -])?transfer'}
+    'voltage_control':r'\u7535\u538b\u63a7\u5236|\u65e0\u529f(?:\u7535\u538b)?\u63a7\u5236|\u65e0\u529f\u652f\u6491|voltage[ -]control|reactive[ -]power[ -]support|finite\s+(?:external\s+)?Q[ -]support',
+    'static_pv_impact':r'(?:\u5149\u4f0f|PV|photovoltaic).{0,20}(?:\u63a5\u5165\u5f71\u54cd|\u7535\u538b\u5f71\u54cd|\u63a5\u5165\u7814\u7a76|integration impact|voltage impact|impact research|off\s*[/ -]\s*on)|static\s+PV[ -]impact|(?:\u7814\u7a76|\u5206\u6790).{0,8}\u5149\u4f0f\u63a5\u5165',
+    'transmission_transfer':r'\u8f93\u7535\u529f\u7387\u8f6c\u79fb|\u533a\u57df\u95f4\u529f\u7387\u8f6c\u79fb|\u8f93\u7535.{0,8}(?:\u4f20\u8f93|\u8f6c\u79fb|\u62e5\u585e)|(?:transmission|interarea|inter-area)[ -](?:power[ -])?transfer'}
 
 
 def research_task_names(request):
@@ -25,7 +25,7 @@ def research_task_names(request):
             for match in re.finditer(pattern,clause,re.I):
                 prefix=clause[:match.start()]
                 if prefix.endswith('\u4e0d') and match.group().startswith(('\u7814\u7a76','\u5206\u6790')):continue
-                if re.search('(?:\u4e0d\u7814\u7a76|\u4e0d\u9700\u8981(?:\u7814\u7a76|\u5206\u6790)?|\u65e0\u9700(?:\u7814\u7a76|\u5206\u6790)?|do not study|don[\\x27\u2019]t study|without|\\bnot)\\s*[^\u3002\uff1b;\uff0c,\\n]{0,25}$',prefix,re.I):continue
+                if re.search(r'(?:\u4e0d\u7814\u7a76|\u4e0d\u9700\u8981(?:\u7814\u7a76|\u5206\u6790)?|\u65e0\u9700(?:\u7814\u7a76|\u5206\u6790)?|do not study|don[\x27’]t study|without|\bnot)\s*[^。；;，,\n]{0,25}$',prefix,re.I):continue
                 names.add(name)
     return names
 
@@ -105,7 +105,7 @@ def _qualitative_source_issues(request):
     from .research_source import response_constraints
     from .source_intent import numeric_source_atoms
     if response_constraints(request):return []
-    pattern='\u9ad8\u7075\u654f\u5ea6|\u4f4e\u7075\u654f\u5ea6|\u9ad8\u654f\u611f\u5ea6|\u4f4e\u654f\u611f\u5ea6|\\b(?:high|low)[ -]sensitivity\\b'
+    pattern=r'\u9ad8\u7075\u654f\u5ea6|\u4f4e\u7075\u654f\u5ea6|\u9ad8\u654f\u611f\u5ea6|\u4f4e\u654f\u611f\u5ea6|\b(?:high|low)[ -]sensitivity\b'
     quotes=[atom['text'] for atom in numeric_source_atoms(request)
             if atom['scope'] in ('current','bounded') and re.search(pattern,atom['text'],re.I)]
     return ['Define the requested response level numerically or relative to a stated baseline: '+quote
@@ -123,7 +123,7 @@ def _source_named_invalid_port(request, error):
     bus=re.escape(match[1])
     from .source_intent import numeric_source_atoms
     naming=(r'(?:\b(?:injection|monitor|probe)\s+(?:bus|node)\s*(?:(?:is|must be|=|:)\s*)?'
-            '|(?:\u6ce8\u5165|\u76d1\u6d4b|\u76d1\u89c6)(?:\u6bcd\u7ebf|\u8282\u70b9)\\s*(?:\u4e3a|\u662f|=|\uff1a)?\\s*)'+bus+r'(?![\w])')
+            r'|(?:\u6ce8\u5165|\u76d1\u6d4b|\u76d1\u89c6)(?:\u6bcd\u7ebf|\u8282\u70b9)\s*(?:\u4e3a|\u662f|=|：)?\s*)'+bus+r'(?![\w])')
     return any(atom['scope'] in ('current','bounded') and re.search(naming,atom['text'],re.I)
                for atom in numeric_source_atoms(request))
 
@@ -166,9 +166,9 @@ def _source_issues(request,plan,node_count):
     if len(counts)>1 or (counts and plan.base_spec.n_buses!=next(iter(counts))):issues.append('Compiled plan does not preserve the exact bus count.')
     names=research_task_names(request)
     if len(names)>1 or (names and plan.task not in names):issues.append('Research task family conflicts with the request; separate simultaneous task families.')
-    if re.search('\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|\u4e0d\u5141\u8bb8.{0,8}(?:\u7f29\u653e|\u7a7a\u95f4|\u5e03\u5c40)|fixed coordinates|preserve coordinates|(?:do not|don[\\x27\u2019]t) allow.{0,15}(?:scal|geometr)',request,re.I) and not plan.preserve_geometry:
+    if re.search(r'\u56fa\u5b9a\u5750\u6807|\u4fdd\u6301\u5750\u6807|\u5750\u6807\u4e0d\u53d8|\u4e0d\u5141\u8bb8.{0,8}(?:\u7f29\u653e|\u7a7a\u95f4|\u5e03\u5c40)|fixed coordinates|preserve coordinates|(?:do not|don[\x27’]t) allow.{0,15}(?:scal|geometr)',request,re.I) and not plan.preserve_geometry:
         issues.append('Input freezes geometry but the compiled plan does not.')
-    if re.search('\u8bbe\u5907\u4e0d\u53d8|\u4e0d(?:\u66f4\u6362|\u6539\u53d8)\u8bbe\u5907|fixed equipment|preserve equipment',request,re.I) and not plan.preserve_equipment:
+    if re.search(r'\u8bbe\u5907\u4e0d\u53d8|\u4e0d(?:\u66f4\u6362|\u6539\u53d8)\u8bbe\u5907|fixed equipment|preserve equipment',request,re.I) and not plan.preserve_equipment:
         issues.append('Input freezes equipment but the compiled plan does not.')
     if plan.search:
         from .response_language import _local_permission_issues,_layout_permission

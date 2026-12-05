@@ -125,7 +125,7 @@ def test_failed_combination_is_corrected_before_any_case_is_delivered(tmp_path):
     assert result['research_design_acceptance']['suitability']['satisfied'] is True
 
 
-@pytest.mark.parametrize('prohibition', ['Do not add any tie lines.', '\u7981\u6b62\u8bbe\u7f6e\u8054\u7edc\u7ebf\u3002'])
+@pytest.mark.parametrize('prohibition', ['Do not add any tie lines.', '\u7981\u6b62\u8bbe\u7f6e\u8054\u7edc\u7ebf。'])
 def test_inferred_tie_cannot_override_explicit_prohibition(tmp_path, prohibition):
     request = 'Prepare a feeder for voltage control and feeder reconfiguration. ' + prohibition
     with pytest.raises(ValueError, match='prohibition|conflict'):
@@ -182,7 +182,7 @@ def test_suitability_checks_models_beyond_the_first_ten(tmp_path):
     assert audit['satisfied'] is False
 
 
-@pytest.mark.parametrize('directive', ['Preserve demand across cases.', '\u5404\u6848\u4f8b\u8d1f\u8377\u4fdd\u6301\u4e0d\u53d8\u3002'])
+@pytest.mark.parametrize('directive', ['Preserve demand across cases.', '\u5404\u6848\u4f8b\u8d1f\u8377\u4fdd\u6301\u4e0d\u53d8。'])
 def test_omitted_preserve_label_cannot_authorize_load_variation(tmp_path, directive):
     request = 'Compare PV penetration effects. ' + directive
     payload = proposal(request, paired=True)

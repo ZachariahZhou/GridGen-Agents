@@ -112,11 +112,11 @@ def test_language_entry_preserves_exact_node_count_and_surfaces_ambiguity(tmp_pa
         def invoke(self,messages):
             return dict(status='ready',plan=plan_payload(),issues=[])
 
-    r=design_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u9988\u7ebf\uff0c\u5c06\u672b\u7aef\u7535\u538b\u5bf9\u6709\u529f\u6ce8\u5165\u7684\u7075\u654f\u5ea6\u63d0\u9ad85%\u523050%\u3002',
+    r=design_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u9988\u7ebf，\u5c06\u672b\u7aef\u7535\u538b\u5bf9\u6709\u529f\u6ce8\u5165\u7684\u7075\u654f\u5ea6\u63d0\u9ad85%\u523050%。',
                           tmp_path,'language',execute=False,model=Model())
     assert r['status']=='draft' and r['plan_type']=='electrical_response'
     assert r['plan']['base_spec']['n_buses']==13
-    r=design_from_request('\u751f\u621037\u4e2a\u8282\u70b9\u7684\u9988\u7ebf\uff0c\u5c06\u672b\u7aef\u7535\u538b\u5bf9\u6709\u529f\u6ce8\u5165\u7684\u7075\u654f\u5ea6\u63d0\u9ad85%\u523050%\u3002',
+    r=design_from_request('\u751f\u621037\u4e2a\u8282\u70b9\u7684\u9988\u7ebf，\u5c06\u672b\u7aef\u7535\u538b\u5bf9\u6709\u529f\u6ce8\u5165\u7684\u7075\u654f\u5ea6\u63d0\u9ad85%\u523050%。',
                           tmp_path,'mismatch',execute=False,model=Model())
     assert r['status']=='planning_failed' and r['failure_origin']=='compiler'
 
@@ -159,7 +159,7 @@ def test_response_design_is_readable_in_existing_web_history(tmp_path):
         def invoke(self,messages):return dict(status='ready',plan=plan_payload(
             targets=[dict(probe_id='terminal',reference='baseline_ratio',lower=.99,upper=1.01)]),issues=[])
     project=tmp_path/'projects/default'
-    design_response_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u9988\u7ebf\uff0c\u672b\u7aef\u7075\u654f\u5ea6\u4fdd\u6301\u5728\u57fa\u51c6\u76840.99\u81f31.01\u500d\u3002',project,'web',model=Model())
+    design_response_from_request('\u751f\u621013\u4e2a\u8282\u70b9\u7684\u9988\u7ebf，\u672b\u7aef\u7075\u654f\u5ea6\u4fdd\u6301\u5728\u57fa\u51c6\u76840.99\u81f31.01\u500d。',project,'web',model=Model())
     displayed,warning=load_verified_design_record(project/'designs/web/result.json',tmp_path)
     assert warning is None and displayed['outcome']['target_met']
     assert displayed['verified_family']=='electrical_response'
@@ -173,7 +173,7 @@ def test_failed_language_compilation_returns_auditable_failure_not_user_conflict
         def invoke(self,messages):
             p=plan_payload();p['base_spec']['phase_design']=dict(mode='unbalanced',load_phase_weights=[1,1,1])
             return dict(status='ready',plan=p,issues=[])
-    r=design_response_from_request('\u751f\u621013\u8282\u70b9\u7684\u7535\u538b\u7075\u654f\u5ea6\u7814\u7a76\u9988\u7ebf\u3002',tmp_path,'bad_compile',model=InvalidModel())
+    r=design_response_from_request('\u751f\u621013\u8282\u70b9\u7684\u7535\u538b\u7075\u654f\u5ea6\u7814\u7a76\u9988\u7ebf。',tmp_path,'bad_compile',model=InvalidModel())
     assert r['status']=='planning_failed' and 'outcome' not in r
     assert (tmp_path/'designs/bad_compile/result.json').exists()
 
@@ -254,9 +254,9 @@ def test_language_does_not_grant_layout_changes_without_user_permission(tmp_path
         def invoke(self,messages):
             p=urban_response_plan();p['search'].update(allowed_actions=['replace_conductor','scale_layout'],max_layout_scale_change=.15)
             return dict(status='ready',plan=p,issues=[])
-    r=design_response_from_request('\u751f\u621025\u8282\u70b9\u57ce\u5e02\u9988\u7ebf\uff0c\u672b\u7aef\u7075\u654f\u5ea6\u63d0\u9ad85%\u81f325%\uff0c\u53ea\u5141\u8bb8\u6362\u5bfc\u7ebf\u3002',tmp_path,'forbidden',execute=False,model=Model())
+    r=design_response_from_request('\u751f\u621025\u8282\u70b9\u57ce\u5e02\u9988\u7ebf，\u672b\u7aef\u7075\u654f\u5ea6\u63d0\u9ad85%\u81f325%，\u53ea\u5141\u8bb8\u6362\u5bfc\u7ebf。',tmp_path,'forbidden',execute=False,model=Model())
     assert r['status']=='planning_failed' and not r['plan']
-    r=design_response_from_request('\u751f\u621025\u8282\u70b9\u57ce\u5e02\u9988\u7ebf\uff0c\u672b\u7aef\u7075\u654f\u5ea6\u63d0\u9ad85%\u81f325%\uff0c\u5141\u8bb8\u6574\u4f53\u7a7a\u95f4\u7f29\u653e\u4e0d\u8d85\u8fc715%\u3002',tmp_path,'permitted',execute=False,model=Model())
+    r=design_response_from_request('\u751f\u621025\u8282\u70b9\u57ce\u5e02\u9988\u7ebf，\u672b\u7aef\u7075\u654f\u5ea6\u63d0\u9ad85%\u81f325%，\u5141\u8bb8\u6574\u4f53\u7a7a\u95f4\u7f29\u653e\u4e0d\u8d85\u8fc715%。',tmp_path,'permitted',execute=False,model=Model())
     assert r['status']=='draft'
 
 

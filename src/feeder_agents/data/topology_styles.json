@@ -1,11 +1,11 @@
 {
   "version": "research_topology_families_v1",
-  "purpose": "Research feeder case generation; scenario names are research templates, not certification of regional/voltage applicability",
-  "operating_model": "Single source, single voltage; balanced or per-phase unbalanced at 6/10/20kV; energized lines form a tree, with normally open ties stored separately as physical branches",
+  "purpose": "\u79d1\u7814\u9988\u7ebf\u6848\u4f8b\u751f\u6210；\u573a\u666f\u540d\u79f0\u662f\u7814\u7a76\u6a21\u677f，\u4e0d\u662f\u5730\u57df/\u7535\u538b\u9002\u7528\u6027\u8ba4\u8bc1",
+  "operating_model": "\u5355\u6e90、\u5355\u7535\u538b；\u5e73\u8861\u62166/10/20kV\u9010\u76f8\u4e0d\u5e73\u8861；\u5e26\u7535\u7ebf\u8def\u4e3a\u6811，\u5e38\u5f00\u8054\u7edc\u53e6\u5b58\u4e3a\u7269\u7406\u652f\u8def",
   "families": [
     {
       "id": "spatial_mst",
-      "name": "Spatial-proximity radial",
+      "name": "\u7a7a\u95f4\u90bb\u8fd1\u8f90\u5c04",
       "scenario": {
         "layout": "spatial_mst"
       },
@@ -13,11 +13,11 @@
         "aspect_ratio",
         "positions_km"
       ],
-      "use": "Compact/elongated spatial layouts and comparison of distance-constrained connections"
+      "use": "\u7d27\u51d1/\u72ed\u957f\u7a7a\u95f4\u5e03\u70b9、\u8ddd\u79bb\u7ea6\u675f\u8fde\u63a5\u5bf9\u7167"
     },
     {
       "id": "rural_villages",
-      "name": "Trunk with village clusters",
+      "name": "\u4e3b\u5e72—\u6751\u843d\u805a\u96c6",
       "scenario": {
         "kind": "rural",
         "layout": "rural_villages"
@@ -26,11 +26,11 @@
         "village_count",
         "trunk_fraction"
       ],
-      "use": "Clustered loads, a trunk, and local branches; the 80/20 load allocation is an assumption"
+      "use": "\u805a\u96c6\u8d1f\u8377、\u4e3b\u5e72\u4e0e\u5c40\u90e8\u5206\u652f；80/20\u8d1f\u8377\u5206\u914d\u4e3a\u5047\u8bbe"
     },
     {
       "id": "empirical_tree",
-      "name": "Reference-marginal tree",
+      "name": "\u53c2\u8003\u8fb9\u9645\u6811",
       "scenario": {
         "layout": "empirical_tree",
         "calibration_profile": "epri_dpv_j1_k1"
@@ -38,11 +38,11 @@
       "controls": [
         "empirical_weight"
       ],
-      "use": "Comparison against specified EPRI reference marginal statistics; not a complete fit to real morphology"
+      "use": "\u6307\u5b9aEPRI\u53c2\u8003\u8fb9\u9645\u7edf\u8ba1\u5bf9\u7167；\u975e\u5b8c\u6574\u771f\u5b9e\u5f62\u6001\u62df\u5408"
     },
     {
       "id": "long_trunk",
-      "name": "Long chain",
+      "name": "\u957f\u94fe\u5f0f",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -50,11 +50,11 @@
         }
       },
       "controls": [],
-      "use": "Supply along a corridor, deeper paths, and voltage-drop studies"
+      "use": "\u6cbf\u7ebf\u4f9b\u7535、\u8f83\u6df1\u8def\u5f84、\u7535\u538b\u964d\u7814\u7a76"
     },
     {
       "id": "comb",
-      "name": "Trunk with multiple laterals",
+      "name": "\u4e3b\u5e72\u591a\u652f\u7ebf\u5f0f",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -65,11 +65,11 @@
         "topology.branch_count",
         "topology.trunk_fraction"
       ],
-      "use": "Several radial laterals branch along the trunk; distinct from village clustering"
+      "use": "\u4e3b\u5e72\u6cbf\u7ebf\u5206\u51fa\u82e5\u5e72\u5f84\u5411\u652f\u7ebf；\u4e0e\u6751\u843d\u805a\u96c6\u4e0d\u540c"
     },
     {
       "id": "multi_branch",
-      "name": "Multiple arms from one source",
+      "name": "\u540c\u6e90\u591a\u81c2\u5f0f",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -79,11 +79,11 @@
       "controls": [
         "topology.branch_count"
       ],
-      "use": "Multiple radial paths from the same equivalent source; not multiple independent sources"
+      "use": "\u540c\u4e00\u4e2a\u7b49\u503c\u7535\u6e90\u7684\u591a\u6761\u653e\u5c04\u8def\u5f84；\u4e0d\u662f\u591a\u4e2a\u72ec\u7acb\u7535\u6e90"
     },
     {
       "id": "balanced_tree",
-      "name": "Hierarchical branching tree",
+      "name": "\u5206\u5c42\u5206\u652f\u6811",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -93,11 +93,11 @@
       "controls": [
         "topology.branching_factor"
       ],
-      "use": "Depth/branch-count comparisons with regular layers; no claim of engineering optimality"
+      "use": "\u89c4\u5219\u5206\u5c42\u7684\u6df1\u5ea6/\u5206\u53c9\u6570\u5bf9\u7167，\u975e\u5de5\u7a0b\u6700\u4f18\u6027\u58f0\u660e"
     },
     {
       "id": "irregular_tree",
-      "name": "Irregular branching tree",
+      "name": "\u4e0d\u89c4\u5219\u5206\u652f\u6811",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -107,11 +107,11 @@
       "controls": [
         "topology.branching_factor"
       ],
-      "use": "Random growth constrained by the maximum child-branch count; morphological diversity across seeds"
+      "use": "\u53d7\u6700\u5927\u5b50\u5206\u652f\u6570\u7ea6\u675f\u7684\u968f\u673a\u751f\u957f，\u591a\u79cd\u5b50\u5f62\u6001\u591a\u6837\u6027"
     },
     {
       "id": "open_ring",
-      "name": "Normally open ring",
+      "name": "\u5e38\u5f00\u73af\u5f62",
       "scenario": {
         "layout": "structured_radial",
         "topology": {
@@ -120,31 +120,31 @@
         "tie_count": 1
       },
       "controls": [],
-      "use": "Physical ring with one normally open break and a radial operating topology; excludes supply restoration and closed-loop dispatch"
+      "use": "\u7269\u7406\u73af\u5f62、\u4e00\u4e2a\u5e38\u5f00\u65ad\u70b9、\u5f53\u524d\u8fd0\u884c\u5f84\u5411；\u4e0d\u542b\u4f9b\u7535\u6062\u590d\u4e0e\u95ed\u73af\u8c03\u5ea6"
     }
   ],
   "load_shapes": {
-    "heterogeneous": "Preserve the generator's heterogeneous allocation",
-    "uniform": "Equal active power at all positive-load connection points",
-    "downstream_heavy": "Increase relative weights toward terminals according to graph depth",
-    "upstream_heavy": "Increase relative weights toward the source according to graph depth"
+    "heterogeneous": "\u4fdd\u6301\u751f\u6210\u5668\u7684\u5f02\u8d28\u5206\u914d",
+    "uniform": "\u5404\u6b63\u8d1f\u8377\u63a5\u5165\u70b9\u7b49\u6709\u529f",
+    "downstream_heavy": "\u6309\u56fe\u6df1\u5ea6\u5411\u672b\u7aef\u589e\u52a0\u76f8\u5bf9\u6743\u91cd",
+    "upstream_heavy": "\u6309\u56fe\u6df1\u5ea6\u5411\u8fd1\u6e90\u589e\u52a0\u76f8\u5bf9\u6743\u91cd"
   },
   "composition_rules": [
-    "Non-default load shapes apply only to all_nodes placement in spatial_mst/legacy_random/structured_radial; village/empirical/conditioned placement has its own allocation contracts",
-    "structured_radial requires topology; parameters apply only to the listed topology families, and incompatible parameters are rejected",
-    "open_ring requires tie_count=1; other layouts may request 0-10 normally open ties. Reject insufficient spatial candidates rather than relaxing length bounds",
-    "All currently supported voltages may be used for the new structure studies; voltage-level rules still apply. Village/empirical/conditioned placement retains its original voltage restrictions",
-    "Normally open ties are exported and verified open; no certification of N-1 security, protection settings, switching strategies, or automatic supply restoration",
-    "Local revisions and redesign between new structures are supported; joint topology redesign of parent cases with conditioned zero-load placement is not yet supported",
-    "Initial structured_radial generation may combine MV reference_conditioned placement to retain zero-load junctions; a reference ID and default load_shape are required. Redesign of parent cases with conditioned placement is still rejected"
+    "\u975e\u9ed8\u8ba4\u8d1f\u8377\u5f62\u72b6\u4ec5\u7528\u4e8espatial_mst/legacy_random/structured_radial\u7684all_nodes\u5e03\u70b9；\u6751\u843d/\u7ecf\u9a8c/\u6761\u4ef6\u5e03\u70b9\u6709\u81ea\u8eab\u5206\u914d\u5408\u540c",
+    "structured_radial\u9700topology；\u53c2\u6570\u53ea\u9002\u7528\u4e8e\u5217\u51fa\u7684\u62d3\u6251\u65cf，\u4e0d\u517c\u5bb9\u53c2\u6570\u62d2\u7edd",
+    "open_ring\u5fc5\u987btie_count=1；\u5176\u4ed6\u5e03\u5c40\u53ef\u8bf7\u6c420–10\u6761\u5e38\u5f00\u8054\u7edc，\u7a7a\u95f4\u5019\u9009\u4e0d\u8db3\u65f6\u62d2\u7edd\u800c\u4e0d\u653e\u5bbd\u957f\u5ea6",
+    "\u6240\u6709\u73b0\u6709\u652f\u6301\u7535\u538b\u5747\u53ef\u7528\u4e8e\u65b0\u7ed3\u6784\u7814\u7a76；\u7535\u538b\u7b49\u7ea7\u89c4\u5219\u4f9d\u65e7\u751f\u6548；\u6751\u843d/\u7ecf\u9a8c/\u6761\u4ef6\u5e03\u70b9\u7ef4\u6301\u539f\u7535\u538b\u9650\u5236",
+    "\u5e38\u5f00\u8054\u7edc\u5df2\u5bfc\u51fa\u5e76\u9a8c\u8bc1\u65ad\u5f00；\u6ca1\u6709N-1\u4fdd\u969c、\u4fdd\u62a4\u6574\u5b9a、\u5207\u6362\u7b56\u7565\u6216\u81ea\u52a8\u4f9b\u7535\u6062\u590d\u8ba4\u8bc1",
+    "\u652f\u6301\u5c40\u90e8\u4fee\u8ba2\u4e0e\u65b0\u7ed3\u6784\u95f4\u91cd\u8bbe\u8ba1；\u6761\u4ef6\u96f6\u8d1f\u8377\u5e03\u70b9\u7236\u6848\u4f8b\u7684\u8054\u5408\u62d3\u6251\u91cd\u8bbe\u8ba1\u6682\u4e0d\u652f\u6301",
+    "\u521d\u6b21\u751f\u6210structured_radial\u53ef\u7ed3\u5408MV reference_conditioned\u5e03\u70b9\u4fdd\u7559\u96f6\u8d1f\u8377\u8fde\u63a5\u70b9；\u9700\u53c2\u8003ID、load_shape\u9ed8\u8ba4；\u542b\u6761\u4ef6\u5e03\u70b9\u7236\u6848\u4f8b\u7684\u91cd\u8bbe\u8ba1\u4ecd\u62d2\u7edd"
   ],
   "unsupported": [
-    "Operation with multiple independent sources",
-    "Energized closed-loop power-flow design",
-    "Transformer hierarchies across voltage levels",
-    "Detailed low-voltage neutrals, transformers, and trunks with missing phases",
-    "Automatic reconfiguration with part of a subnet locked",
-    "Road GIS and construction planning",
-    "Time-series switching dispatch and restoration strategies"
+    "\u591a\u72ec\u7acb\u7535\u6e90\u8fd0\u884c",
+    "\u95ed\u73af\u5e26\u7535\u6f6e\u6d41\u8bbe\u8ba1",
+    "\u8de8\u7535\u538b\u53d8\u538b\u5668\u5c42\u7ea7",
+    "\u8be6\u7ec6\u4f4e\u538b\u4e2d\u6027\u7ebf、\u53d8\u538b\u5668\u53ca\u7f3a\u76f8\u4e3b\u5e72",
+    "\u90e8\u5206\u5b50\u7f51\u9501\u5b9a\u540e\u81ea\u52a8\u91cd\u6784",
+    "\u9053\u8defGIS\u548c\u5efa\u8bbe\u89c4\u5212",
+    "\u65f6\u5e8f\u5f00\u5173\u8c03\u5ea6\u53ca\u6062\u590d\u7b56\u7565"
   ]
 }

@@ -1,4 +1,4 @@
-# Direct dependencies used for the local 0.2.0 publication checks (2026-10-21).
+# Direct dependencies used for local 0.3.0 source-release checks (2026-12-05).
 # Not a complete transitive or cross-platform lock.
 dss-python==0.15.7
 dss-python-backend==0.14.5

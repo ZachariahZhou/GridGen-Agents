@@ -22,7 +22,7 @@ class Model:
                 parent.calls += 1
                 parent.schemas.append(schema.__name__)
                 if schema.__name__ == 'FailureDiagnosis':
-                    from test_m52_diagnostic_loop import decision_from_context
+                    from test_diagnostic_loop import decision_from_context
                     return decision_from_context(messages)
                 if schema.__name__ == 'SemanticReview' and (not parent.responses or 'approved' not in parent.responses[0]):
                     return dict(approved=True, issues=[])
@@ -64,7 +64,7 @@ def test_village_count_is_not_transformer_count():
 
 
 def test_village_specialized_route_keeps_original_request(tmp_path):
-    text = '\u751f\u6210\u4e00\u676110kv\u7684\u519c\u6751\u914d\u7535\u7f51\uff0c30\u591a\u4e2a\u8282\u70b9\uff0c\u805a\u96c6\u62103\u4e2a\u6751\u843d'
+    text = '\u751f\u6210\u4e00\u676110kv\u7684\u519c\u6751\u914d\u7535\u7f51，30\u591a\u4e2a\u8282\u70b9，\u805a\u96c6\u62103\u4e2a\u6751\u843d'
     model = Model([dict(status='specialized', family='specialized', issues=['Use rural_villages spatial generator'])])
     result = adaptive_plan(text, tmp_path, model)
     assert result['status'] == 'specialized'
@@ -116,7 +116,7 @@ def test_uncertainty_gets_focused_review(tmp_path):
 
 def test_omitted_clause_not_silently_accepted(tmp_path):
     model = Model([proposal(), proposal()])
-    result = adaptive_plan('\u751f\u621012\u4e2a\u7528\u6237\uff1b\u65e0\u5149\u4f0f', tmp_path, model)
+    result = adaptive_plan('\u751f\u621012\u4e2a\u7528\u6237；\u65e0\u5149\u4f0f', tmp_path, model)
     assert result['status'] == 'planning_failed'
 
 
@@ -152,7 +152,7 @@ def test_provider_json_string_objects_are_decoded_without_extra_analysis(tmp_pat
 
 def test_only_explicit_default_boilerplate_can_be_completed_without_llm(tmp_path):
     model = Model([proposal()])
-    result = adaptive_plan('\u751f\u621012\u4e2a\u7528\u6237\u3002\u5176\u4ed6\u9ed8\u8ba4\u3002', tmp_path, model)
+    result = adaptive_plan('\u751f\u621012\u4e2a\u7528\u6237。\u5176\u4ed6\u9ed8\u8ba4。', tmp_path, model)
     assert result['status'] == 'ready'
     assert model.calls == 1
     assert result['requirement_ledger']['requirements'][-1]['priority'] == 'preference'
@@ -204,7 +204,7 @@ def test_voltage_layer_requirement_does_not_depend_on_array_order():
 
 def test_explicit_simultaneous_conflict_needs_no_model(tmp_path):
     model = Model([])
-    result = adaptive_plan('\u540c\u4e00\u6a21\u578b\u540c\u4e00\u5de5\u51b5\u603b\u8d1f\u8377\u5fc5\u987b\u540c\u65f6\u4e25\u683c\u7b49\u4e8e100MW\u548c160MW\u3002', tmp_path, model)
+    result = adaptive_plan('\u540c\u4e00\u6a21\u578b\u540c\u4e00\u5de5\u51b5\u603b\u8d1f\u8377\u5fc5\u987b\u540c\u65f6\u4e25\u683c\u7b49\u4e8e100MW\u548c160MW。', tmp_path, model)
     assert result['status'] == 'needs_clarification'
     assert model.calls == 0
 

@@ -12,23 +12,23 @@ def daily_scope_issues(request):
     """Reject explicit unsupported scopes before any expensive model call."""
     active=[]
     for clause in re.split(r'[，,。；;\n]|\.(?=\s+[A-Za-z])',request):
-        if re.search('\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u751f\u6210|\u4e0d\u8981\u6c42|\u4e0d\u8981|do not|no need|without',clause,re.I):continue
+        if re.search(r'\u4e0d\u9700\u8981|\u65e0\u9700|\u4e0d\u751f\u6210|\u4e0d\u8981\u6c42|\u4e0d\u8981|do not|no need|without',clause,re.I):continue
         active.append(clause)
     text=' '.join(active)
     issues=[]
-    if re.search('8760|\u5168\u5e74|\u4e00\u5e74|annual|year[- ]long|\u4e00\u5468|\u4e00\u661f\u671f|week[- ]long',text,re.I):
+    if re.search(r'8760|\u5168\u5e74|\u4e00\u5e74|annual|year[- ]long|\u4e00\u5468|\u4e00\u661f\u671f|week[- ]long',text,re.I):
         issues.append('This tool supports one 24-hour day only, not annual or weekly series.')
-    patterns=[('(\\d+)\\s*(?:days?|\u5929)',1,'day count'),
-        ('(\\d+)\\s*[- ]?\\s*(?:minutes?|\u5206\u949f)',15,'minute resolution'),
-        ('(\\d+)\\s*(?:points?\\b|intervals?\\b|\u4e2a\u91c7\u6837\u70b9|\u4e2a\u65f6\u95f4\u70b9|\u91c7\u6837\u70b9)',96,'point count')]
+    patterns=[(r'(\d+)\s*(?:days?|\u5929)',1,'day count'),
+        (r'(\d+)\s*[- ]?\s*(?:minutes?|\u5206\u949f)',15,'minute resolution'),
+        (r'(\d+)\s*(?:points?\b|intervals?\b|\u4e2a\u91c7\u6837\u70b9|\u4e2a\u65f6\u95f4\u70b9|\u91c7\u6837\u70b9)',96,'point count')]
     for pattern,expected,label in patterns:
         if any(int(m)!=expected for m in re.findall(pattern,text,re.I)):
             issues.append(f'The supported {label} is {expected}; the requested value must not be silently changed.')
-    if any(int(n)>24 and int(n)!=96 for n in re.findall('(\\d+)\\s*\u70b9',text)):
+    if any(int(n)>24 and int(n)!=96 for n in re.findall(r'(\d+)\s*\u70b9',text)):
         issues.append('The supported point count is 96.')
-    if re.search('\u6bcf\u5c0f\u65f6|hourly|\u6bcf\u79d2|second[- ]resolution|\u6beb\u79d2|millisecond',text,re.I):
+    if re.search(r'\u6bcf\u5c0f\u65f6|hourly|\u6bcf\u79d2|second[- ]resolution|\u6beb\u79d2|millisecond',text,re.I):
         issues.append('Only 15-minute resolution is supported.')
-    if re.search('\u52a8\u6001\u4eff\u771f|\u6682\u6001\u4eff\u771f|\u95ed\u73af\u63a7\u5236|\u50a8\u80fd\u8c03\u5ea6|dynamic simulation|transient simulation|closed[- ]loop control|battery dispatch',text,re.I):
+    if re.search(r'\u52a8\u6001\u4eff\u771f|\u6682\u6001\u4eff\u771f|\u95ed\u73af\u63a7\u5236|\u50a8\u80fd\u8c03\u5ea6|dynamic simulation|transient simulation|closed[- ]loop control|battery dispatch',text,re.I):
         issues.append('This version provides fixed-control QSTS, not stateful controllers, storage dispatch or dynamics.')
     return issues
 
@@ -44,13 +44,13 @@ def explicit_daily_fields(request):
     """Lock unambiguous source quantities; the model fills the remaining contract."""
     values={}
     for clause in re.split(r'[，,。；;\n]|\.(?=\s+[A-Za-z])',request):
-        if re.search('\u4e0d\u9700\u8981|\u4e0d\u8981|\u4e0d\u4f7f\u7528|\u4e0d\u89c6\u4e3a|do not|without|not use',clause,re.I):continue
+        if re.search(r'\u4e0d\u9700\u8981|\u4e0d\u8981|\u4e0d\u4f7f\u7528|\u4e0d\u89c6\u4e3a|do not|without|not use',clause,re.I):continue
         if re.search(r'\bSimBench\b',clause,re.I):values['profile_source']='simbench'
-        if re.search('individual (?:daily )?peaks?|\u5404(?:\u8d1f\u8377|\u7528\u6237).*\u65e5\u5cf0\u503c',clause,re.I):
+        if re.search(r'individual (?:daily )?peaks?|\u5404(?:\u8d1f\u8377|\u7528\u6237).*\u65e5\u5cf0\u503c',clause,re.I):
             values['load_reference']='individual_peak'
-        if re.search('(?:PV|\u5149\u4f0f).*?(?:nameplate|\u94ed\u724c|\u88c5\u673a\u5bb9\u91cf)',clause,re.I):
+        if re.search(r'(?:PV|\u5149\u4f0f).*?(?:nameplate|\u94ed\u724c|\u88c5\u673a\u5bb9\u91cf)',clause,re.I):
             values['pv_reference']='saved_kw_as_nameplate'
-        date=re.search('(?:\\bon\\s+|\\bdate\\s*[:=]\\s*|\u65e5\u671f(?:\u4e3a|\u662f|[:\uff1a])?\\s*)(\\d{4}-\\d{2}-\\d{2})',clause,re.I)
+        date=re.search(r'(?:\bon\s+|\bdate\s*[:=]\s*|\u65e5\u671f(?:\u4e3a|\u662f|[:：])?\s*)(\d{4}-\d{2}-\d{2})',clause,re.I)
         if date:values['date']=date[1]
         zone=re.search(r'\b(?:Asia|Europe|America|Africa|Australia|Pacific)/[A-Za-z_]+(?:/[A-Za-z_]+)?\b',clause)
         if zone:values['timezone']=zone[0]

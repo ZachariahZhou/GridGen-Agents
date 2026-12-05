@@ -69,8 +69,11 @@ def build_case(feeder,spec,simulation):
     vm=abs(positive)/(feeder.voltage_kv*1000/math.sqrt(3));va=math.degrees(cmath.phase(positive))
     if not math.isfinite(vm+va) or vm<=0:raise ValueError('Invalid source-terminal voltage')
     base=1.0;zbase=feeder.voltage_kv**2/base
-    from .voltage import voltage_profile
-    vmin,vmax=voltage_profile(feeder.voltage_kv)['research_voltage']
+    from .rules import load_rules
+    rules = load_rules(spec)
+    limits = rules['research.voltage']['parameters']
+    vmin, vmax = limits['min_pu'], limits['max_pu']
+    loading_limit = rules['research.ampacity']['parameters']['max_loading_ratio']
     bus=np.zeros((len(ids),13))
     for i,name in enumerate(ids):
         bus[i]=[i+1,3 if name==feeder.source_bus else 1,0,0,0,0,1,vm if name==feeder.source_bus else 1,va if name==feeder.source_bus else 0,feeder.voltage_kv,1,vmax,vmin]
@@ -89,12 +92,15 @@ def build_case(feeder,spec,simulation):
     branches=[];branch_map=[]
     for i,(line,(r,x,c,amps)) in enumerate(zip(feeder.lines+feeder.tie_lines,electrical)):
         active=i<len(feeder.lines)
-        rating=math.sqrt(3)*feeder.voltage_kv*amps/1000 if amps>0 else 0
+        rating=math.sqrt(3)*feeder.voltage_kv*amps*loading_limit/1000 if amps>0 else 0
         branches.append([mapping[line.bus1],mapping[line.bus2],r*line.length_km/zbase,x*line.length_km/zbase,
             2*math.pi*feeder.frequency_hz*c*1e-9*line.length_km*zbase,rating,0,0,0,0,int(active),-360,360])
         branch_map.append(dict(row=i,line_id=line.id,conductor=line.conductor,length_km=line.length_km,
             r1_ohm_km=r,x1_ohm_km=x,c1_nf_km=c,normamps=amps if amps>0 else None,status=int(active),
             rating_basis='nominal-voltage MVA derived from catalog ampacity; not a voltage-invariant current limit'))
+        if loading_limit != 1:
+            branch_map[-1]['max_loading_ratio'] = loading_limit
+            branch_map[-1]['rating_basis'] += '; multiplied by the requested current-loading ceiling'
     case=dict(version='2',baseMVA=base,bus=bus,gen=np.asarray(generators),branch=np.asarray(branches))
     metadata=dict(version='m69',feeder_hash=digest(feeder.model_dump()),representation='balanced_positive_sequence',
         source_boundary=dict(kind='fixed_dss_terminal_voltage',bus=feeder.source_bus,voltage_pu=vm,angle_degrees=va,

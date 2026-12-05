@@ -171,7 +171,8 @@ def evaluate(feeder: Feeder, spec: ExperimentSpec, result: dict) -> list[dict]:
         current = imap.get(line.id, 0)
         if current > rating * rules['research.ampacity']['parameters']['max_loading_ratio']:
             overloaded.append({'line': line.id, 'current_a': current, 'rating_a': rating})
-    add('research.ampacity', not overloaded, {'violations': overloaded}, solver_ok)
+    add('research.ampacity', not overloaded,
+        {'violations': overloaded, 'max_loading_ratio': rules['research.ampacity']['parameters']['max_loading_ratio']}, solver_ok)
     missing = set(rules) - {check['rule_id'] for check in checks}
     if missing:
         raise ValueError(f'unimplemented rule handlers: {sorted(missing)}')

@@ -1,13 +1,17 @@
-"""Semantic observations shared by planning, delivered-model audit and paper scoring.
+"""Semantic observations shared by planning, delivered-model audit and specification checking.
 
 Capabilities describe model representations, not a guarantee of numerical imbalance.
 Only explicitly observed quantities can satisfy a delivered-model requirement.
 """
 import math
+import re
 from collections import Counter
+from .transmission_requirements import VALIDATION_CONTRACT
+from .distribution_requirements import VALIDATION_CONTRACT as DISTRIBUTION_VALIDATION_CONTRACT
 
 ALIASES={
     'capability.phase_model':'phase_model','phase_design.mode':'phase_model',
+    'capability.load_model':'load_model',
     'hierarchy.voltage_kv':'mv_voltage_kv','hierarchy.transformer_count':'transformers',
     'transformer_count':'transformers','hierarchy.lv_installation':'installations',
     'transmission.transformer_count':'transformers',
@@ -19,6 +23,8 @@ ALIASES={
     'semantic_capabilities.hierarchical.deliverables':'deliverables',
     'capability.deliverables':'deliverables',
     'ledger.deliverables':'deliverables',
+    'transmission.targets.max_branch_loading':'max_branch_loading',
+    'targets.max_branch_loading':'max_branch_loading',
 }
 CAPABILITIES={
     'hierarchical':{'network_kind':'distribution','phase_model':'unbalanced','frequency_hz':50,
@@ -26,10 +32,12 @@ CAPABILITIES={
         'implementation':'explicit ABC MV/LV branches, three-phase transformers and single-phase customers; no separate phase_design switch',
         'unsupported':['neutral displacement','time-series generation','protection certification']},
     'single_voltage':{'network_kind':'distribution','phase_model':'phase_design.mode; unbalanced only at 6/10/20kV','deliverables':['opendss','matpower','visualization'],
+        'validation_contract':DISTRIBUTION_VALIDATION_CONTRACT,
         'format_scope':'MATPOWER is opt-in, balanced only with symmetric equipment; fixes source-terminal voltage and verifies AC agreement. No implicit unbalanced reduction.',
         'implementation':'Equivalent single-voltage buses with aggregate loads; optional phase-resolved injections, zero-load junctions and normally-open ties'},
     'transmission':{'network_kind':'transmission','phase_model':'balanced',
         'deliverables':['matpower','visualization'],
+        'validation_contract':VALIDATION_CONTRACT,
         'implementation':'balanced positive-sequence AC; voltage_layers create explicit inter-layer transformers'},
 }
 PERFORMANCE_BOUNDS={
@@ -40,6 +48,9 @@ PERFORMANCE_BOUNDS={
        for prefix in ('','hierarchy.') for level in ('mv','lv') for bound,op in (('min','ge'),('max','le'))},
     'transmission.voltage_min_pu':('min_voltage_pu','ge'),
     'transmission.voltage_max_pu':('max_voltage_pu','le'),
+    'voltage_min_pu':('min_voltage_pu','ge'),
+    'voltage_max_pu':('max_voltage_pu','le'),
+    'max_loading_ratio':('max_loading_ratio','le'),
 }
 
 
@@ -137,6 +148,8 @@ def plan_observations(brief):
         observed.update(mv_tie_count=cycles,mv_physical_cycle_rank=cycles,mv_operating_topology='radial',mv_source_count=1)
         observed['lv_topology']=resolve_lv_topology(s)
     elif family=='transmission':
+        from .transmission_requirements import planned_observations
+        observed.update(planned_observations(spec))
         observed.update(network_kind='transmission',phase_model='balanced',
             transformers=2*max(0,len(spec.get('voltage_layers') or [])-1),
             voltage_levels=[str(v['kv']) for v in spec.get('voltage_layers') or []] or [str(spec.get('voltage_kv'))])
@@ -144,6 +157,8 @@ def plan_observations(brief):
             observed['voltage_layers']=[dict(kv=spec['voltage_kv'],buses=spec['n_buses'])]
         observed.update(_indexed_voltage_layers(observed.get('voltage_layers')))
     else:
+        from .distribution_requirements import planned_observations
+        observed.update(planned_observations(spec))
         observed.update(network_kind='distribution',phase_model=spec.get('phase_design',{}).get('mode','balanced'))
         if 'scenario' in spec:observed['scene']=spec['scenario'].get('kind')
         observed.update(operating_topology='radial',source_count=1,tie_count=spec.get('scenario',{}).get('tie_count',0))
@@ -159,17 +174,17 @@ def normalize_deliverable_requirement(item):
     import re
     if item.target_field is not None and canonical(item.target_field) not in ('deliverables', 'output_format', 'export_format'):
         return
-    if not re.search('\u8f93\u51fa|\u4ea4\u4ed8|\u5bfc\u51fa|\u63d0\u4f9b|export|deliver|output', item.evidence, re.I):
+    if not re.search(r'\u8f93\u51fa|\u4ea4\u4ed8|\u5bfc\u51fa|\u63d0\u4f9b|export|deliver|output', item.evidence, re.I):
         return
     formats = re.findall(r'(?<![A-Za-z])(?:OpenDSS|MATPOWER)(?![A-Za-z])', item.evidence, re.I)
     if not formats:
         return
     # A plain format request is inclusive; explicit exclusivity must retain its
     # stricter original operator even when other artifact types are available.
-    if re.search('\u4ec5|\u53ea|\\b(?:only|exclusively)\\b',item.evidence,re.I):
+    if re.search(r'\u4ec5|\u53ea|\b(?:only|exclusively)\b',item.evidence,re.I):
         return
-    directive = re.split('\u8f93\u51fa|\u4ea4\u4ed8|\u5bfc\u51fa|\u63d0\u4f9b|export|deliver|output', item.evidence, flags=re.I)[-1]
-    remainder = re.sub('OpenDSS|MATPOWER|\u53ef\u76f4\u63a5\u8c03\u7528|\u53ef\u8fd0\u884c|\u53ef\u8c03\u7528|\u6a21\u578b|\u6587\u4ef6|\u683c\u5f0f|\u5373\u53ef|\u4ee5\u53ca|\u5e76\u4e14|\u548c|\u4e0e|\u53ca|\u7684|model|files?|format|and|runnable', '', directive, flags=re.I)
+    directive = re.split(r'\u8f93\u51fa|\u4ea4\u4ed8|\u5bfc\u51fa|\u63d0\u4f9b|export|deliver|output', item.evidence, flags=re.I)[-1]
+    remainder = re.sub(r'OpenDSS|MATPOWER|\u53ef\u76f4\u63a5\u8c03\u7528|\u53ef\u8fd0\u884c|\u53ef\u8c03\u7528|\u6a21\u578b|\u6587\u4ef6|\u683c\u5f0f|\u5373\u53ef|\u4ee5\u53ca|\u5e76\u4e14|\u548c|\u4e0e|\u53ca|\u7684|model|files?|format|and|runnable', '', directive, flags=re.I)
     if re.sub(r'[\s，,。；;、/。:：+&()（）-]', '', remainder):
         return  # A compound/unknown output requirement needs explicit interpretation.
     values = item.expected_value if isinstance(item.expected_value,list) else [item.expected_value]
@@ -181,6 +196,36 @@ def normalize_deliverable_requirement(item):
     item.target_field='deliverables'
     item.expected_value=sorted({v.lower() for v in formats})
     item.operator='contains'
+
+
+def _replay_single_voltage(folder, network):
+    """Bind the executable export to the delivered model before a fresh solve."""
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    from .simulation import simulate, export_dss
+    master = folder / 'opendss' / 'Master.dss'
+    if not master.is_file():
+        raise ValueError('Delivered OpenDSS master is missing')
+    with TemporaryDirectory() as tmp:
+        export_dss(network, Path(tmp))
+        for expected in Path(tmp).glob('*.dss'):
+            delivered = folder / 'opendss' / expected.name
+            if not delivered.is_file() or delivered.read_bytes() != expected.read_bytes():
+                raise ValueError('Delivered OpenDSS files differ from the delivered model')
+    return simulate(master)
+
+
+def _single_voltage_formats(folder, brief, network, spec, simulation):
+    from .evaluation import evaluate, verdict
+    formats = ['opendss'] if verdict(evaluate(network, spec, simulation), spec.mode)['accepted'] else []
+    if 'matpower' in brief['plan'].get('export_formats', []) and 'opendss' in formats:
+        from .distribution_matpower import verify_distribution_matpower
+        try:
+            if verify_distribution_matpower(folder / 'matpower', network, spec, simulation).get('verified'):
+                formats.append('matpower')
+        except (OSError, ValueError, KeyError, ImportError):
+            pass
+    return formats
 
 
 def delivered_formats(folder, brief, network):
@@ -196,29 +241,10 @@ def delivered_formats(folder, brief, network):
             spec=historical_hierarchy_spec(brief['plan']['spec'])
             return ['opendss'] if evaluate_hierarchy(network,spec,simulation)['accepted'] else []
         if brief['plan_type']=='feeder':
-            from tempfile import TemporaryDirectory
-            from pathlib import Path
-            from .simulation import simulate,export_dss
             from .schemas import ExperimentSpec
-            from .evaluation import evaluate,verdict
-            master=folder/'opendss'/'Master.dss'
-            if not master.is_file():return []
-            # Exact deterministic export parity binds the runnable file to this model,
-            # including ties and phase powers. A different runnable case cannot pass.
-            with TemporaryDirectory() as tmp:
-                export_dss(network,Path(tmp))
-                for expected in Path(tmp).glob('*.dss'):
-                    delivered=folder/'opendss'/expected.name
-                    if not delivered.is_file() or delivered.read_bytes()!=expected.read_bytes():return []
             spec=ExperimentSpec.model_validate(brief['plan']['spec'])
-            simulation=simulate(master)
-            formats=['opendss'] if verdict(evaluate(network,spec,simulation),spec.mode)['accepted'] else []
-            if 'matpower' in brief['plan'].get('export_formats',[]) and 'opendss' in formats:
-                from .distribution_matpower import verify_distribution_matpower
-                try:
-                    if verify_distribution_matpower(folder/'matpower',network,spec,simulation).get('verified'):formats.append('matpower')
-                except (OSError,ValueError,KeyError,ImportError):pass
-            return formats
+            simulation=_replay_single_voltage(folder, network)
+            return _single_voltage_formats(folder, brief, network, spec, simulation)
         if brief['plan_type']=='transmission':
             from .matpower import parse_matpower
             parsed=parse_matpower(folder/'case_generated.m')
@@ -280,7 +306,7 @@ def model_observations(domain,network,metadata=None,validation=None,*,voltage_la
         from .research_case import single_voltage_observations
         return single_voltage_observations(network,validation)
     if domain=='distribution':
-        from .benchmark.evaluate import observed_requirements
+        from .model_observations import observed_requirements
         out=observed_requirements(network)
         for key in ('mv_voltage_kv','lv_voltage_kv'):out[key]=out[key][0] if len(out[key])==1 else out[key]
         out['installations']=out.pop('lv_installations')
@@ -327,8 +353,11 @@ def model_observations(domain,network,metadata=None,validation=None,*,voltage_la
                    all(type(v) in (int,float) and math.isfinite(v) for v in xy) for xy in coordinates.values()):
                 radius=max(math.hypot(*xy) for xy in coordinates.values())
     except (KeyError,TypeError,ValueError,AttributeError):pass
+    from .transmission_requirements import validation_observations
+    p,q=float(sum(bus[:,2])),float(sum(bus[:,3]))
     return dict(network_kind='transmission',model_family='transmission',phase_model='balanced',n_buses=len(bus),n_generators=len(gen),
         radius_km=radius,
+        power_factor=p/math.hypot(p,q) if p>0 and q>=0 else None,
         total_mw=float(sum(bus[:,2])),voltage_kv=float(bus[0,9]) if len(set(bus[:,9]))==1 else None,
         primary_voltage_kv=float(primary[0,9]) if len(primary)==1 else None,
         voltage_levels=sorted({f'{v:g}' for v in bus[:,9]}),topology=transmission_topology(network),
@@ -336,7 +365,9 @@ def model_observations(domain,network,metadata=None,validation=None,*,voltage_la
         generator_types=sorted(set(metadata.get('generator_types',[]))),mesh_family=observed_family(network,metadata),
         connectivity=connectivity,radial_bus_count=sum(d==1 for _,d in graph.degree()),
         transformers=sum(e['kind']=='transformer' for e in metadata.get('branch_evidence',[])),
-        **(validation or {}).get('metrics',{}),**_indexed_voltage_layers(layers,voltage_layer_order))
+        **(validation or {}).get('metrics',{}),
+        **validation_observations((validation or {}).get('checks',{})),
+        **_indexed_voltage_layers(layers,voltage_layer_order))
 
 
 
@@ -359,17 +390,34 @@ def _phase_allocation_matches(actual,weights,users):
         counts[i]+=1
     return compare(actual,[n/users for n in counts])
 
+def preservation_clause(text):
+    """Recognize a complete workflow clause, never attached grid constraints."""
+    return bool(re.fullmatch(
+        r'(?:(?:you may revise intermediate candidates but )?(?:must )?preserve (?:all |the )?explicit requirements|'
+        r'(?:\u5fc5\u987b)?(?:\u4fdd\u6301|\u4fdd\u7559)(?:\u6240\u6709|\u5168\u90e8)?\u660e\u786e(?:\u7684)?\u8981\u6c42(?:\u4e0d\u53d8)?)',
+        text.strip().rstrip('.。'), re.I))
+
+
 def audit_ledger(ledger,observed,stage='model'):
     checks=[]
+    workflow=[]
     for item in ledger.requirements:
         if item.priority!='hard':continue
         key=canonical(item.target_field or '')
+        if key=='workflow.requirement_preservation':
+            workflow.append(item)
+            continue
         op=item.operator
         if stage=='model' and item.target_field in PERFORMANCE_BOUNDS:
             key,default_op=PERFORMANCE_BOUNDS[item.target_field]
             if op=='eq':op=default_op
         if stage=='model' and item.target_field=='transmission.voltage_kv':key='primary_voltage_kv'
         actual=observed.get(key)
+        if stage=='plan' and key=='max_branch_loading' and observed.get('model_family')=='transmission':
+            bounds=observed.get('max_branch_loading_bounds',{})
+            # An enforced ceiling is neither a minimum-loading target nor a
+            # promise of an exact operating point. Equality needs both bounds.
+            actual=(bounds.get('le') if compare(bounds.get('le'),bounds.get('ge')) else None) if op=='eq' else bounds.get(op)
         expected=item.expected_value
         if key=='lv_installation_decision' and expected is True:
             status='passed' if _explained_installation_decision(actual) else 'failed'
@@ -394,7 +442,17 @@ def audit_ledger(ledger,observed,stage='model'):
         else:status='passed' if compare(actual,expected,op) else 'failed'
         checks.append(dict(id=item.id,field=item.target_field,semantic_field=key,expected=item.expected_value,
             observed=actual,operator=op,status=status,evidence=item.evidence,
-            evidence_kind='reference_provenance' if key=='scenario.reference_case_id' else 'configuration' if key in ('scene','load_semantics','mode','scenario.layout','scenario.engineering_profile','mesh_family') else 'replayed_execution_policy' if key in ('allowed_repairs','allow_topology_changes','repair_policy.strategy','repair_policy.allow_rewire') and stage=='model' else stage))
+            evidence_kind='planned_validation_policy' if stage=='plan' and key.startswith('validation.') else 'reference_provenance' if key=='scenario.reference_case_id' else 'configuration' if key in ('scene','load_semantics','mode','scenario.layout','scenario.engineering_profile','mesh_family') else 'replayed_execution_policy' if key in ('allowed_repairs','allow_topology_changes','repair_policy.strategy','repair_policy.allow_rewire') and stage=='model' else stage))
+    # Derived from independently checked obligations, not a model-supplied
+    # constant. An empty ledger or unobserved requirement cannot prove success.
+    actual=(False if any(c['status']=='failed' for c in checks) else
+            True if checks and all(c['status']=='passed' for c in checks) else None)
+    for item in workflow:
+        grounded=preservation_clause(item.evidence) and item.expected_value is True and item.operator=='eq'
+        status=('passed' if actual is True else 'failed' if actual is False else 'unverified') if grounded else 'unverified'
+        checks.append(dict(id=item.id,field=item.target_field,semantic_field='workflow.requirement_preservation',
+            expected=item.expected_value,observed=actual if grounded else None,operator=item.operator,status=status,
+            evidence=item.evidence,evidence_kind='derived_requirement_audit'))
     return dict(stage=stage,checks=checks,all_satisfied=bool(checks) and all(c['status']=='passed' for c in checks),
         failed=sum(c['status']=='failed' for c in checks),unverified=sum(c['status']=='unverified' for c in checks))
 
@@ -550,7 +608,7 @@ def audit_delivery(ledger,brief,output):
     batch_observed=batch_execution_observations(brief,output)
     batch_integrity=batch_observed.pop('_batch_integrity',None)
     for row in output.get('samples',[]):
-        folder=root/row['sample_id'];observed={};electrical=False;model_accepted=False
+        folder=root/row['sample_id'];observed={};electrical=False;model_accepted=False;replayed_formats=None
         try:
             validation=json.loads((folder/'validation.json').read_text())
             model_accepted=bool(row.get('accepted')) and bool(validation.get('accepted'))
@@ -572,11 +630,13 @@ def audit_delivery(ledger,brief,output):
                 from .artifacts import digest
                 network=Feeder.model_validate(json.loads((folder/'feeder.json').read_text()))
                 spec=ExperimentSpec.model_validate(brief['plan']['spec'])
-                simulation=json.loads((folder/'simulation.json').read_text())
+                simulation=_replay_single_voltage(folder, network)
                 checked=verdict(evaluate(network,spec,simulation),spec.mode)
                 model_accepted=model_accepted and checked['accepted'] and row.get('model_hash')==digest(network.model_dump())
                 electrical=checked['operational_pass']
-                observed=model_observations('single_voltage',network,validation=validation)
+                observed=model_observations('single_voltage',network,validation=simulation)
+                if any(canonical(r.target_field or '')=='deliverables' and r.priority=='hard' for r in ledger.requirements):
+                    replayed_formats=_single_voltage_formats(folder, brief, network, spec, simulation)
                 # Scene is configuration provenance only, and the batch manifest
                 # must match this plan; it does not certify geographic realism.
                 manifest=json.loads((root/'manifest.json').read_text())
@@ -587,14 +647,25 @@ def audit_delivery(ledger,brief,output):
                     if any(canonical(r.target_field or '') in ('repair_policy.strategy','repair_policy.allow_rewire') and r.priority=='hard' for r in ledger.requirements):
                         observed.update(single_voltage_execution_observations(folder,brief,network))
             elif brief['plan_type']=='transmission':
+                from .transmission import historical_transmission_spec,validate_case
                 network=json.loads((folder/'case.json').read_text())
                 for k in ('bus','gen','branch'):network[k]=np.asarray(network[k])
-                observed=model_observations('transmission',network,json.loads((folder/'metadata.json').read_text()),validation,
+                metadata=json.loads((folder/'metadata.json').read_text())
+                electrical=False
+                try:
+                    checked,_=validate_case(network,historical_transmission_spec(brief['plan']['spec']),metadata)
+                except (IndexError,ArithmeticError,np.linalg.LinAlgError) as exc:
+                    # Corrupt/offline cases can fail before PYPOWER returns a
+                    # convergence flag. Budget/transport errors must propagate.
+                    raise ValueError('Delivered transmission case cannot be replayed') from exc
+                model_accepted=model_accepted and checked['accepted']
+                electrical=checked['accepted']
+                observed=model_observations('transmission',network,metadata,checked,
                     voltage_layer_order=brief['plan']['spec'].get('voltage_layers'))
                 if any(canonical(r.target_field or '') in ('allowed_repairs','allow_topology_changes') and r.priority=='hard' for r in ledger.requirements):
                     observed.update(transmission_execution_observations(folder,brief,network))
             if any(canonical(r.target_field or '')=='deliverables' and r.priority=='hard' for r in ledger.requirements):
-                observed['deliverables']=delivered_formats(folder,brief,network)
+                observed['deliverables']=replayed_formats if replayed_formats is not None else delivered_formats(folder,brief,network)
                 if delivered_visualization(folder,brief,network):observed['deliverables'].append('visualization')
         except (OSError,ValueError,KeyError,TypeError):
             model_accepted=False  # Missing evidence cannot retain a previously loaded accepted flag.

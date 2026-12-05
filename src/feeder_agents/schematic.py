@@ -189,15 +189,15 @@ def schematic_html(graph, *, positions=None, accepted=None, geographic=False):
         body.append(shape+f' fill="{color}" stroke="{border}" stroke-width="1" tabindex="0"><title>{label}</title></{end}>')
     kv='/'.join(f'{v:g}' for v in sorted({n['voltage_kv'] for _,n in graph.nodes(data=True)},reverse=True))
     scope=graph.graph.get('scope','full')
-    title='MV backbone' if scope=='mv' else f'LV service area: {graph.graph["transformer_id"]}' if scope=='lv' else 'Power network schematic'
-    layout='Synthetic spatial coordinates' if geographic else 'Non-geographic layout'
-    detail='LV customers aggregated by transformer; select a tap to inspect customer counts and demand' if scope=='mv' else 'Includes the selected transformer and its customers' if scope=='lv' else 'All buses shown'
+    title='\u4e2d\u538b\u9988\u7ebf\u9aa8\u67b6' if scope=='mv' else f'\u4f4e\u538b\u53f0\u533a {graph.graph["transformer_id"]}' if scope=='lv' else '\u7535\u529b\u7f51\u7edc\u62d3\u6251\u793a\u610f\u56fe'
+    layout='\u5408\u6210\u7a7a\u95f4\u5750\u6807' if geographic else '\u975e\u5730\u7406\u5e03\u5c40'
+    detail='\u4f4e\u538b\u7528\u6237\u6309\u914d\u53d8\u6c47\u603b，\u70b9\u51fb\u63a5\u70b9\u67e5\u770b\u7528\u6237\u6570\u548c\u529f\u7387' if scope=='mv' else '\u542b\u8be5\u914d\u53d8\u53ca\u5176\u7528\u6237' if scope=='lv' else '\u5168\u90e8\u6bcd\u7ebf\u53ef\u89c1'
     return svg_page(title,f'{kv} kV · {layout} · {detail}',''.join(body),
-        [('Source / slack (square)','#24364b'),('MV transformer tap (diamond) / bus','#395d85'),('Customers','#58a896'),('Transformer LV side','#9b6080'),('Open tie (NO) / PV customer border','#c58a31')],
-        [('Displayed buses',len(graph)),('Full-model buses',graph.graph.get('full_node_count',len(graph))),
-         ('Displayed branches',graph.number_of_edges()),('Open ties',sum(e['kind']=='tie' for *_,e in graph.edges(data=True))),('Full-model acceptance','Passed' if accepted is True else 'Failed' if accepted is False else 'See validation record')],
-        notes=('Uses the synthetic coordinates stored in the model. ' if geographic else 'Automatic NetworkX spring/Kamada-Kawai layout, with fallback when optional dependencies are unavailable. Display distances have no physical units. ')+
-        'Purple dashed edges are transformers; orange dashed edges are open branches. Crossings do not imply connections. View filtering is not electrical equivalencing; model exports retain the full network. PV is a bus attribute.')
+        [('\u7535\u6e90 / \u5e73\u8861\u6bcd\u7ebf（\u65b9\u5f62）','#24364b'),('MV\u914d\u53d8\u63a5\u70b9（\u83f1\u5f62）/ \u6bcd\u7ebf','#395d85'),('\u7528\u6237','#58a896'),('\u914d\u53d8\u4f4e\u538b\u4fa7','#9b6080'),('\u5e38\u5f00\u8054\u7edc NO / PV\u7528\u6237\u8fb9\u6846','#c58a31')],
+        [('\u663e\u793a\u6bcd\u7ebf',len(graph)),('\u5168\u6a21\u578b\u6bcd\u7ebf',graph.graph.get('full_node_count',len(graph))),
+         ('\u663e\u793a\u652f\u8def',graph.number_of_edges()),('\u5e38\u5f00\u8054\u7edc',sum(e['kind']=='tie' for *_,e in graph.edges(data=True))),('\u5168\u6a21\u578b\u9a8c\u6536','\u901a\u8fc7' if accepted is True else '\u672a\u901a\u8fc7' if accepted is False else '\u89c1\u9a8c\u8bc1\u8bb0\u5f55')],
+        notes=('\u6cbf\u7528\u6a21\u578b\u5408\u6210\u7a7a\u95f4\u5750\u6807。' if geographic else 'NetworkX\u81ea\u52a8\u62d3\u6251\u5e03\u5c40（\u5f39\u7c27/Kamada–Kawai，\u53ef\u9009\u4f9d\u8d56\u7f3a\u5931\u65f6\u56de\u9000），\u663e\u793a\u8ddd\u79bb\u65e0\u7269\u7406\u5355\u4f4d。')+
+        '\u7d2b\u8272\u865a\u7ebf\u4e3a\u53d8\u538b\u5668，\u6a59\u8272\u865a\u7ebf\u4e3a\u5e38\u5f00/\u65ad\u5f00\u652f\u8def。\u4ea4\u53c9\u4e0d\u4ee3\u8868\u8fde\u63a5。\u89c6\u56fe\u7b5b\u9009\u4e0d\u751f\u6210\u7b49\u503c\u7535\u6c14\u6a21\u578b；\u5bfc\u51fa\u4ecd\u4fdd\u7559\u5168\u7f51\u7edc。PV\u4e3a\u8282\u70b9\u5c5e\u6027。')
 
 
 def draw_schematic(ax, graph, positions=None):

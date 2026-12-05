@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-FAMILIES = {'study': 'studies', 'scenario_design': 'scenario_designs', 'daily_scenario': 'daily_scenarios', 'experiment': 'experiments', 'electrical_response': 'response_designs',
+FAMILIES = {'native_distribution': 'native_designs', 'study': 'studies', 'scenario_design': 'scenario_designs', 'daily_scenario': 'daily_scenarios', 'experiment': 'experiments', 'electrical_response': 'response_designs',
     'research_task': 'research_tasks', 'transmission': 'transmission_experiments',
     'hierarchical': 'hierarchical_experiments', 'hierarchical_inverse': 'hierarchical_inverse_designs'}
 
@@ -28,7 +28,10 @@ def read_grid_result(root, result_id, family=None):
     kind, folder = candidates[0]
     if not folder.resolve().is_relative_to(root):
         raise ValueError('Saved result escaped the project directory')
-    if kind == 'study':
+    if kind == 'native_distribution':
+        from .native_language import read_native_result
+        result = read_native_result(folder)
+    elif kind == 'study':
         from .studies import read_verified_study
         result = read_verified_study(folder)
     elif kind == 'scenario_design':

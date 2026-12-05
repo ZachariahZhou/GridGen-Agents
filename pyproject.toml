@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "feeder-agents"
-version = "0.2.0"
+version = "0.3.0"
 description = "LangChain and LangGraph agents for reproducible synthetic distribution and transmission cases"
 readme = "README.md"
 license = "Apache-2.0"

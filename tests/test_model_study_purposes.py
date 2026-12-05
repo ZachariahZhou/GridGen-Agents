@@ -9,7 +9,7 @@ from test_research_intent import proposal
 @pytest.mark.parametrize('text,family', [
     ('Generate a network for topology benchmarking.', 'topology_analysis'),
     ('Generate a feeder for load spatial distribution research.', 'load_distribution'),
-    ('\u751f\u6210\u7528\u4e8e\u4e2d\u4f4e\u538b\u534f\u540c\u7814\u7a76\u7684\u9988\u7ebf\u3002', 'voltage_hierarchy'),
+    ('\u751f\u6210\u7528\u4e8e\u4e2d\u4f4e\u538b\u534f\u540c\u7814\u7a76\u7684\u9988\u7ebf。', 'voltage_hierarchy'),
     ('Prepare a feeder for line installation research.', 'line_construction'),
 ])
 def test_model_study_is_recognized_as_a_core_purpose(text, family):

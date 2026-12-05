@@ -95,16 +95,16 @@ def decision_record(spec):
 
 def decision_summary(spec):
     if spec.lv_regions:
-        return '\n\n'.join(f'Region {r.name} ({r.id}), transformer indices {r.transformer_indices}:\n'+decision_summary(spec.model_copy(update={'lv_regions':[],'lv_installation_decision':r.decision})) for r in spec.lv_regions)
+        return '\n\n'.join(f'\u533a\u57df {r.name} ({r.id})，\u914d\u53d8\u7f16\u53f7{r.transformer_indices}：\n'+decision_summary(spec.model_copy(update={'lv_regions':[],'lv_installation_decision':r.decision})) for r in spec.lv_regions)
     from .lv_equipment import resolve_installation
     profile,installation=resolve_installation(spec)
     d=spec.lv_installation_decision
     if d:
-        facts='; '.join(f'{f.criterion} [{f.origin}]: {f.observation}' for f in d.factors)
-        options='; '.join(f'{a.installation}: {a.reason}' for a in d.alternatives)
-        return f'LV installation analysis: {installation} ({profile}). {d.reason}\n\nEvidence: {facts}\n\nAlternatives: {options}\n\nUnknown conditions: '+('; '.join(d.unknowns) or 'None listed')
+        facts='；'.join(f'{f.criterion} [{f.origin}]：{f.observation}' for f in d.factors)
+        options='；'.join(f'{a.installation}：{a.reason}' for a in d.alternatives)
+        return f'\u4f4e\u538b\u6577\u8bbe\u5206\u6790：{installation}（{profile}）。{d.reason}\n\n\u4f9d\u636e：{facts}\n\n\u5019\u9009\u6bd4\u8f83：{options}\n\n\u672a\u77e5\u6761\u4ef6：'+('；'.join(d.unknowns) or '\u672a\u5217\u51fa')
     record=decision_record(spec)
-    return f'LV installation: {installation} ({profile}); decision source: {record["decision_source"]}. '+record.get('decision_notice','')
+    return f'\u4f4e\u538b\u6577\u8bbe：{installation}（{profile}）；\u51b3\u7b56\u6765\u6e90：{record["decision_source"]}。'+record.get('decision_notice','')
 
 
 class InstallationRegion(StrictModel):

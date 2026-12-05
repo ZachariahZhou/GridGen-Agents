@@ -135,11 +135,11 @@ def _execute_study(plan,root,workers,configuration_hash):
             'mean_min_voltage_pu':statistics.mean(voltages) if voltages else None})
         atomic_json(root/'progress.json',{'status':'running','completed_combinations':index+1,
                     'total_combinations':len(plan.pv_ratios)*len(plan.load_scales)})
-    report=(f"Controlled study `{root.name}`：{len(base_models)} base networks, {len(combinations)} parameter combinations, {len(rows)} variants.\n\n"
-            f"Pairing checks passed {sum(r['paired_verified'] for r in rows)}/{len(rows)}; operational checks passed {sum(r['operational_pass'] for r in rows)}/{len(rows)} .\n\n"
-            'Buses, lines, equipment and contracted capacity are fixed; repairs are disabled. The PV axis uses unscaled base peak demand as its denominator; changing demand does not change absolute PV capacity. '
-            'Voltage differences use each original case as reference and do not establish statistical significance; stress-mode acceptance is not operational compliance.\n\n'
-            f'Directory: `{root}`; `comparison.csv` contains per-case metrics, `index.html` compares models, and `dataset.zip` includes models and evidence.')
+    report=(f"\u53d7\u63a7\u7814\u7a76 `{root.name}`：{len(base_models)}\u6761\u57fa\u51c6\u7f51\u7edc，{len(combinations)}\u4e2a\u53c2\u6570\u7ec4\u5408，{len(rows)}\u4e2a\u53d8\u4f53。\n\n"
+            f"\u914d\u5bf9\u4e00\u81f4\u6027\u901a\u8fc7 {sum(r['paired_verified'] for r in rows)}/{len(rows)}；\u8fd0\u884c\u68c0\u67e5\u901a\u8fc7 {sum(r['operational_pass'] for r in rows)}/{len(rows)}。\n\n"
+            '\u8282\u70b9、\u7ebf\u8def、\u8bbe\u5907\u4e0e\u5408\u540c\u5bb9\u91cf\u56fa\u5b9a；\u4fee\u590d\u7981\u7528。PV\u8f74\u4ee5\u672a\u7f29\u653e\u57fa\u51c6\u5cf0\u503c\u8d1f\u8377\u4e3a\u5206\u6bcd，\u6539\u53d8\u8d1f\u8377\u4e0d\u6539\u53d8PV\u7edd\u5bf9\u5bb9\u91cf。'
+            '\u7535\u538b\u5dee\u4ee5\u5404\u81ea\u57fa\u51c6\u6848\u4f8b\u4e3a\u53c2\u8003，\u4e0d\u4ee3\u8868\u7edf\u8ba1\u663e\u8457\u6027；\u538b\u529b\u6a21\u5f0f\u63a5\u53d7\u4e0d\u7b49\u4e8e\u8fd0\u884c\u5408\u683c。\n\n'
+            f'\u76ee\u5f55：`{root}`；`comparison.csv`\u4e3a\u9010\u6848\u4f8b\u6307\u6807，`index.html`\u4e3a\u5bf9\u6bd4\u5165\u53e3，`dataset.zip`\u5305\u542b\u6a21\u578b\u548c\u8bc1\u636e。')
     result={'study_id':root.name,'configuration_hash':configuration_hash,'directory':str(root),
             'base_cases':len(base_models),'variant_count':len(rows),'combinations':combinations,
             'samples':rows,'verified_report':report}
@@ -216,13 +216,13 @@ def _render_index(root,result):
         rows.append(f'<tr data-pair="{html.escape(sample["base_case_id"])}"><td>{html.escape(sample["base_case_id"])}</td>'
             f'<td>{sample["pv_capacity_ratio"]}</td><td>{sample["load_scale"]}</td>'
             f'<td>{sample["min_voltage_pu"]}</td><td>{sample["loss_kw"]}</td><td>{sample["operational_pass"]}</td>'
-            f'<td>{sample["paired_verified"]}</td><td><a href="{sample["relative_path"]}/visualization.html">View network</a></td></tr>')
+            f'<td>{sample["paired_verified"]}</td><td><a href="{sample["relative_path"]}/visualization.html">\u67e5\u770b\u7f51\u7edc</a></td></tr>')
     options=''.join(f'<option>{html.escape(name)}</option>' for name in sorted({r['base_case_id'] for r in result['samples']}))
-    (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Controlled feeder study</title>'
+    (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>\u53d7\u63a7\u9988\u7ebf\u7814\u7a76</title>'
         '<style>body{font:15px system-ui;max-width:1200px;margin:35px auto}td,th{padding:10px;border-bottom:1px solid #ddd}select{padding:8px}</style>'
-        f'<h1>Controlled parameter study · {html.escape(root.name)}</h1><p>{result["base_cases"]} base networks, {result["variant_count"]} variants; repairs disabled.</p>'
-        '<p>PV capacity ratios use unscaled base demand. Operational violations are retained and do not necessarily invalidate a model; pairing checks verify consistent network and load transformations.</p>'
-        '<p><a href="comparison.csv">Download CSV</a> · <a href="dataset.zip">Download all models</a> · <a href="report.md">Study description</a></p>'
-        f'<label>Filter by base network: <select id="pair"><option value="">All</option>{options}</select></label>'
-        '<table><thead><tr><th>Base case</th><th>PV capacity ratio</th><th>Load multiplier</th><th>Min. voltage (pu)</th><th>Losses (kW)</th><th>Operational checks passed</th><th>Pairing verified</th><th>Model</th></tr></thead><tbody>'
+        f'<h1>\u53d7\u63a7\u53c2\u6570\u7814\u7a76 · {html.escape(root.name)}</h1><p>{result["base_cases"]}\u6761\u57fa\u51c6\u7f51\u7edc，{result["variant_count"]}\u4e2a\u53d8\u4f53；\u4fee\u590d\u7981\u7528。</p>'
+        '<p>PV\u5bb9\u91cf\u6bd4\u4f8b\u4ee5\u672a\u7f29\u653e\u7684\u57fa\u51c6\u8d1f\u8377\u4e3a\u5206\u6bcd。\u8fd0\u884c\u8d8a\u9650\u4fdd\u7559，\u4e0d\u7b49\u4e8e\u6a21\u578b\u65e0\u6548；\u914d\u5bf9\u68c0\u67e5\u786e\u8ba4\u7f51\u7edc\u548c\u8d1f\u8377\u53d8\u6362\u4fdd\u6301\u4e00\u81f4。</p>'
+        '<p><a href="comparison.csv">\u4e0b\u8f7dCSV</a> · <a href="dataset.zip">\u4e0b\u8f7d\u5168\u90e8\u6a21\u578b</a> · <a href="report.md">\u7814\u7a76\u8bf4\u660e</a></p>'
+        f'<label>\u7b5b\u9009\u540c\u4e00\u57fa\u7840\u7f51\u7edc：<select id="pair"><option value="">\u5168\u90e8</option>{options}</select></label>'
+        '<table><thead><tr><th>\u57fa\u51c6\u6848\u4f8b</th><th>PV\u5bb9\u91cf\u6bd4\u4f8b</th><th>\u8d1f\u8377\u500d\u6570</th><th>\u6700\u4f4e\u7535\u538bpu</th><th>\u635f\u8017kW</th><th>\u8fd0\u884c\u5408\u683c</th><th>\u914d\u5bf9\u4e00\u81f4</th><th>\u6a21\u578b</th></tr></thead><tbody>'
         +''.join(rows)+'</tbody></table><script>document.querySelector("#pair").onchange=e=>document.querySelectorAll("tbody tr").forEach(r=>r.hidden=!!e.target.value&&r.dataset.pair!==e.target.value);</script>',encoding='utf-8')

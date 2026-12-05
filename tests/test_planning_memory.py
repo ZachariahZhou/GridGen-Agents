@@ -7,7 +7,7 @@ import pytest
 
 from feeder_agents.adaptive_planning import adaptive_plan
 from feeder_agents.artifacts import file_digest
-from planning_fixtures import DiagnosticModel as Model, hierarchy_proposal as proposal
+from test_diagnostic_loop import Model, proposal
 
 
 def make_run(root, memory, users=12, failed=False):

@@ -158,7 +158,7 @@ def recover_delivery(brief,output,request,root,design_id,model,local_topology=Fa
         return finish('missing_evidence_requires_review')
     # The existing local feedback path runs before this controller. Regenerating
     # an entire case cannot guarantee preservation of an existing geometry.
-    if re.search('(?:\u4fdd\u6301|\u4fdd\u7559|\u56fa\u5b9a|\u4e0d\u6539\u53d8|\u7981\u6b62\u6539\u53d8|\u4e0d\u5f97\u6539\u53d8).{0,24}(?:\u4f4d\u7f6e|\u5750\u6807|\u62d3\u6251|\u8fde\u63a5|\u76f8\u522b)|(?:\u4f4d\u7f6e|\u5750\u6807|\u62d3\u6251|\u8fde\u63a5|\u76f8\u522b).{0,8}\u4e0d\u53d8|preserv|keep.{0,24}(?:position|topology|coordinate)|fixed.{0,12}topology',request,re.I):
+    if re.search(r'(?:\u4fdd\u6301|\u4fdd\u7559|\u56fa\u5b9a|\u4e0d\u6539\u53d8|\u7981\u6b62\u6539\u53d8|\u4e0d\u5f97\u6539\u53d8).{0,24}(?:\u4f4d\u7f6e|\u5750\u6807|\u62d3\u6251|\u8fde\u63a5|\u76f8\u522b)|(?:\u4f4d\u7f6e|\u5750\u6807|\u62d3\u6251|\u8fde\u63a5|\u76f8\u522b).{0,8}\u4e0d\u53d8|preserv|keep.{0,24}(?:position|topology|coordinate)|fixed.{0,12}topology',request,re.I):
         return finish('preservation_requires_local_revision')
     initial=brief['plan']['spec']
     limits={k:v for k,v in initial.items() if ('voltage_min' in k or 'voltage_max' in k or k in ('max_vuf_percent','count','targets','validation_conditions'))}
@@ -178,23 +178,23 @@ def recover_delivery(brief,output,request,root,design_id,model,local_topology=Fa
         folder=directory/f'round_{index+1:02}'
         feedback=dict(original_contract=ledger.model_dump(),previous_spec=previous_spec,
                       failed_delivery=audit,physical_diagnostics=delivery_diagnostics(selected,best),protected_settings=limits,
-                      instruction='Redesign based on final-file acceptance diagnostics. Do not change the acceptance ledger or relax thresholds. Return only parameter proposals supported by evidence of improvement.')
+                      instruction='\u6839\u636e\u6700\u7ec8\u6587\u4ef6\u9a8c\u6536\u8bca\u65ad\u91cd\u65b0\u8bbe\u8ba1，\u4e0d\u80fd\u66f4\u6539\u9a8c\u6536\u53f0\u8d26\u6216\u653e\u5bbd\u9608\u503c。\u4ec5\u8fd4\u56de\u786e\u6709\u6539\u5584\u4f9d\u636e\u7684\u53c2\u6570\u65b9\u6848。')
         if proposal_error:feedback['previous_proposal_error']=proposal_error
         if tie_construction:
             feedback.update(construction_failures=construction,construction_recovery_allowed_fields=sorted(allowed_structure),
-                instruction='Normally open tie construction failed: the generator exhausted all nonadjacent bus pairs, and too few candidates satisfy the current length interval. No deliverable model has been constructed. '
-                'Use candidate counts, the distance to the nearest unused bus pair, and the original length interval to adjust only unfixed segment-length design parameters listed in construction_recovery_allowed_fields. '
-                'segment_km_min/max also affects regenerated geometric spacing; do not assume increasing the upper bound guarantees candidates. Submissions must undergo actual generation and acceptance against the original ledger. '
-                'Preserve all other previous_spec fields individually, especially bus count, power, PV, scenario, topology, phases, voltage, equipment, ampacity parameters, acceptance thresholds, tie count, export formats, and seed. '
-                'Do not change user-fixed length conditions. Insufficient candidates means the current tool design found no acceptable solution, not mathematical infeasibility. ')
+                instruction='\u5e38\u5f00\u8054\u7edc\u7ebf\u6784\u9020\u5931\u8d25：\u751f\u6210\u5668\u5df2\u904d\u5386\u6240\u6709\u975e\u76f8\u90bb\u6bcd\u7ebf\u5bf9，\u5f53\u524d\u957f\u5ea6\u533a\u95f4\u5185\u5019\u9009\u4e0d\u8db3，\u5c1a\u672a\u5f62\u6210\u53ef\u4ea4\u4ed8\u6a21\u578b。'
+                '\u4f9d\u636e\u5019\u9009\u6570\u91cf、\u6700\u8fd1\u672a\u5360\u7528\u6bcd\u7ebf\u5bf9\u8ddd\u79bb\u4e0e\u539f\u957f\u5ea6\u533a\u95f4，\u4ec5\u8c03\u6574construction_recovery_allowed_fields\u5217\u51fa\u7684\u672a\u56fa\u5b9a\u7ebf\u6bb5\u957f\u5ea6\u8bbe\u8ba1\u53c2\u6570。'
+                'segment_km_min/max\u4e5f\u5f71\u54cd\u91cd\u65b0\u751f\u6210\u7684\u51e0\u4f55\u95f4\u8ddd，\u4e0d\u80fd\u5047\u8bbe\u6269\u5927\u4e0a\u9650\u5fc5\u7136\u627e\u5230\u5019\u9009；\u63d0\u4ea4\u540e\u5fc5\u987b\u7531\u771f\u5b9e\u751f\u6210\u4e0e\u539f\u53f0\u8d26\u9a8c\u6536。'
+                '\u9010\u9879\u4fdd\u7559previous_spec\u5176\u4ed6\u5b57\u6bb5，\u7279\u522b\u662f\u6bcd\u7ebf\u6570、\u529f\u7387、PV、\u573a\u666f、\u62d3\u6251、\u76f8\u522b、\u7535\u538b、\u8bbe\u5907、\u8f7d\u6d41\u53c2\u6570、\u9a8c\u6536\u9608\u503c、\u8054\u7edc\u7ebf\u6570\u91cf、\u5bfc\u51fa\u683c\u5f0f\u4e0eseed。'
+                '\u7528\u6237\u56fa\u5b9a\u7684\u957f\u5ea6\u6761\u4ef6\u4e0d\u53ef\u6539；\u5019\u9009\u4e0d\u8db3\u53ea\u8868\u793a\u5f53\u524d\u5de5\u5177\u8bbe\u8ba1\u672a\u627e\u5230\u5408\u683c\u65b9\u6848，\u4e0d\u4ee3\u8868\u6570\u5b66\u4e0d\u53ef\u884c。')
         elif construction_mode:
             feedback.update(construction_failures=construction,construction_recovery_allowed_fields=sorted(allowed_structure),
-                instruction='During construction, the conductor catalog could not serve the specified load distribution, so no deliverable model exists. Reallocate structural capacity using the failed component, required current, and maximum catalog-supported current. '
-                'For overloaded branches, try balanced customer_allocation or branch_star lv_topology; both preserve each transformer branch-node count. For an overloaded individual service connection, try adjusting users if unspecified. '
-                'Modify only fields in construction_recovery_allowed_fields. Do not change user-fixed customer counts, transformer counts, branch counts, or topology. Preserve every other previous_spec field. '
-                'Do not relax total load, PV ratio, phase allocation, voltage, scenario, installation, equipment catalogs, ampacity derating, margins, or voltage-drop budgets. '
-                'When changing users/mv_buses/legal branch counts, recalculate n_buses using the bus-count formula and respect the source bus-count range; do not retain stale derived totals. Every candidate must be verified by generation and solver tools. '
-                'If all effective structural parameters are user-fixed, the current tool candidate range has not yielded an acceptable solution; this does not prove mathematical infeasibility. Do not reduce load or switch to legacy_epri to bypass the catalog. ')
+                instruction='\u6784\u9020\u9636\u6bb5\u5bfc\u7ebf\u76ee\u5f55\u65e0\u6cd5\u6ee1\u8db3\u7ed9\u5b9a\u8d1f\u8377\u5206\u5e03，\u5c1a\u672a\u5f62\u6210\u53ef\u4ea4\u4ed8\u6a21\u578b。\u4f9d\u636e\u5931\u8d25\u90e8\u4ef6、\u9700\u6c42\u7535\u6d41\u548c\u76ee\u5f55\u6700\u5927\u53ef\u652f\u6301\u7535\u6d41\u91cd\u65b0\u5206\u914d\u7ed3\u6784\u5bb9\u91cf。'
+                '\u652f\u7ebf\u8d85\u9650\u53ef\u5c1d\u8bd5\u5747\u8861\u7684customer_allocation\u6216branch_star\u7684lv_topology，\u4e8c\u8005\u5747\u4fdd\u7559\u6bcf\u53f0\u914d\u53d8\u7684\u5206\u652f\u8282\u70b9\u6570；\u5355\u7528\u6237\u63a5\u6237\u7ebf\u8d85\u9650\u53ef\u5c1d\u8bd5\u8c03\u6574\u672a\u6307\u5b9a\u7684users。'
+                '\u53ea\u80fd\u4fee\u6539construction_recovery_allowed_fields\u4e2d\u7684\u5b57\u6bb5；\u7528\u6237\u660e\u786e\u56fa\u5b9a\u7684\u7528\u6237\u6570、\u914d\u53d8\u6570、\u5206\u652f\u6570\u548c\u62d3\u6251\u4e0d\u53ef\u6539，\u5176\u4ed6\u5b57\u6bb5\u9010\u9879\u4fdd\u7559previous_spec。'
+                '\u603b\u8d1f\u8377、PV\u6bd4\u4f8b、\u76f8\u522b\u5206\u914d、\u7535\u538b、\u573a\u666f、\u6577\u8bbe、\u8bbe\u5907\u76ee\u5f55、\u8f7d\u6d41\u6298\u51cf、\u88d5\u5ea6\u53ca\u538b\u964d\u9884\u7b97\u4e0d\u80fd\u653e\u677e。'
+                '\u6539\u53d8users/mv_buses/\u5408\u6cd5\u5206\u652f\u6570\u65f6\u6309\u6bcd\u7ebf\u516c\u5f0f\u540c\u6b65\u8ba1\u7b97n_buses，\u5e76\u9075\u5b88\u539f\u6587\u6bcd\u7ebf\u6570\u8303\u56f4；\u4e0d\u80fd\u6cbf\u7528\u65e7\u7684\u6d3e\u751f\u603b\u6570。\u6240\u6709\u5019\u9009\u5fc5\u987b\u7531\u751f\u6210\u548c\u6c42\u89e3\u5de5\u5177\u9a8c\u8bc1。'
+                '\u5982\u679c\u6240\u6709\u6709\u6548\u7ed3\u6784\u53c2\u6570\u90fd\u88ab\u7528\u6237\u56fa\u5b9a，\u8bf4\u660e\u5f53\u524d\u5de5\u5177\u5019\u9009\u8303\u56f4\u672a\u627e\u5230\u5408\u683c\u65b9\u6848，\u4e0d\u4ee3\u8868\u6570\u5b66\u4e0d\u53ef\u884c；\u4e0d\u80fd\u51cf\u5c11\u8d1f\u8377\u6216\u5207\u6362legacy_epri\u7ed5\u5f00\u76ee\u5f55。')
         atomic_json(folder/'feedback.json',feedback)
         try:
             path=folder/'candidate.json'
@@ -232,7 +232,7 @@ def recover_delivery(brief,output,request,root,design_id,model,local_topology=Fa
             key=digest(spec)
             if key in seen:
                 if construction_mode and index+1<max_rounds:
-                    proposal_error='The previous round returned the same failed design without changing any design freedom. Use construction_failures diagnostics to adjust only fields in construction_recovery_allowed_fields that are not user-fixed; preserve all other parameters and acceptance thresholds.'
+                    proposal_error='\u4e0a\u4e00\u8f6e\u8fd4\u56de\u4e86\u5df2\u5931\u8d25\u7684\u76f8\u540c\u8bbe\u8ba1，\u672a\u6539\u53d8\u4efb\u4f55\u8bbe\u8ba1\u81ea\u7531\u5ea6。\u4f9d\u636econstruction_failures\u8bca\u65ad\u4ec5\u8c03\u6574construction_recovery_allowed_fields\u4e2d\u672a\u88ab\u7528\u6237\u56fa\u5b9a\u7684\u5b57\u6bb5；\u4fdd\u7559\u5176\u4ed6\u6240\u6709\u53c2\u6570\u4e0e\u9a8c\u6536\u9608\u503c。'
                     trace['rounds'].append(dict(round=index+1,status='repeated_design',selected=False,diagnosis=proposal_error))
                     continue
                 return finish('repeated_design')
@@ -242,7 +242,7 @@ def recover_delivery(brief,output,request,root,design_id,model,local_topology=Fa
         except ValueError as exc:
             trace['rounds'].append(dict(round=index+1,status='invalid_redesign',diagnosis=str(exc)))
             if (construction_mode or brief['plan_type']=='feeder') and index+1<max_rounds:
-                proposal_error=str(exc)+'. The previous candidate was not executed; the original design remains selected. Preserve the original ledger and protected_settings in full. Copy all unchanged values from previous_spec, correct only permitted unfixed design items, and resubmit.'
+                proposal_error=str(exc)+'. \u4e0a\u4e00\u5019\u9009\u672a\u6267\u884c，\u539f\u65b9\u6848\u4ecd\u88ab\u9009\u4e2d。\u5b8c\u6574\u4fdd\u7559\u539f\u53f0\u8d26\u4e0eprotected_settings；\u4eceprevious_spec\u590d\u5236\u6240\u6709\u672a\u4fee\u6539\u503c，\u4ec5\u4fee\u6b63\u5141\u8bb8\u7684\u672a\u56fa\u5b9a\u8bbe\u8ba1\u9879，\u518d\u63d0\u4ea4。'
                 continue
             return finish('invalid_redesign')
         except Exception as exc:

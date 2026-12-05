@@ -10,6 +10,8 @@ from .artifacts import atomic_json
 def _secret_values():
     from dotenv import dotenv_values
     values=list(os.environ.items())
+    from .model_settings import current_model_settings
+    values.extend(current_model_settings().items())
     # Match configured_model's startup-directory lookup without exporting file values.
     settings=Path.cwd()/'.env'
     if settings.is_file():
@@ -30,6 +32,17 @@ def redact_text(value):
     for secret in _secret_values():
         text=text.replace(secret,'[REDACTED]')
     return text
+
+
+def redact_tree(value):
+    """Remove active request secrets from nested records before web display."""
+    if isinstance(value, str):
+        return redact_text(value)
+    if isinstance(value, dict):
+        return {key: redact_tree(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [redact_tree(item) for item in value]
+    return value
 
 
 def record_failure(workspace, exc, request, design_id):

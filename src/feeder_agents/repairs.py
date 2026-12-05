@@ -202,11 +202,11 @@ def select_candidate(options, diagnosis, model=None):
     model = selector_model() if model is None else model
     start = time.perf_counter()
     payload = model.with_structured_output(RepairDecision, method='function_calling', include_raw=True).invoke([
-        ('system', 'You are a repair decision node for distribution-network research. Select only a provided candidate_id or stop, and explain the basis. Preserve load/PV/coordinates/rule thresholds. '
-                   'experience_hints contains historical observations from the same version/scenario; these do not replace current DSS results or guarantee effectiveness in this run. '
-                   'Prioritize the dominant violations and compare local capacity upgrades with path shortening. Candidate priority is a heuristic, not a verified electrical benefit. '
-                   'candidate_previews provides evidence from actual DSS trial runs. Prefer verified candidates with would_commit=true and accepted=true; absence of a trial run does not mean failure. '
-                   'Execute only one action per round, followed by DSS revalidation. Do not invent actions.'),
+        ('system', '\u4f60\u662f\u914d\u7f51\u79d1\u7814\u4fee\u590d\u51b3\u7b56\u8282\u70b9。\u53ea\u9009\u62e9\u7ed9\u51fa\u7684candidate_id\u6216stop，\u89e3\u91ca\u4f9d\u636e。\u4fdd\u6301\u8d1f\u8377/PV/\u5750\u6807/\u89c4\u5219\u9608\u503c。'
+                   'experience_hints\u662f\u540c\u7248\u672c/\u573a\u666f\u7684\u5386\u53f2\u89c2\u5bdf，\u4e0d\u80fd\u66ff\u4ee3\u5f53\u524dDSS\u7ed3\u679c，\u4e5f\u4e0d\u4fdd\u8bc1\u672c\u6b21\u6709\u6548。'
+                   '\u4f18\u5148\u5904\u7406\u4e3b\u5bfc\u8d8a\u9650，\u6bd4\u8f83\u5c40\u90e8\u589e\u5bb9\u4e0e\u7f29\u77ed\u8def\u5f84。\u5019\u9009priority\u662f\u542f\u53d1\u5f0f，\u4e0d\u662f\u5df2\u9a8c\u8bc1\u7535\u6c14\u6536\u76ca。'
+                   'candidate_previews\u662f\u5b9e\u9645DSS\u8bd5\u7b97\u8bc1\u636e，\u4f18\u5148\u9009\u62e9would_commit=true\u4e14accepted=true\u7684\u5df2\u9a8c\u8bc1\u5019\u9009，\u672a\u8bd5\u7b97\u4e0d\u7b49\u4e8e\u5931\u8d25。'
+                   '\u6bcf\u8f6e\u53ea\u80fd\u6267\u884c\u4e00\u4e2a\u52a8\u4f5c，\u968f\u540eDSS\u590d\u9a8c。\u4e0d\u5f97\u53d1\u660e\u52a8\u4f5c。'),
         ('human', json.dumps({'diagnosis': diagnosis, 'candidates': [c.model_dump() for c in options]}, ensure_ascii=False))])
     if isinstance(payload, dict) and 'parsed' in payload:
         if payload.get('parsing_error') or payload['parsed'] is None:

@@ -39,5 +39,7 @@ jobs:
           python release_smoke.py --transmission
       - name: Curated regressions
         run: python -m pytest -q
-      - name: Seven packaged examples
+      - name: Generation and revision examples
         run: python scripts/check_examples.py
+      - name: Public source boundary
+        run: python scripts/check_public_release.py

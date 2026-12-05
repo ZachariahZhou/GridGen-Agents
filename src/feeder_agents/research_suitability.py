@@ -85,9 +85,9 @@ def build_suitability_contract(request, brief, frame):
         fixed = r'(?:fixed|unchanged|constant)\b'
         load_frozen = re.search(r'\b(?:preserve|freeze)\b[^.!?;]{0,100}'+demand+
             r'|\b(?:keep|hold)\b[^.!?;]{0,100}'+demand+r'[^.!?;]{0,40}'+fixed+
-            '|(?:\u8d1f\u8377|\u8d1f\u8f7d)(?!\u5206\u5e03|\u4f4d\u7f6e|\u66f2\u7ebf|\u6bd4\u4f8b|\u76f8\u522b).{0,12}(?:\u4fdd\u6301\u4e0d\u53d8|\u56fa\u5b9a|\u4e0d\u53d8)', current, re.I)
+            r'|(?:\u8d1f\u8377|\u8d1f\u8f7d)(?!\u5206\u5e03|\u4f4d\u7f6e|\u66f2\u7ebf|\u6bd4\u4f8b|\u76f8\u522b).{0,12}(?:\u4fdd\u6301\u4e0d\u53d8|\u56fa\u5b9a|\u4e0d\u53d8)', current, re.I)
         pv_frozen = re.search(r'\b(?:keep|hold|preserve|freeze)\b[^.!?;]{0,30}PV\s+capacity[^.!?;]{0,30}'+fixed+
-            '|PV\\s+capacity[^.!?;]{0,30}(?:remain\\s+fixed|must\\s+remain\\s+fixed)\\b|\u5149\u4f0f\u5bb9\u91cf.{0,12}(?:\u4fdd\u6301\u4e0d\u53d8|\u56fa\u5b9a|\u4e0d\u53d8)', current, re.I)
+            r'|PV\s+capacity[^.!?;]{0,30}(?:remain\s+fixed|must\s+remain\s+fixed)\b|\u5149\u4f0f\u5bb9\u91cf.{0,12}(?:\u4fdd\u6301\u4e0d\u53d8|\u56fa\u5b9a|\u4e0d\u53d8)', current, re.I)
         if load_frozen and brief['plan']['load_scales'] != [1.]:
             raise ValueError('Explicit demand/load freeze prohibits changing load_scales, even when preserve[] omits load_power.')
         if pv_frozen and len(brief['plan']['pv_ratios']) != 1:
@@ -95,7 +95,7 @@ def build_suitability_contract(request, brief, frame):
     tie_prohibition = re.compile(
         r'\b(?:no|without)\s+(?:any\s+)?(?:normally[ -]open\s+)?tie(?:s|\s+lines?)\b|'
         r"\b(?:do\s+not|don['’]t|never)\s+(?:add|include|install|use)\s+(?:(?:any|new|normally[ -]open)\s+)*tie(?:s|\s+lines?)\b|"
-        '(?:\u7981\u6b62|\u4e0d\u5f97|\u4e0d\u5141\u8bb8|\u4e0d\u8981)(?:\u8bbe\u7f6e|\u914d\u7f6e|\u6dfb\u52a0|\u589e\u52a0|\u5305\u542b|\u4f7f\u7528)?(?:\u4efb\u4f55)?(?:\u5e38\u5f00)?\u8054\u7edc\u7ebf', re.I)
+        r'(?:\u7981\u6b62|\u4e0d\u5f97|\u4e0d\u5141\u8bb8|\u4e0d\u8981)(?:\u8bbe\u7f6e|\u914d\u7f6e|\u6dfb\u52a0|\u589e\u52a0|\u5305\u542b|\u4f7f\u7528)?(?:\u4efb\u4f55)?(?:\u5e38\u5f00)?\u8054\u7edc\u7ebf', re.I)
     forbidden_ties = any(a['scope'] == 'negative' and tie_prohibition.search(a['text']) for a in source_atoms(request))
     if forbidden_ties and observations.get('tie_count', observations.get('mv_tie_count', 0)) > 0:
         raise ValueError('Explicit tie-line prohibition conflicts with the proposed ties. Preserve the prohibition; '
@@ -129,7 +129,7 @@ def build_suitability_contract(request, brief, frame):
             raise ValueError('A PV research comparison needs a positive PV injection case; preserve explicit bounds or report the conflict.')
         add('pv_injections', pv_purposes, 'At least one delivered comparison case has positive PV injection.',
             'Include a positive PV case within the user-authorized capacity range.')
-        if re.search('reverse[ -]flow|\u53cd\u5411\u6f6e\u6d41|\u53cd\u9001\u7535', current, re.I):
+        if re.search(r'reverse[ -]flow|\u53cd\u5411\u6f6e\u6d41|\u53cd\u9001\u7535', current, re.I):
             add('reverse_flow', pv_purposes, 'Each base network has at least one measured reverse-flow variant.',
                 'Inspect source power and the PV/demand balance. Revise only freely inferred levels within permissions; '
                 'retain explicit user bounds and disclose an unmet phenomenon if they prevent export.')

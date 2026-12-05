@@ -14,10 +14,10 @@ from feeder_agents.schemas import DesignIntent
     ('Study network losses and line loading.', 'loss_loading'),
     ('Prepare a network for feeder reconfiguration.', 'network_reconfiguration'),
     ('Study transmission power transfer.', 'transmission_transfer'),
-    ('\u751f\u6210\u7528\u4e8e\u914d\u7535\u7f51\u91cd\u6784\u7814\u7a76\u7684\u9988\u7ebf\u3002', 'network_reconfiguration'),
-    ('\u4e3a\u65e0\u529f\u7535\u538b\u63a7\u5236\u7814\u7a76\u6784\u5efa\u9988\u7ebf\u3002', 'voltage_control'),
-    ('\u5206\u6790\u5149\u4f0f\u627f\u8f7d\u80fd\u529b\u3002', 'hosting_capacity'),
-    ('\u4e3a\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u51c6\u5907\u7b97\u4f8b\u3002', 'phase_balancing'),
+    ('\u751f\u6210\u7528\u4e8e\u914d\u7535\u7f51\u91cd\u6784\u7814\u7a76\u7684\u9988\u7ebf。', 'network_reconfiguration'),
+    ('\u4e3a\u65e0\u529f\u7535\u538b\u63a7\u5236\u7814\u7a76\u6784\u5efa\u9988\u7ebf。', 'voltage_control'),
+    ('\u5206\u6790\u5149\u4f0f\u627f\u8f7d\u80fd\u529b。', 'hosting_capacity'),
+    ('\u4e3a\u4e09\u76f8\u4e0d\u5e73\u8861\u6cbb\u7406\u51c6\u5907\u7b97\u4f8b。', 'phase_balancing'),
 ])
 def test_common_purposes_reach_research_planning(text, family):
     from feeder_agents.research_catalog import match_purposes
@@ -31,7 +31,7 @@ def test_negated_intents_are_not_recommended():
     assert not match_purposes('Generate a feeder; do not perform state estimation or OPF.')
 
 
-@pytest.mark.parametrize('text',['Generate a phase-balanced feeder.','\u751f\u6210\u4e00\u6761\u4e09\u76f8\u5e73\u8861\u9988\u7ebf\u3002','Generate a feeder with PV penetration of 50%.'])
+@pytest.mark.parametrize('text',['Generate a phase-balanced feeder.','\u751f\u6210\u4e00\u6761\u4e09\u76f8\u5e73\u8861\u9988\u7ebf。','Generate a feeder with PV penetration of 50%.'])
 def test_ordinary_properties_do_not_force_a_research_purpose(text):
     from feeder_agents.research_intent import research_route
     assert research_route(text)=='ordinary'

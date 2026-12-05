@@ -30,6 +30,11 @@ logs/
 /data/
 /experiments/
 /deliverables/
+/datasets/
+/results/
+/audits/
+*.tar.gz
+*.whl
 *.zip
 
 # Local editor and operating-system files

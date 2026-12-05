@@ -1,117 +1,95 @@
-# Usage and outputs
+# Usage
 
-Install the package following the [README](../README.md), then run commands from the release directory. Examples do not require the original research workspace or raw reference downloads.
+Install the package from the repository root as described in the [README](../README.md). CLI global options such as `--workspace` precede the subcommand. Run `feeder-agents --help` or `feeder-agents COMMAND --help` for complete arguments.
 
-## Entry points
+## Structured generation
 
-`--workspace` is a global option and precedes the subcommand:
+Structured generation requires no LLM credentials. Input examples contain specifications only; the generator creates all models on your machine.
 
-```bash
-feeder-agents --workspace workspace/demo generate --spec examples/distribution_villages.yaml --id villages
-feeder-agents --workspace workspace/demo hierarchy --spec examples/hierarchical_rural.yaml --id rural_lv
-feeder-agents --workspace workspace/demo transmission --spec examples/transmission_139.yaml --id tx139
-feeder-agents --workspace workspace/demo transmission --spec examples/transmission_237.yaml --id tx237
-```
-
-Commands return JSON summaries. A completed execution may still contain unaccepted cases: inspect `accepted`, individual checks and recorded errors.
-
-| Family | Path inside the workspace | Model artifacts |
+| Family | Command | Output directory |
 |---|---|---|
-| Single-voltage distribution | `experiments/<id>/sample_00000/` | `feeder.json`, `opendss/Master.dss` |
-| MV/LV distribution | `hierarchical_experiments/<id>/sample_00000/` | `feeder.json`, OpenDSS files |
-| Transmission | `transmission_experiments/<id>/sample_00000/` | `case.json`, `case_generated.m` |
-| Research task | `research_tasks/<id>/` | `selected/`, `suitability.json`, frozen contract, task evidence and `dataset.zip` |
-| Natural-language design | `projects/<project>/designs/<id>/` | Plan and result index; `outcome.directory` locates generated models |
+| Single-voltage distribution | `feeder-agents --workspace workspace generate --spec examples/distribution_radial.yaml --id radial_demo` | `workspace/experiments/radial_demo` |
+| MV–LV distribution | `feeder-agents --workspace workspace hierarchy --spec examples/hierarchical_urban.yaml --id hierarchy_demo` | `workspace/hierarchical_experiments/hierarchy_demo` |
+| Transmission | `feeder-agents --workspace workspace transmission --spec examples/transmission_37.yaml --id transmission_demo` | `workspace/transmission_experiments/transmission_demo` |
 
-Keep models, validation JSON, HTML views and metadata together. MATPOWER exports represent balanced models; phase-resolved unbalanced distribution uses OpenDSS. Consult each run's artifact and validation records.
+Batches use `count` and `seed` in the specification. `n_buses` includes the source bus for single-voltage distribution. A fixed count remains fixed; leaving it unspecified lets the relevant model-family defaults apply. Hierarchical bus counts include MV buses, transformer-side buses, branches, and customers according to its schema.
 
-## Research tasks
+Each batch stores a `manifest.json` and `sample_00000`, `sample_00001`, etc. Distribution samples include `feeder.json`, `opendss/Master.dss`, validation records, and a visualization. Transmission samples include `case.json`, `case_generated.m`, metadata, validation, and a visualization. Failed attempts remain explicit; do not infer success from directory existence.
 
-```bash
-feeder-agents --workspace workspace/tasks research-design --plan examples/research_voltage_control.yaml --id voltage
-feeder-agents --workspace workspace/tasks research-design --plan examples/research_static_pv_impact.yaml --id pv
-feeder-agents --workspace workspace/tasks research-design --plan examples/research_transmission_transfer.yaml --id transfer
-```
+## Natural-language interface
 
-These structured examples run without an API key. `research-design --request '...' --id task` uses the configured model; `--draft` compiles without physical generation. Supply a new ID when changing the request, plan or runtime code. `selected/` contains the callable model; `response_designs/response/` holds the original reference, candidate history and physical experiments. The finite task budget and response target remain fixed throughout the loop. Inspect `target_met`, `verification_passed`, `task_validation` and `diagnosis`; a stopped search does not prove physical impossibility.
+The `.env` template supports an OpenAI-compatible chat API through `langchain-openai`. Use a model enabled in your account and keep credentials outside source control. Commands execute from the directory where the `.env` file is located. Environment variables override file values.
+
+`chat` can inspect capabilities, generate a model, and use saved models across turns:
 
 ```bash
-python scripts/run_research_tasks.py --output workspace/task_reproduction
-python scripts/plot_research_tasks.py --results workspace/task_reproduction/results.json --output docs/assets/research_tasks
+feeder-agents --workspace workspace chat \
+  'Generate a rural 10 kV feeder with exactly 37 buses and 360 kW total load. Use a radial topology and provide OpenDSS files.' \
+  --project demo --thread feeder
 ```
 
-The runner uses three task specifications and three seeds; it records every attempt. The figure separates local response targets from finite-intervention effects. Full defaults, measurements, failure records and interpretation are documented in the [task workflow report](research-task-workflows.md).
+Repeat the project/thread to resume the conversation. Use a new thread for an independent dialogue and a new project for an independent memory scope. Model API traffic contains the supplied requirements and tool observations; configure your provider appropriately for your data.
 
-`python scripts/check_examples.py` executes the seven base generation examples and validates the schemas of the five response and three research-task specifications. The latter eight are not physically executed by that checker; use their dedicated commands and experiment runners for numerical validation.
-
-## Model-study purposes
-
-The ordinary `design` interface accepts a model request with or without a research purpose. For example:
+`design` directly compiles and executes a request:
 
 ```bash
-feeder-agents --workspace workspace/studies design 'Generate a rural 10 kV feeder with exactly 37 buses for three-phase voltage-unbalance analysis.' --id phases
-feeder-agents --workspace workspace/studies design 'Generate an urban 10 kV feeder with exactly 43 buses for network-reconfiguration studies, with normally open tie lines.' --id ties
+feeder-agents --workspace workspace design \
+  'Generate a 10 kV urban feeder with exactly 25 buses and total load 400 kW.' \
+  --id urban_design --project demo --draft --planning-memory off
 ```
 
-These commands use the configured language model. The twelve purposes and their acceptance checks are listed in [the method](paper/METHOD.md) and [the case-study report](paper/CORE_INTENT_CASE_STUDIES.md). Composition is supported when conditions are compatible; contradictory or unsupported conditions require an explicit outcome instead of silently changing the request. A purpose such as voltage control does not automatically request a numerical response target. Use `research-design` for the explicit response-task workflow described above.
+Remove `--draft` to generate. Use `--planning-memory off`, `read_only`, or `learn` to control planning experience. See [memory](memory.md).
 
-Check and redraw the published compact evidence without provider calls:
+## Revise an existing model
+
+The following structured revision changes load only and protects topology, voltage, and geometry. It uses a previously generated `radial_demo` batch in the same workspace.
 
 ```bash
-python scripts/verify_intent_results.py
-python scripts/plot_intent_results.py
+feeder-agents --workspace workspace revise \
+  --parent radial_demo --id load_revision --sample 0 \
+  --plan examples/revision_load.yaml
 ```
 
-For fresh provider-backed runs, see `python scripts/run_core_intent_matrix.py --help`. New runs incur provider calls and produce new records; they do not reproduce the exact stochastic outputs preserved in the compact bundle. The published subset includes all 39 request audits and all 59 measurement rows, plus twelve representative native models.
+Alternatively, replace `--plan` with `--feedback 'Increase total load by 10%; preserve topology, geometry, voltage, and conductor assignments.'`. Natural-language feedback requires the configured model. Add `--draft` to inspect the plan.
 
-## Model configuration
+For models created by `chat` or `design`, pass their project directory as the revision workspace, for example `--workspace workspace/projects/demo`. Read the returned result directory instead of assuming a family from its ID.
 
-Copy `.env.example` to `.env`. Set `FEEDER_MODEL`, `OPENAI_API_KEY` and `OPENAI_BASE_URL` for an available compatible service. Process environment variables override the file in the launch directory. The template contains no API key.
+This entry point operates on package-generated parent cases with their specification and provenance. It does not promise unrestricted import and editing of arbitrary third-party OpenDSS scripts. The specialized native distribution and reference tools have separate supported scopes.
 
-Create a draft without electrical generation:
+## Python interfaces
 
-```bash
-feeder-agents design 'Generate a rural 10 kV feeder with exactly 37 buses, three villages and 480 kW total demand.' --id rural_draft --draft
+```python
+from pathlib import Path
+from feeder_agents.schemas import ExperimentSpec
+from feeder_agents.workflow import run_experiment
+
+spec = ExperimentSpec(n_buses=25, count=2, seed=42,
+                      total_kw_min=400, total_kw_max=400,
+                      max_repairs=0)
+result = run_experiment(spec, Path('workspace'), 'python_demo')
+print(result['accepted'], result['attempted'])
 ```
 
-`--draft` still calls the LLM. `--nodes 37` explicitly supplies the total bus count. Resolve contradictions between the text and this option rather than silently overriding either.
+Conversational agent:
 
-The public examples use English. The request parser also retains Chinese-language recognition, with its patterns and regression inputs represented by Unicode escapes in source files. This representation preserves decoded input text and does not change the configured model's language capabilities.
+```python
+from pathlib import Path
+from feeder_agents.agent import agent_session
+from feeder_agents.reporting import verified_answer
 
-## Feedback and experience
-
-```bash
-feeder-agents hierarchy --spec examples/hierarchical_urban.yaml --id urban_feedback --agent-feedback
-feeder-agents transmission --spec examples/transmission_37.yaml --id tx_feedback --agent-feedback
+with agent_session(Path('workspace'), project_id='demo') as agent:
+    result = agent.invoke(
+        {'messages': [{'role': 'user', 'content': 'Describe supported distribution model types.'}]},
+        {'configurable': {'thread_id': 'intro'}, 'recursion_limit': 64},
+    )
+print(verified_answer(result['messages']))
 ```
-
-These options enable external model participation in diagnosis and permitted repair. For hierarchical distribution, `--local-topology` additionally permits constrained customer reconnections within one transformer service area. Transmission topology permissions are controlled by its specification.
-
-Single-voltage distribution selects `none`, `fixed`, `heuristic` or `agent` through `repair_policy.strategy`; only `agent` uses a live LLM for repair selection. Planning memory uses `design --planning-memory learn|read_only|off`, with `learn` as the default.
-
-New workspaces begin without learned records. Experiences require validation before reuse as successful repairs. User workspaces contain requests, memory and models and are excluded from the release repository.
-
-## References and rules
-
-```bash
-feeder-agents references
-feeder-agents styles
-feeder-agents rules --query voltage
-```
-
-Reference cases and derived parameters are packaged as JSON. Original extraction scripts and downloads are not included. Source paths, URLs, commits and hashes are provenance identifiers, not local runtime dependencies. See [THIRD_PARTY.md](../THIRD_PARTY.md).
-
-## Reproduce the figures
-
-```bash
-python scripts/build_gallery.py
-```
-
-Each run creates a fresh directory below `workspace/gallery/`, executes all seven specifications and writes PNG/PDF figures, a CSV table and a JSON provenance manifest to `docs/assets/`. The overview selection is declared before generation. No historical case or alternative seed is substituted based on appearance or acceptance. The hierarchy detail uses the same newly generated urban model as the overview.
 
 ## Troubleshooting
 
-- Import failure: check the active environment and install the `transmission` extra for transmission cases.
-- Authentication failure: check `.env`, environment overrides and the provider model identifier.
-- Unaccepted case: distinguish requirement conflicts, unsupported capabilities, service errors and unresolved numerical targets using the validation evidence.
-- Different plotted positions: topology layouts change display coordinates. MV/LV view filtering does not construct an equivalent electrical model.
+- **API authentication, quota, or unknown model:** verify provider settings and the actual model identifier. Structured generation remains available without the API.
+- **Existing configuration differs:** use a new run ID. Do not overwrite the manifest to bypass this check.
+- **Unmet electrical or response target:** inspect the structured checks. Repair only within the declared permissions; increasing the budget is not a guarantee of feasibility.
+- **OpenDSS dependency mismatch:** install the three pinned OpenDSS packages together from `pyproject.toml`.
+- **Missing transmission dependency:** install the `transmission` extra.
+- **Stress mode:** intentional limit violations are possible. The generic evaluator reports them instead of describing these cases as electrically feasible.

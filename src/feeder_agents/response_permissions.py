@@ -95,8 +95,8 @@ def permission_source_issues(request, original_plan, permissions):
     if grant.max_changed_conductors:
         caps=[]
         for clause in source_sentences(request):
-            if re.search('do not|don[\\x27\u2019]t|cannot|can[\\x27\u2019]t|never|forbid|forbidden|no (?:new )?(?:equipment|conductor)|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97',clause,re.I):continue
-            if not re.search('allow|authorize|replace|\u66f4\u6362|\u5141\u8bb8',clause,re.I):continue
+            if re.search(r'do not|don[\x27’]t|cannot|can[\x27’]t|never|forbid|forbidden|no (?:new )?(?:equipment|conductor)|\u4e0d\u5141\u8bb8|\u7981\u6b62|\u4e0d\u5f97',clause,re.I):continue
+            if not re.search(r'allow|authorize|replace|\u66f4\u6362|\u5141\u8bb8',clause,re.I):continue
             caps.extend(_conductor_limits(clause))
         if not caps or grant.max_changed_conductors>min(caps):
             issues.append('The user amendment does not grant this numeric conductor-change permission.')

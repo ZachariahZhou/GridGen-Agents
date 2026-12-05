@@ -1,140 +1,133 @@
 # GridGen-Agents
 
-**Generate and revise research power-grid models from natural-language requirements.**
+**GridGen-Agent** is a training-free agentic system for customized power grid model generation. It translates natural-language requirements into structured specifications, calls engineering construction tools, checks the resulting models, and supports protected revisions and electrical-response design.
 
-A LangChain/LangGraph agent connects research intent to physical generators, engineering rules, equipment catalogs and AC solvers. The system delivers verified models, callable OpenDSS or MATPOWER exports, and network visualizations. Optional response design constructs cases with specified static electrical behavior.
+The repository is named **GridGen-Agents**. The Python package and CLI are named **feeder-agents**. LangChain supplies the tool-using conversational agent; LangGraph executes the distribution generation, validation, and repair workflow. OpenDSS and PYPOWER perform the electrical calculations. The language model does not replace these solvers.
 
-[Detailed method](docs/paper/METHOD.md) | [Case studies](docs/paper/CASE_STUDIES.md) | [Results](docs/results/README.md) | [Usage](docs/usage.md) | [Verification](docs/verification.md)
+[Usage](docs/usage.md) · [Architecture](docs/architecture.md) · [Model evaluation](docs/evaluation.md) · [Memory](docs/memory.md) · [Response design](docs/response-design.md) · [Hosted demo deployment](docs/streamlit-deployment.md) · [Release scope](docs/reproducibility.md)
 
-**Current snapshot: 2026-10-21, `research_intent_v4`.** Package version: `0.2.0`. This updates the previous M102 publication. Original code: [Apache-2.0](LICENSE). Reference material retains its [third-party terms](THIRD_PARTY.md).
+## What this repository provides
 
-## Workflow
+- Our distribution and transmission generators, requirement compiler, tool interfaces, and validation/repair code.
+- Rural and urban distribution layouts, radial backbones with optional normally open ties, phase-resolved loads/PV, and MV–transformer–LV–customer models.
+- Balanced AC transmission construction and MATPOWER export, with voltage, branch-loading, and generator P/Q-limit checks.
+- Natural-language generation and revision, optional project-scoped experience memory, and explicit modification permissions.
+- Optional Q–V, P–V, and transmission-transfer response design with AC verification.
+- Small **input specifications**, software tests, and evaluation scripts for models you generate yourself.
 
-1. Compile the complete request into source-bound requirements and modification permissions.
-2. Select a scenario, topology and equipment, then invoke the appropriate physical generator.
-3. Check structure, requirements and electrical feasibility; diagnose failures and make permitted revisions.
-4. Verify saved models and exports before delivery. Optional research tasks also require their specified response and finite experiment to pass.
+This is a source-code release. It does **not** distribute other methods' baseline implementations, manuscript experiment campaigns, paper-writing drafts, or a generated feeder dataset. Runtime equipment catalogs and attributed reference statistics are included because the generators require them. See [third-party notices](THIRD_PARTY.md).
 
-The objective is a correct final model satisfying the request. Recoverable internal errors do not invalidate an independently accepted delivery. Missing models, unmet requirements and unresolved electrical violations remain unsuccessful deliveries.
+## Install
 
-## Supported cases
-
-| Family | Features | Export |
-|---|---|---|
-| Urban/rural distribution | Diverse radial backbones, laterals, villages, normally-open ties, overhead/cable equipment, load/PV attachments | OpenDSS; MATPOWER through the supported balanced adapter |
-| Three-phase distribution | Phase-resolved loads/PV, partial-phase branches, unbalance checks | OpenDSS |
-| MV-transformer-LV-customer | Explicit transformers, LV branches and single-phase customers | OpenDSS |
-| Transmission | Meshing, generators, voltage layers, transformers, joint line parameters and P/Q-limit checks | MATPOWER |
-
-Exact requested bus counts are preserved; omitted counts use disclosed defaults. Urban/rural labels inform design but do not prescribe exclusively overhead or underground networks. Reference cases and sourced catalogs provide priors for plausible synthetic cases, rather than exact replicas of utility assets.
-
-## Verified results
-
-| Evidence | Final accepted result | Scope |
-|---|---:|---|
-| Twelve-purpose natural-language design | **39/39** tasks, **59** model variants | Twelve purposes with three configurations each, plus three combined requests; 23–223 buses |
-| Natural-language generation and revision | **30/30** deliveries | 15 positive requests, two execution identities each |
-| Targeted planning and large-network checks | **8/8** executions | Four requests, including 223-bus transmission and protected revisions |
-| Electrical-response generation | **118/118** certified tasks | 35 networks; 225 response components |
-| Independent response recomputation | **48/48** target ratios | 12 original/generated network pairs |
-| Exported-model reuse | **144/144** AC evaluations and wrapper reloads | Static load perturbations, with/without external Q control |
-
-These are measured cases, not a guarantee for arbitrary inputs. [Results and CSV/JSON tables](docs/results/README.md) define the acceptance rules, denominators and provenance. Static electrical usability and external controller convergence are distinct measurements.
-
-The new purpose matrix records actual model conditions, controlled PV/load comparisons, equipment evidence and five figure groups. It is a development coverage set, separate from the older conversation and response cohorts. The shared-tool baseline comparison is retained in the [case studies](docs/paper/CASE_STUDIES.md); these results do not imply universal success or superiority over every simpler workflow.
-
-Source-bound planning, graph-separated default transmission generation sites and isolated OpenDSS workers remain in use. The earlier verified 223-bus example has maximum generator reactive output **15.07 MVAr**, unchanged **28.8 MVAr** limits and automatic repairs disabled.
-
-## Installation
-
-Use Python 3.11 or later on Linux. Some process locks require `fcntl`; Windows users can use WSL.
+Use Python 3.11 or 3.12 on Linux. Development and solver checks run on both versions in CI. Windows support has not been established; WSL is a practical option because parts of the workflow use POSIX file locking.
 
 ```bash
+git clone https://github.com/ZachariahZhou/GridGen-Agents.git
+cd GridGen-Agents
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev,transmission,plots]'
-feeder-agents --help
+python -m pip install --upgrade pip
+python -m pip install -e '.[transmission,plots,dev]'
 ```
 
-Structured generation requires no API key:
+OpenDSS dependencies are pinned together in `pyproject.toml`. Optional daily-scenario utilities require the `scenarios` extra. `requirements-tested.txt` records a dependency snapshot; `pyproject.toml` defines supported installation requirements.
+
+## First model: no API key required
 
 ```bash
-feeder-agents generate --spec examples/distribution_villages.yaml --id villages_demo
-feeder-agents hierarchy --spec examples/hierarchical_urban.yaml --id urban_demo
-feeder-agents transmission --spec examples/transmission_237.yaml --id transmission_demo
+feeder-agents --workspace workspace generate \
+  --spec examples/distribution_radial.yaml --id radial_demo
+
+python scripts/evaluate_models.py \
+  --run-dir workspace/experiments/radial_demo \
+  --output workspace/audits/radial_demo
 ```
 
-For language generation, configure your provider:
+The generator writes the specification, model JSON, OpenDSS files, electrical checks, and an HTML visualization under `workspace/experiments/radial_demo/`. The evaluator reloads the export and runs a fresh electrical check. Its detailed JSON and flat CSV are suitable for your own analysis.
+
+Other model families:
+
+```bash
+feeder-agents --workspace workspace hierarchy \
+  --spec examples/hierarchical_urban.yaml --id hierarchy_demo
+feeder-agents --workspace workspace transmission \
+  --spec examples/transmission_37.yaml --id transmission_demo
+```
+
+Use a new ID after changing a specification, catalog, or implementation. Existing run fingerprints prevent silently overwriting a different case.
+
+## Generate from natural language
+
+Copy the blank configuration template and enter credentials locally:
 
 ```bash
 cp .env.example .env
-# Set the API key, service URL and model name in .env.
-feeder-agents design 'Generate a rural 10 kV feeder with exactly 37 buses, three villages and 480 kW total demand. Use research defaults for unspecified settings.' --id language_demo
+```
+
+Set `FEEDER_MODEL`, `OPENAI_API_KEY`, and, for an OpenAI-compatible provider, `OPENAI_BASE_URL`. The example model identifier is configurable; it is not a guarantee of availability in your account. Process environment values take precedence over `.env`. Never commit the completed file.
+
+```bash
+feeder-agents --workspace workspace chat \
+  'Generate a rural 10 kV radial feeder with exactly 37 buses, 360 kW total load, and PV capacity equal to 30% of load. Export OpenDSS and a visualization.' \
+  --project demo --thread feeder
+```
+
+`chat` uses the LangChain tool-using agent and a LangGraph checkpoint store. For a direct request-to-design entry point:
+
+```bash
+feeder-agents --workspace workspace design \
+  'Generate an urban 10 kV distribution feeder with exactly 25 buses and 400 kW total load.' \
+  --id urban_design --project demo --planning-memory off
+```
+
+Add `--draft` to inspect the compiled plan before execution. A research purpose is optional. Exact quantities, prohibited actions, and properties to preserve should be stated explicitly.
+
+## Web interface
+
+For a browser-accessible hosted demonstration with independent visitor workspaces:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+Deploy `streamlit_app.py` on Streamlit Community Cloud using the
+[deployment instructions](docs/streamlit-deployment.md). Quick examples need no
+API key; natural-language generation accepts a visitor key or an explicitly
+enabled demonstration account. A public URL is assigned by Streamlit after deployment.
+
+For the more extensive local single-user interface:
+
+```bash
 python -m streamlit run app.py
 ```
 
-Open `http://localhost:8501`. Recent recorded language experiments used `qwen3.7-plus`; the model is configurable. `.env` and runtime workspaces are excluded from Git. Use a new run ID when changing a request. Public presentation is English; bilingual parsing fixtures preserve exact decoded inputs through Unicode escapes.
+The app uses the same package. Generated models and local memory stay under the selected workspace; they are not part of the source distribution.
 
-## Research intent and electrical response
+## Revisions and response design
 
-Research intent is optional. Users can specify a network directly or ask the agent to infer suitable model conditions for a supported study. The active catalog covers twelve model-generation purposes:
-
-| Electrical-study inputs | Construction-oriented inputs |
-|---|---|
-| Power flow; voltage control | Topology analysis |
-| PV integration; hosting-capacity screening | Spatial load distribution |
-| Phase balancing; losses and loading | MV-LV coordination |
-| Feeder reconfiguration; transmission transfer | Line installation and equipment parameters |
-
-Compatible purposes can be combined on one model. Inferred choices are distinguished from user requirements and checked against the resulting artifacts. Controlled comparisons can vary PV capacity or load level on a frozen physical network. A vague purpose does not automatically create a numerical sensitivity target. These are twelve supported uses with shared tools, not twelve independent generation algorithms.
+An existing package-generated case can be revised through `revise` or the conversational tools. Revisions use a parent model, explicit actions, and a preservation contract. See the [worked revision example](docs/usage.md#revise-an-existing-model).
 
 ```bash
-feeder-agents design 'Generate a 37-bus 10 kV rural feeder with 420 kW demand for phase-balancing research. Use unbalanced loads and two single-phase laterals. I will supply the balancing algorithm.' --id phase_study
-feeder-agents design 'Generate a 41-bus 10 kV rural feeder with 360 kW demand for PV and voltage-control research. Compare three useful PV capacity levels on the same fixed network and demand. Explain the inferred choices.' --id pv_comparison
+feeder-agents --workspace workspace research-design \
+  --plan examples/research_voltage_control.yaml --id voltage_study
+feeder-agents --workspace workspace response-design \
+  --plan examples/response_selective_25.yaml --id selective_response
 ```
 
-[Purpose scope](docs/paper/COMMON_RESEARCH_INTENTS.md), [all 39 task records and results](docs/results/intent_v4/README.md), and [twelve representative native models](docs/results/intent_v4/models/index.json) are included.
+Response search can legitimately stop with an unmet target. It must not expand permissions or report success merely because the power flow converges. These interfaces construct research models and static measurement conditions; external control or optimization algorithms remain user-supplied.
 
-When explicit electrical-response design is requested, three specialized task contracts are implemented:
-
-- **`voltage_control`:** Q-to-voltage response and finite external reactive support.
-- **`static_pv_impact`:** P-to-voltage response and existing-PV off/on comparison.
-- **`transmission_transfer`:** AC transfer response and a balanced finite MW transfer at fixed Q.
-
-```bash
-feeder-agents research-design --plan examples/research_voltage_control.yaml --id voltage
-feeder-agents research-design --plan examples/research_static_pv_impact.yaml --id pv
-feeder-agents research-design --plan examples/research_transmission_transfer.yaml --id transfer
-feeder-agents response-design --plan examples/response_selective_25.yaml --id selective
-```
-
-Multiple ports can be targeted, for example increasing A's sensitivity while retaining B's response interval. The numerical loop combines electrical path information, conditional compensation, candidate deduplication and actual AC verification. Bounds remain relative to the original model. Device, geometry and reconnection changes require declared permission; an unsuccessful search grants no additional authority.
-
-The agent supports generation, feedback revisions, explicit permission amendments, artifact retrieval and verified handoff. Arbitrary language-to-response-matrix compilation is not claimed. Researchers connect their own downstream controllers or optimizers. Daily-scenario utilities are a separate optional extension (`.[scenarios]`) and are not part of the twelve-purpose paper scope. Annual time series, dynamic stability, protection coordination and general OPF/N-1 certification are outside the core scope.
-
-## Current-release figures
-
-![Current distribution and transmission examples](docs/assets/network_overview.png)
-
-![Three views of a current hierarchical model](docs/assets/hierarchy_detail.png)
-
-All buses and branches remain in the electrical exports. Display layouts are non-geographic. The [gallery manifest](docs/assets/gallery_manifest.json) records runtime, model and figure hashes. Regenerate with `python scripts/build_gallery.py`.
-
-![Verified response targets](docs/results/response_targets.png)
-
-![Research-purpose comparisons on fixed networks](docs/results/intent_v4/figures/controlled_comparisons.png)
-
-[Representative callable models](docs/results/models/README.md) and [compact results](docs/results/README.md) are included. Large candidate directories and raw provider conversations stay outside the publication tree.
-
-## Verification
+## Check your installation
 
 ```bash
 python scripts/release_smoke.py --transmission
 python scripts/check_examples.py
-python scripts/verify_release_results.py
-python scripts/verify_intent_results.py
-python scripts/plot_intent_results.py
 python -m pytest -q
+python scripts/check_public_release.py
 ```
 
-[Local verification](docs/verification.md) and [GitHub Actions](https://github.com/ZachariahZhou/GridGen-Agents/actions/workflows/package-check.yml) are recorded separately. See [snapshot scope](docs/snapshot-scope.md) and [file hashes](SNAPSHOT.json) for the curated contents.
+The smoke test and example checks generate temporary models locally, without API calls. Response/task examples receive schema checks in `check_examples.py`; full response searches are explicit user commands. No historical paper success rate is implied by these software checks.
+
+## License
+
+Original code is distributed under [Apache License 2.0](LICENSE). Third-party catalogs, reference records, and dependencies retain their own terms; see [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -11,7 +11,7 @@ from langgraph.errors import GraphBubbleUp
 from .artifacts import atomic_json, digest
 
 
-LANGUAGE_TOOLS = {'design_from_language', 'design_research_grid', 'design_electrical_response', 'design_daily_scenario', 'design_research_scenario'}
+LANGUAGE_TOOLS = {'design_native_distribution', 'design_from_language', 'design_research_grid', 'design_electrical_response', 'design_daily_scenario', 'design_research_scenario'}
 READ_PREFIXES = ('read_', 'describe_', 'inspect_', 'list_', 'lookup_', 'recall_', 'search_')
 STRUCTURED_GENERATION_TOOLS = {'generate_cases', 'plan_experiment', 'execute_plan',
     'plan_paired_study', 'execute_paired_study'}
@@ -19,7 +19,7 @@ STRUCTURED_GENERATION_TOOLS = {'generate_cases', 'plan_experiment', 'execute_pla
 
 def new_construction_request(text):
     """Distinguish a construction verb from a noun in a revision request."""
-    return bool(re.search('^\\s*(?:(?:please|now)\\s+)*(?:generate|create|design)\\b|^\\s*(?:\u8bf7|\u73b0\u5728|\u91cd\u65b0)*(?:\u751f\u6210|\u8bbe\u8ba1)', text, re.I))
+    return bool(re.search(r'^\s*(?:(?:please|now)\s+)*(?:generate|create|design)\b|^\s*(?:\u8bf7|\u73b0\u5728|\u91cd\u65b0)*(?:\u751f\u6210|\u8bbe\u8ba1)', text, re.I))
 
 
 def explicit_revision_overrides(text):
@@ -244,7 +244,7 @@ class OriginalRequestMiddleware(AgentMiddleware):
         messages = state.get('messages', [])
         turns = human_messages(state)
         if turns and re.search(r'\bthen\b|\bafter(?:wards)?\b|\bcompare\b|\bcomparison\b|'
-                '\\b(?:two|three|multiple|several|[2-9])\\s+(?:local\\s+)?revisions\\b|\u7136\u540e|\u4e4b\u540e|\u5206\u522b|\u5bf9\u6bd4|\u6bd4\u8f83', turns[-1], re.I):
+                r'\b(?:two|three|multiple|several|[2-9])\s+(?:local\s+)?revisions\b|\u7136\u540e|\u4e4b\u540e|\u5206\u522b|\u5bf9\u6bd4|\u6bd4\u8f83', turns[-1], re.I):
             # One verified artifact cannot establish completion of a compound
             # request. Keep orchestration active for its remaining operations.
             return None

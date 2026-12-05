@@ -248,11 +248,12 @@ def _extract_engine_result(engine) -> dict:
         line_terminal_mva[line.Name()] = [
             (sum(powers[start:start+2*conductors:2])**2 + sum(powers[start+1:start+2*conductors:2])**2)**.5/1000
             for start in range(0,len(powers),2*conductors)]
-    load_element_kw, load_element_kvar = {}, {}
+    load_element_kw, load_element_kvar, load_element_model = {}, {}, {}
     for load in engine.Loads:
         powers = engine.CktElement.Powers()[:2*engine.CktElement.NumConductors()]
         load_element_kw[load.Name()] = sum(powers[::2])
         load_element_kvar[load.Name()] = sum(powers[1::2])
+        load_element_model[load.Name()] = int(load.Model())
     generation_element_kw, generation_element_kvar = {}, {}
     for generator in engine.Generators:
         powers = engine.CktElement.Powers()[:2*engine.CktElement.NumConductors()]
@@ -299,6 +300,7 @@ def _extract_engine_result(engine) -> dict:
         'line_terminal_phase_current_a': terminal_phase_currents,
         'load_element_kw': load_element_kw, 'generation_element_kw': generation_element_kw,
         'load_element_kvar': load_element_kvar, 'generation_element_kvar': generation_element_kvar,
+        'load_element_model': load_element_model,
         'bus_voltage_pu': voltages, 'line_current_a': currents, 'line_terminal_mva': line_terminal_mva,
         'line_normamps': line_ratings,
         'line_open_status': line_open_status,

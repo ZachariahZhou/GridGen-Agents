@@ -6,6 +6,25 @@ def equivalent_plan(spec, ledger, assumptions, supplied):
     from .planning import build_plan
     from .requirement_contract import canonical
 
+    # A source-bound ledger limit is executable configuration, even when the
+    # planner omitted its optional specification field. Never replace an
+    # explicitly supplied bound; the plan audit must still detect conflicts.
+    from .schemas import ExperimentSpec
+    limits = {}
+    for field, operator, combine in (('voltage_min_pu', 'ge', max),
+                                     ('voltage_max_pu', 'le', min),
+                                     ('max_loading_ratio', 'le', min)):
+        if getattr(spec, field) is not None:
+            continue
+        values = [item.expected_value for item in ledger.requirements
+                  if item.priority == 'hard' and item.disposition == 'supported'
+                  and canonical(item.target_field or '') == field and item.operator in ('eq', operator)]
+        if values:
+            if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in values):
+                raise ValueError('Operating limits require numeric source-bound thresholds')
+            limits[field] = combine(values)
+    if limits:
+        spec = ExperimentSpec.model_validate({**spec.model_dump(), **limits})
     plan=build_plan(ledger.summary,spec.model_dump())
     hard={}
     for item in ledger.requirements:
@@ -40,7 +59,7 @@ def equivalent_plan(spec, ledger, assumptions, supplied):
         parameters=records,user_requirements=ledger.model_dump(),
         scope='Single-voltage research model; no explicit customer or transformer expansion. Synthetic coordinates remain part of the existing generator.')
     evidence=[dict(field=k,value=r['value'],origin=r['origin'],evidence='; '.join(i['evidence'] for i in r['requirements']),
-        reason='Explicit user constraint' if r['requirements'] else 'Inferred or research default; replanning may adjust it while preserving the user contract')
+        reason='\u7528\u6237\u8981\u6c42\u7ea6\u675f' if r['requirements'] else '\u7cfb\u7edf\u63a8\u65ad\u6216\u7814\u7a76\u9ed8\u8ba4，\u53ef\u5728\u9075\u5b88\u7528\u6237\u5408\u540c\u7684\u91cd\u65b0\u89c4\u5212\u4e2d\u8c03\u6574')
         for k,r in records.items() if r['origin']!='default' and not isinstance(r['value'],dict)]
     return plan,contract,evidence
 
@@ -91,7 +110,9 @@ def single_voltage_observations(network, validation=None):
                 len(e.phases)==count and any(b!=network.source_bus and graph.degree(b)==1
                     and set(buses[b].phases)==set(e.phases) for b in (e.bus1,e.bus2))
                 for e in network.lines)
-    return dict(**reference,**phase_counts,load_semantics=semantics,network_kind='distribution',model_family='single_voltage',phase_model=phase_model,
+    from .distribution_requirements import operating_observations
+    performance = operating_observations(network, validation)
+    return dict(**reference,**phase_counts,**performance,load_semantics=semantics,network_kind='distribution',model_family='single_voltage',phase_model=phase_model,
         n_buses=len(network.buses),n_loads=len(network.loads),n_loads_min=len(network.loads),n_loads_max=len(network.loads),
         zero_load_buses=len({b.id for b in network.buses}-{l.bus for l in network.loads}),
         voltage_kv=network.voltage_kv,frequency_hz=network.frequency_hz,total_kw=p,total_kw_min=p,total_kw_max=p,

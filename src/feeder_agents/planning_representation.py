@@ -52,6 +52,22 @@ def representation_repairs(raw):
         scenario=spec.get('scenario') or {}
         if not isinstance(scenario,dict):return []
         changes={}
+        if scenario.get('layout')=='structured_radial':
+            # The selected constructor defines geometry itself. Reset only
+            # conflicting free choices, never source-bound coordinates/aspect.
+            if not bound & {'scenario.aspect_ratio','aspect_ratio'} and scenario.get('aspect_ratio') is not None:
+                changes[prefix+'.scenario.aspect_ratio']=None
+            # Explicit coordinates are a substantive design choice even when
+            # their ledger binding was omitted. Never discard them as defaults.
+            topology=scenario.get('topology')
+            if isinstance(topology,dict):
+                applies={'branch_count':{'comb','multi_branch'},
+                         'branching_factor':{'balanced_tree','irregular_tree'},
+                         'trunk_fraction':{'comb'}}
+                for field,families in applies.items():
+                    if (topology.get(field) is not None and topology.get('family') not in families
+                            and 'scenario.topology.'+field not in bound):
+                        changes[prefix+'.scenario.topology.'+field]=None
         if scenario.get('village_count') is not None:
             changes.update({prefix+'.scenario.layout':'rural_villages',prefix+'.scenario.topology':None})
         elif scenario.get('topology') and scenario.get('layout')!='structured_radial':
@@ -68,10 +84,10 @@ def representation_repairs(raw):
                   'default_unbound_layout',arithmetic=False)
         offer(changes,'compatible_layout')
         n=spec.get('n_buses')
-        if type(n) is int and not bound & {'n_loads','n_loads_min','n_loads_max'}:
+        if not options and type(n) is int and not bound & {'n_loads','n_loads_min','n_loads_max'}:
             if scenario.get('load_placement','all_nodes')=='all_nodes':
                 for field in ('n_loads_min','n_loads_max'):
-                    if field in spec and spec[field]!=n-1:changes[prefix+'.'+field]=n-1
+                    if spec.get(field,schema.model_fields[field].default)!=n-1:changes[prefix+'.'+field]=n-1
             offer(changes,'compatible_layout_and_load_counts')
     else:
         def value(key):
