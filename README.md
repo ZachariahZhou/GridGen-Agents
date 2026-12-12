@@ -2,6 +2,8 @@
 
 **GridGen-Agent** is a training-free agentic system for customized power grid model generation. It translates natural-language requirements into structured specifications, calls engineering construction tools, checks the resulting models, and supports protected revisions and electrical-response design.
 
+**Paper:** [A Training-Free LLM-based Agentic System for Natural-Language-Guided Customized Power Grid Model Generation](https://arxiv.org/abs/2612.09039) · [PDF](https://arxiv.org/pdf/2612.09039) · [Citation](#citation)
+
 The repository is named **GridGen-Agents**. The Python package and CLI are named **feeder-agents**. LangChain supplies the tool-using conversational agent; LangGraph executes the distribution generation, validation, and repair workflow. OpenDSS and PYPOWER perform the electrical calculations. The language model does not replace these solvers.
 
 [Usage](docs/usage.md) · [Architecture](docs/architecture.md) · [Model evaluation](docs/evaluation.md) · [Memory](docs/memory.md) · [Response design](docs/response-design.md) · [Hosted demo deployment](docs/streamlit-deployment.md) · [Release scope](docs/reproducibility.md)
@@ -127,6 +129,22 @@ python scripts/check_public_release.py
 ```
 
 The smoke test and example checks generate temporary models locally, without API calls. Response/task examples receive schema checks in `check_examples.py`; full response searches are explicit user commands. No historical paper success rate is implied by these software checks.
+
+## Citation
+
+If you use GridGen-Agent in your research, please cite our preprint:
+
+```bibtex
+@misc{zhou2026gridgenagent,
+  title         = {{A Training-Free LLM-based Agentic System for Natural-Language-Guided Customized Power Grid Model Generation}},
+  author        = {Zhou, Zhenghao and Li, Yiyan and Guo, Yike and Ma, Xinyi and Xu, Xiaoyuan and Yan, Zheng and Chow, Mo-Yuen},
+  year          = {2026},
+  eprint        = {2612.09039},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.SY},
+  url           = {https://arxiv.org/abs/2612.09039}
+}
+```
 
 ## License
 
